@@ -7,59 +7,55 @@ export function Hero() {
   const locale = useLocale();
 
   return (
-    <section className="relative h-screen w-full flex flex-col justify-center overflow-hidden bg-black">
+    <section className="relative h-screen w-full flex flex-col justify-end overflow-hidden bg-background">
       
-      {/* Fondo Inmersivo */}
+      {/* Fondo Fotográfico: Moody Fine Dining / Alta Gastronomía */}
       <div className="absolute inset-0 w-full h-full">
         <img 
-          src="https://images.unsplash.com/photo-1583037189850-1921ae7c6c22?q=80&w=2071&auto=format&fit=crop" 
-          alt="Turismo Gastronómico México" 
+          src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=2074&auto=format&fit=crop" 
+          alt="Alta Gastronomía Rutae" 
           className="w-full h-full object-cover scale-105"
-          style={{ animation: 'zoomOut 25s ease-out forwards' }}
+          style={{ animation: 'panImage 30s ease-in-out forwards' }}
         />
-        <div className="absolute inset-0 bg-black/40 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-black/90" />
-        <div className="absolute inset-0 bg-texture mix-blend-overlay opacity-30" />
+        {/* Gradientes oscuros para fusionar la foto con el fondo Piedra Volcánica */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent" />
+        <div className="absolute inset-0 bg-texture mix-blend-overlay opacity-50" />
       </div>
 
       <style jsx>{`
-        @keyframes zoomOut {
-          0% { transform: scale(1.15); }
-          100% { transform: scale(1); }
+        @keyframes panImage {
+          0% { transform: scale(1.05) translate(0, 0); }
+          100% { transform: scale(1.1) translate(-1%, 2%); }
         }
       `}</style>
 
-      {/* Contenido Seguro y Centrado */}
-      <div className="relative z-10 w-full px-6 lg:px-12 max-w-screen-2xl mx-auto flex flex-col items-center justify-center h-full pt-16">
-        
-        <div className="mb-6 md:mb-8">
-          <span className="block text-xs font-bold text-white/70 tracking-[0.4em] uppercase text-center drop-shadow-md animate-fade-in">
-            <T>Turismo de Alto Nivel</T>
+      {/* Contenido Editorial Asimétrico */}
+      <div className="relative z-10 w-full px-6 lg:px-12 max-w-screen-2xl mx-auto pb-24 md:pb-32">
+        <div className="max-w-4xl border-l-2 border-primary pl-6 md:pl-10">
+          
+          <span className="block text-[10px] md:text-xs font-bold text-white/50 tracking-[0.4em] uppercase mb-8 animate-fade-in">
+            <T>Colección de Experiencias</T>
           </span>
-        </div>
-        
-        <div className="flex flex-col items-center text-center w-full">
-          <h1 className="text-white text-7xl sm:text-8xl md:text-9xl font-display font-bold uppercase drop-shadow-[0_15px_35px_rgba(0,0,0,0.8)] leading-none tracking-tight animate-fade-in">
-            EXPLORA
+          
+          <h1 className="text-white text-6xl md:text-8xl lg:text-[10rem] font-serif font-black uppercase leading-[0.85] tracking-tight animate-fade-in">
+            RUTAE<span className="text-primary">.</span>
           </h1>
-          <h1 className="text-primary text-7xl sm:text-8xl md:text-9xl font-display font-bold uppercase drop-shadow-[0_15px_35px_rgba(0,0,0,0.8)] leading-none tracking-tight animate-fade-in mt-2">
-            GO<span className="text-white drop-shadow-[0_15px_35px_rgba(0,0,0,0.8)]">.</span>
-          </h1>
-        </div>
-
-        <div className="mt-10 md:mt-12">
-          <p className="font-serif italic text-white/90 text-xl md:text-2xl text-center drop-shadow-lg animate-fade-in">
-            <T>Una expedición al corazón culinario de México.</T>
+          
+          <p className="mt-8 font-sans text-white/70 text-lg md:text-xl max-w-xl leading-relaxed animate-fade-in font-light">
+            <T>El origen del sabor trazado en expediciones auténticas. Redefiniendo la alta gastronomía en México.</T>
           </p>
-        </div>
 
+        </div>
       </div>
 
-      {/* Indicador de Scroll */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-4 text-white/60 hover:text-white transition-colors cursor-pointer">
-        <a href="#experiencias" className="flex flex-col items-center gap-3">
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em]"><T>Descubre</T></span>
-          <MoveDown className="w-5 h-5 animate-bounce drop-shadow-md" strokeWidth={1.5} />
+      {/* Indicador de Scroll Minimalista */}
+      <div className="absolute bottom-10 right-6 md:right-12 z-20 flex flex-col items-center gap-4 text-white/40 hover:text-white transition-colors cursor-pointer">
+        <a href="#experiencias" className="flex flex-col items-center gap-6">
+          <span className="text-[10px] font-bold uppercase tracking-[0.4em] origin-center -rotate-90 mb-6">
+            <T>Explorar</T>
+          </span>
+          <MoveDown className="w-4 h-4 animate-bounce" strokeWidth={1} />
         </a>
       </div>
 

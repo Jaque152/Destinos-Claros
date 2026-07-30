@@ -5,37 +5,28 @@ import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { Input } from "@/components/ui/input";
 import { T } from "@/components/T";
 import { useT } from "@/hooks/useT";
 import { useCart } from "@/context/CartContext";
-import { ArrowRight, FileText, User, Mail, Calendar, ShieldCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 
 export default function PagoFolioPage() {
   const router = useRouter();
   const locale = useLocale();
   const { addToCart } = useCart();
   
-  // Estados
   const [monto, setMonto] = useState("");
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [folio, setFolio] = useState("");
   const [fecha, setFecha] = useState("");
 
-  const btnConfirmar = useT("Añadir al Carrito");
-
   const handleMontoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/[^0-9.]/g, ''); 
     setMonto(val);
   };
 
-  const isFormValid = 
-    parseFloat(monto) > 0 && 
-    nombre.trim().length > 0 && 
-    email.includes("@") && 
-    folio.trim().length > 0 && 
-    fecha !== "";
+  const isFormValid = parseFloat(monto) > 0 && nombre.trim().length > 0 && email.includes("@") && folio.trim().length > 0 && fecha !== "";
 
   const handleConfirmarReserva = (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,29 +36,16 @@ export default function PagoFolioPage() {
     const customExperienceItem = {
       activityId: 0,
       experience: {
-        id: 0,
-        title: "Diseño de Ruta a la Medida",
-        slug: "ruta-a-la-medida",
-        plan_type: "Personalizada",
-        destination: "Múltiples Destinos",
-        price: montoNumerico,
-        currency: "MXN",
-        tax_included: true,
-        description: `Pago asociado al folio de concierge: ${folio}`,
-        suggested_route: [],
-        included: ["Itinerario personalizado", "Gestión de Concierge", "Soporte 24/7"],
-        logistics: {},
-        category_id: 0,
-        images: ["https://images.pexels.com/photos/7709272/pexels-photo-7709272.jpeg"]
+        id: 0, title: "Curaduría Privada RUTAE", slug: "curaduria-privada", plan_type: "Acceso Reservado", destination: "Múltiples Destinos",
+        price: montoNumerico, currency: "MXN", tax_included: true, description: `Pago asociado al folio confidencial: ${folio}`,
+        suggested_route: [], included: ["Itinerario de autor", "Concierge Privado 24/7", "Accesos Exclusivos"], logistics: {}, category_id: 0,
+        images: ["https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=2074&auto=format&fit=crop"]
       },
-      date: fecha,
-      people: 1, 
-      pricePerPerson: montoNumerico,
-      totalPrice: montoNumerico
+      date: fecha, people: 1, pricePerPerson: montoNumerico, totalPrice: montoNumerico
     };
 
     addToCart(customExperienceItem);
-    sessionStorage.setItem("explonix_temp_contact", JSON.stringify({ nombre, email, folio })); 
+    sessionStorage.setItem("rutae_temp_contact", JSON.stringify({ nombre, email, folio })); 
     router.push(`/${locale}/carrito`);
   };
 
@@ -75,152 +53,77 @@ export default function PagoFolioPage() {
   minDate.setDate(minDate.getDate() + 1);
   const minDateStr = minDate.toISOString().split("T")[0];
 
-  // Estilo editorial para inputs
-  const inputClass = "h-14 border-0 border-b-2 border-foreground/10 bg-transparent focus-visible:ring-0 focus-visible:border-primary rounded-none px-0 font-medium text-lg text-foreground placeholder:text-foreground/30 transition-colors w-full";
-  const labelClass = "text-xs font-bold uppercase tracking-widest text-foreground/50 mb-2 block";
+  // ESTILOS BRUTALISTAS
+  const inputClass = "w-full bg-transparent border-b border-white/20 pb-4 text-2xl md:text-3xl font-display font-bold text-white placeholder:text-white/20 focus:border-primary outline-none rounded-none transition-colors";
+  const labelClass = "block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-4";
 
   return (
-    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/20">
+    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/30 relative">
+      <div className="absolute inset-0 bg-texture mix-blend-overlay opacity-30 pointer-events-none" />
       <Header />
-      <main className="flex-1 pt-32 pb-32">
-        
-        {/* Cabecera Editorial */}
-        <section className="container mx-auto px-6 lg:px-12 max-w-screen-xl mb-16">
-          <div className="max-w-3xl">
-            <div className="mb-6 inline-flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-primary"></span>
-              <span className="text-xs font-bold uppercase tracking-[0.3em] text-foreground/60">
-                <T>Servicios Privados</T>
-              </span>
-            </div>
-            <h1 className="text-5xl md:text-7xl font-black tracking-tighter text-foreground mb-6 leading-[0.9]">
-              <T>Liquidación de</T><br/>
-              <span className="font-light italic text-primary"><T>Folio.</T></span>
+      
+      <main className="flex-1 pt-40 pb-32 relative z-10 flex items-center justify-center">
+        <div className="container mx-auto px-6 lg:px-12 max-w-screen-lg w-full">
+          
+          <div className="mb-20 text-center">
+            <span className="inline-flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-8 border border-primary/30 px-6 py-2">
+              <ShieldCheck className="w-4 h-4" /> <T>Terminal Segura</T>
+            </span>
+            <h1 className="text-5xl md:text-7xl lg:text-[7rem] font-serif font-black tracking-tighter text-white uppercase leading-[0.85] mb-6">
+              ACCESO<br/>RESERVADO<span className="text-primary">.</span>
             </h1>
-            <p className="text-lg text-muted-foreground font-medium max-w-xl leading-relaxed">
-              <T>Procesamiento seguro para itinerarios a la medida y servicios exclusivos de ExploraGo. Ingresa los detalles de tu folio asignado para proceder al checkout.</T>
+            <p className="text-lg text-white/50 font-sans max-w-xl mx-auto leading-relaxed font-light">
+              <T>Liquidación de itinerarios a la medida. Ingresa los datos de tu folio para asegurar tu expedición.</T>
             </p>
           </div>
-        </section>
 
-        {/* Formulario Estilo Dossier */}
-        <section className="container mx-auto px-6 lg:px-12 max-w-screen-xl">
-          <div className="bg-white rounded-[2rem] border border-border/50 shadow-2xl p-8 md:p-12 lg:p-16 max-w-4xl">
-            
-            <div className="flex items-center gap-4 mb-12 pb-8 border-b border-foreground/10">
-              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-black tracking-tight text-foreground"><T>Detalles de la Operación</T></h2>
-                <p className="text-muted-foreground font-medium text-sm"><T>Tus datos están protegidos y encriptados de extremo a extremo.</T></p>
-              </div>
-            </div>
-
-            <form onSubmit={handleConfirmarReserva} className="space-y-12">
+          <div className="bg-black border border-white/10 p-10 md:p-20 shadow-2xl">
+            <form onSubmit={handleConfirmarReserva} className="flex flex-col gap-20">
               
-              {/* Bloque Destacado: Monto */}
-              <div className="bg-foreground rounded-[1.5rem] p-8 md:p-10 shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 p-8 opacity-[0.03] pointer-events-none">
-                  <FileText className="w-64 h-64 text-white" />
-                </div>
-                <div className="relative z-10">
-                  <label className="text-xs font-bold uppercase tracking-widest text-white/50 mb-4 block"><T>Valor de Inversión (IVA Incluido)</T></label>
-                  <div className="flex items-end gap-4 border-b border-white/20 pb-4 focus-within:border-primary transition-colors">
-                    <span className="text-5xl md:text-6xl font-light text-white/30">$</span>
-                    <Input 
-                      type="text" 
-                      value={monto}
-                      onChange={handleMontoChange}
-                      placeholder="0.00"
-                      required
-                      className="border-none bg-transparent p-0 text-5xl md:text-6xl font-black text-white focus-visible:ring-0 shadow-none h-auto placeholder:text-white/20 tracking-tighter"
-                    />
-                  </div>
+              {/* Monto Monumental */}
+              <div>
+                <label className="block text-[20px] font-bold text-primary uppercase tracking-[0.4em] mb-6"><T>Valor de Inversión (MXN)</T></label>
+                <div className="flex items-end gap-6 border-b border-white pb-6 focus-within:border-primary transition-colors">
+                  <span className="text-5xl md:text-7xl font-serif italic text-white leading-none">$</span>
+                  <input 
+                    type="text" value={monto} onChange={handleMontoChange} placeholder="0.00" required
+                    className="border-none bg-transparent p-0 text-6xl md:text-8xl lg:text-9xl font-display font-black/20 text-white focus:outline-none focus-visible:ring-0 shadow-none h-auto placeholder:text-white/10 tracking-tighter w-full"
+                  />
                 </div>
               </div>
 
-              {/* Grid de Datos */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10">
+              {/* Grid de Datos Confidenciales */}
+              <div className="grid md:grid-cols-2 gap-16 md:gap-24">
                 <div className="group">
-                  <label className={labelClass}><T>Nombre del Titular</T></label>
-                  <div className="relative">
-                    <User className="absolute left-0 top-1/2 -translate-y-1/2 w-5 h-5 text-foreground/30 group-focus-within:text-primary transition-colors" />
-                    <Input 
-                      type="text" 
-                      value={nombre}
-                      onChange={(e) => setNombre(e.target.value)}
-                      required
-                      placeholder="Nombre completo"
-                      className={`${inputClass} pl-8`}
-                    />
-                  </div>
+                  <label className={labelClass}><T>Titular de la Reserva</T></label>
+                  <input type="text" value={nombre} onChange={(e) => setNombre(e.target.value)} required placeholder="JOHN DOE" className={inputClass} />
                 </div>
-
                 <div className="group">
-                  <label className={labelClass}><T>Correo de Contacto</T></label>
-                  <div className="relative">
-                    <Mail className="absolute left-0 top-1/2 -translate-y-1/2 w-5 h-5 text-foreground/30 group-focus-within:text-primary transition-colors" />
-                    <Input 
-                      type="email" 
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                      placeholder="correo@ejemplo.com"
-                      className={`${inputClass} pl-8`}
-                    />
-                  </div>
+                  <label className={labelClass}><T>Correo Confidencial</T></label>
+                  <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="HELLO@MAIL.COM" className={inputClass} />
                 </div>
-
                 <div className="group">
                   <label className={labelClass}><T>Folio Asignado</T></label>
-                  <div className="relative">
-                    <FileText className="absolute left-0 top-1/2 -translate-y-1/2 w-5 h-5 text-foreground/30 group-focus-within:text-primary transition-colors" />
-                    <Input 
-                      type="text" 
-                      value={folio}
-                      onChange={(e) => setFolio(e.target.value.toUpperCase())}
-                      required
-                      placeholder="Ej: HT-001"
-                      className={`${inputClass} pl-8 uppercase tracking-widest`}
-                    />
-                  </div>
+                  <input type="text" value={folio} onChange={(e) => setFolio(e.target.value.toUpperCase())} required placeholder="RT-001" className={`${inputClass} uppercase tracking-widest`} />
                 </div>
-
                 <div className="group">
-                  <label className={labelClass}><T>Fecha de Inicio de Ruta</T></label>
-                  <div className="relative">
-                    <Calendar className="absolute left-0 top-1/2 -translate-y-1/2 w-5 h-5 text-foreground/30 group-focus-within:text-primary transition-colors" />
-                    <Input 
-                      type="date" 
-                      value={fecha}
-                      min={minDateStr}
-                      onChange={(e) => setFecha(e.target.value)}
-                      required
-                      className={`${inputClass} pl-8`}
-                    />
-                  </div>
+                  <label className={labelClass}><T>Fecha de Inicio</T></label>
+                  <input type="date" value={fecha} min={minDateStr} onChange={(e) => setFecha(e.target.value)} required style={{ colorScheme: 'dark' }} className={`${inputClass} [&::-webkit-calendar-picker-indicator]:invert opacity-50 focus:opacity-100 cursor-pointer`} />
                 </div>
               </div>
 
-              {/* Botón de Envío */}
-              <div className="pt-10">
-                <button 
-                  type="submit" 
-                  disabled={!isFormValid}
-                  className="w-full h-16 bg-foreground hover:bg-primary text-background font-bold rounded-full shadow-xl transition-all duration-300 disabled:opacity-50 disabled:shadow-none disabled:cursor-not-allowed flex items-center justify-center gap-3 group"
-                >
-                  <span className="text-sm uppercase tracking-widest">
-                    {btnConfirmar}
-                  </span>
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              {/* Botón */}
+              <div className="pt-8 border-t border-white/10 flex justify-end">
+                <button type="submit" disabled={!isFormValid} className="w-full md:w-auto h-16 px-16 bg-white hover:bg-primary text-black hover:text-white font-bold tracking-[0.4em] uppercase text-[10px] transition-all disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center gap-4 group">
+                  <T>Añadir al Dossier</T>
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
                 </button>
               </div>
-              
+
             </form>
           </div>
-        </section>
 
+        </div>
       </main>
       <Footer />
     </div>

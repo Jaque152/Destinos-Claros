@@ -7,7 +7,7 @@ import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { supabase } from '@/lib/supabase';
-import { Search, ArrowRight, Loader2 } from "lucide-react";
+import { Search, ArrowRight, Loader2, Compass } from "lucide-react";
 import { Experience, SupabaseExperienceResponse } from "@/lib/types";
 import { T } from "@/components/T";
 import { useT } from "@/hooks/useT";
@@ -23,7 +23,7 @@ function ExperienciasContent() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(categoryParam);
   const [searchTerm, setSearchTerm] = useState("");
   
-  const phSearch = useT("Buscar región, ingrediente o ruta...");
+  const phSearch = useT("Buscar ingrediente o ruta...");
 
   useEffect(() => {
     async function fetchData() {
@@ -41,21 +41,11 @@ function ExperienciasContent() {
 
         if (actData) {
           const mappedData: Experience[] = (actData as unknown as SupabaseExperienceResponse[]).map((item) => ({
-            id: item.id,
-            title: item.title,
-            slug: item.slug,
-            plan_type: item.plan_type,
-            destination: item.destination,
-            price: item.price,
-            currency: item.currency || 'MXN',
-            tax_included: item.tax_included !== false,
-            description: item.description || "",
-            images: item.images || [], 
-            category_id: item.category_id,
-            categories: item.categories || undefined,
-            suggested_route: [],
-            included: [],
-            logistics: {}
+            id: item.id, title: item.title, slug: item.slug, plan_type: item.plan_type, 
+            destination: item.destination, price: item.price, currency: item.currency || 'MXN',
+            tax_included: item.tax_included !== false, description: item.description || "",
+            images: item.images || [], category_id: item.category_id,
+            categories: item.categories || undefined, suggested_route: [], included: [], logistics: {}
           }));
           setExperiences(mappedData);
         }
@@ -82,9 +72,7 @@ function ExperienciasContent() {
   });
 
   const formatPrice = (price: number) => {
-    const formatter = new Intl.NumberFormat("es-MX", {
-      style: "currency", currency: "MXN", minimumFractionDigits: 0,
-    });
+    const formatter = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: 0 });
     return `${formatter.format(price)} MXN`;
   };
 
@@ -95,122 +83,142 @@ function ExperienciasContent() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/20 relative">
-      <div className="absolute inset-0 bg-texture mix-blend-multiply opacity-20 pointer-events-none" />
+    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/30 relative">
+      <div className="absolute inset-0 bg-texture mix-blend-overlay opacity-30 pointer-events-none" />
       <Header />
       
-      <main className="flex-1 w-full max-w-screen-2xl mx-auto px-6 md:px-12 relative z-10 flex flex-col lg:flex-row pt-32 pb-32">
+      <main className="flex-1 w-full relative z-10 pt-32 pb-0">
         
         {/* =========================================================
-            NUEVA ESTRUCTURA 1: SIDEBAR FIJO (Índice del Menú)
+            CABECERA & ÍNDICE HORIZONTAL
             ========================================================= */}
-        <aside className="w-full lg:w-1/3 lg:sticky lg:top-32 lg:h-[calc(100vh-8rem)] pr-0 lg:pr-12 flex flex-col justify-between mb-16 lg:mb-0">
+        <div className="max-w-screen-2xl mx-auto px-6 md:px-12 mb-20">
           
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-foreground/50 border-b border-foreground/10 pb-4 mb-8 block w-full">
-              <T>La Colección</T>
-            </span>
-            <h1 className="text-6xl font-display font-bold tracking-tight text-foreground uppercase leading-[0.85] mb-12">
-              <T>Origen &</T><br/>
-              <span className="font-serif italic text-primary font-normal lowercase tracking-normal"><T>sabor.</T></span>
-            </h1>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12 pt-10 md:pt-20 mb-12">
+            <div>
+              <span className="text-[20px] font-bold uppercase tracking-[0.4em] text-primary mb-6 block border-l-2 border-primary pl-4">
+                <T>Colección de Experiencias</T>
+              </span>
+            </div>
 
-            {/* Navegación Vertical Minimalista */}
-            <nav className="flex flex-col gap-6 w-full mt-12">
+            <div className="w-full lg:w-80">
+              <div className="relative group border-b border-white/20 pb-3">
+                <Search className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 group-focus-within:text-primary transition-colors" />
+                <input
+                  placeholder={phSearch}
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full pl-8 h-8 border-0 focus-visible:ring-0 focus-visible:border-primary focus:outline-none rounded-none bg-transparent font-sans text-white placeholder:text-white/20 text-xs tracking-widest uppercase transition-colors"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div 
+            className="w-full border-y border-white/10 overflow-x-auto [&::-webkit-scrollbar]:hidden" 
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
+            <nav className="flex items-center gap-12 min-w-max">
               <button
                 onClick={() => setSelectedCategory(null)}
-                className={`text-left text-xs font-bold uppercase tracking-[0.2em] transition-all flex items-center gap-4 ${!selectedCategory ? 'text-primary' : 'text-foreground/40 hover:text-foreground'}`}
+                className={`relative py-6 text-[10px] font-bold uppercase tracking-[0.3em] transition-colors ${!selectedCategory ? 'text-white' : 'text-white/40 hover:text-white'}`}
               >
-                {!selectedCategory && <span className="w-4 h-[2px] bg-primary block" />}
-                <T>Menú Completo</T>
+                <T>Carta Completa</T>
+                <span className={`absolute bottom-0 left-0 w-full h-[2px] bg-primary transition-transform origin-left duration-300 ${!selectedCategory ? 'scale-x-100' : 'scale-x-0'}`} />
               </button>
               
               {categories.map((cat) => (
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.slug)}
-                  className={`text-left text-xs font-bold uppercase tracking-[0.2em] transition-all flex items-center gap-4 ${selectedCategory === cat.slug ? 'text-primary' : 'text-foreground/40 hover:text-foreground'}`}
+                  className={`relative py-6 text-[10px] font-bold uppercase tracking-[0.3em] transition-colors ${selectedCategory === cat.slug ? 'text-white' : 'text-white/40 hover:text-white'}`}
                 >
-                  {selectedCategory === cat.slug && <span className="w-4 h-[2px] bg-primary block" />}
                   <T>{cat.name}</T>
+                  <span className={`absolute bottom-0 left-0 w-full h-[2px] bg-primary transition-transform origin-left duration-300 ${selectedCategory === cat.slug ? 'scale-x-100' : 'scale-x-0'}`} />
                 </button>
               ))}
             </nav>
           </div>
 
-          <div className="relative w-full mt-16 lg:mt-0">
-            <Search className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/40" />
-            <input
-              placeholder={phSearch}
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-8 h-10 border-0 border-b border-foreground/20 focus-visible:ring-0 focus-visible:border-primary focus:outline-none rounded-none bg-transparent font-sans text-foreground placeholder:text-foreground/40 text-sm"
-            />
-          </div>
-        </aside>
+        </div>
 
         {/* =========================================================
-            NUEVA ESTRUCTURA 2: FLUJO EDITORIAL (Adiós a las Tarjetas)
+            LISTA DE RUTAS (Imágenes a Sangre y Alternadas - CORREGIDO)
             ========================================================= */}
-        <section className="w-full lg:w-2/3 lg:pl-12 lg:border-l border-foreground/10">
+        <section className="w-full border-t border-white/10">
           
           {filteredExperiences.length === 0 ? (
-            <div className="text-center py-32 border border-foreground/10 p-12">
-              <h3 className="text-2xl font-display font-bold text-foreground mb-4 uppercase tracking-tight"><T>Mesa no disponible</T></h3>
-              <p className="text-muted-foreground font-sans"><T>Intenta ajustando los filtros de tu búsqueda.</T></p>
+            <div className="text-center py-40 flex flex-col items-center justify-center max-w-screen-2xl mx-auto">
+              <Compass className="w-16 h-16 text-white/10 mb-6" strokeWidth={1} />
+              <h3 className="text-3xl font-display font-bold text-white mb-4 uppercase tracking-tight"><T>Mesa no disponible</T></h3>
+              <p className="text-white/50 font-sans"><T>Intenta ajustando los filtros de tu búsqueda.</T></p>
             </div>
           ) : (
-            <div className="flex flex-col gap-24 lg:gap-32 pt-8 lg:pt-0">
+            <div className="flex flex-col">
               {filteredExperiences.map((exp, index) => {
                 const thumbImage = exp.images?.length > 0 ? exp.images[0] : '/placeholder.jpg';
+                const isEven = index % 2 === 0;
 
                 return (
-                  <Link key={exp.id} href={`/${locale}/experiencias/${exp.id}`} className="group block">
-                    <article className="flex flex-col w-full">
-                      
-                      {/* Imagen Masiva Formato Paisaje */}
-                      <div className="w-full aspect-[16/9] md:aspect-[21/9] relative overflow-hidden mb-8 bg-foreground/5">
+                  <article key={exp.id} className="w-full border-b border-white/10 flex flex-col lg:flex-row items-stretch group overflow-hidden bg-background">
+                    
+                    {/* BLOQUE DE IMAGEN (55% del ancho) - Alterna Izquierda/Derecha */}
+                    <div className={`w-full lg:w-[55%] h-[50vh] lg:h-[75vh] relative overflow-hidden bg-black shrink-0 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                      <div className="absolute inset-0 bg-background/20 mix-blend-overlay z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
+                      <Link href={`/${locale}/experiencias/${exp.id}`}>
                         <Image 
-                          src={thumbImage} 
-                          alt={exp.title} 
-                          fill
-                          sizes="(max-width: 1200px) 100vw, 66vw"
-                          className="object-cover scale-100 group-hover:scale-105 grayscale-[15%] group-hover:grayscale-0 transition-all duration-1000" 
+                          src={thumbImage} alt={exp.title} fill sizes="(max-width: 1200px) 100vw, 55vw"
+                          className="object-cover scale-100 group-hover:scale-105 grayscale-[30%] group-hover:grayscale-0 transition-all duration-[1.5s]" 
                         />
-                        {/* Etiqueta Flotante */}
-                        <div className="absolute top-0 right-0 bg-background text-foreground text-[10px] font-bold px-4 py-3 uppercase tracking-[0.2em]">
-                          <T>{exp.plan_type}</T>
-                        </div>
-                      </div>
+                      </Link>
+                    </div>
 
-                      {/* Texto Descriptivo Debajo (Estilo Artículo) */}
-                      <div className="flex flex-col md:flex-row justify-between items-start gap-8">
-                        <div className="w-full md:w-2/3">
-                          <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] mb-4 block">
+                    {/* BLOQUE DE TEXTO (45% del ancho) - min-w-0 corrige el overflow flexbox */}
+                    <div className={`w-full lg:w-[45%] relative flex flex-col justify-center p-8 md:p-14 xl:p-20 min-w-0 ${isEven ? 'lg:order-2 lg:border-l' : 'lg:order-1 lg:border-r'} border-white/10`}>
+                      
+                      {/* Marca de Agua Gigante */}
+                      <span className="absolute top-8 left-8 text-[8rem] xl:text-[14rem] font-serif italic text-white/5 leading-none select-none pointer-events-none z-0">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+
+                      <div className="relative z-10 h-full flex flex-col justify-center w-full">
+                        
+                        {/* Etiquetas con flex-wrap para que no colapsen */}
+                        <div className="flex flex-wrap justify-between items-start gap-4 mb-8">
+                          <span className="text-[10px] font-bold text-primary uppercase tracking-[0.4em] break-words">
                             <T>{exp.destination}</T>
                           </span>
-                          <h3 className="text-3xl md:text-4xl font-display font-bold uppercase tracking-tight text-foreground mb-6 leading-[0.9] group-hover:text-primary transition-colors">
-                            <T>{exp.title}</T>
-                          </h3>
-                          <p className="text-muted-foreground font-sans text-sm md:text-base leading-relaxed line-clamp-3">
-                            <T>{exp.description}</T>
-                          </p>
+                          <span className="text-[9px] font-bold text-white/40 uppercase tracking-[0.2em] border border-white/10 px-3 py-1 whitespace-nowrap">
+                            <T>{exp.plan_type}</T>
+                          </span>
                         </div>
+                        
+                        {/* Título Responsivo y con Interlineado Adecuado */}
+                        <h3 className="text-3xl md:text-4xl xl:text-5xl font-display font-bold uppercase tracking-tight text-white mb-8 leading-[1.1] break-words">
+                          <Link href={`/${locale}/experiencias/${exp.id}`} className="hover:text-white/60 transition-colors">
+                            <T>{exp.title}</T>
+                          </Link>
+                        </h3>
+                        
+                        <p className="text-white/60 font-sans text-sm md:text-base leading-relaxed line-clamp-4 mb-12 font-light">
+                          <T>{exp.description}</T>
+                        </p>
 
-                        <div className="w-full md:w-1/3 flex flex-row md:flex-col justify-between md:justify-start items-center md:items-end md:text-right border-t md:border-t-0 md:border-l border-foreground/10 pt-6 md:pt-0 pl-0 md:pl-8">
-                          <div className="mb-0 md:mb-8">
-                            <span className="block text-[10px] font-bold text-foreground/40 uppercase tracking-[0.2em] mb-2"><T>IVA Incluido</T></span>
-                            <span className="text-xl font-sans font-bold text-foreground">{formatPrice(exp.price)}</span>
+                        {/* Pie de la tarjeta */}
+                        <div className="mt-auto border-t border-white/10 pt-8 flex items-end justify-between gap-4 flex-wrap">
+                          <div>
+                            <span className="block text-[9px] font-bold text-white/30 uppercase tracking-[0.3em] mb-2"><T>Inversión</T></span>
+                            <span className="text-2xl font-serif font-bold text-white whitespace-nowrap">{formatPrice(exp.price)}</span>
                           </div>
                           
-                          <div className="flex items-center gap-3 text-xs font-bold text-foreground uppercase tracking-[0.2em] group-hover:text-primary transition-colors">
-                            <T>Explorar</T> <ArrowRight className="w-4 h-4" />
-                          </div>
+                          <Link href={`/${locale}/experiencias/${exp.id}`} className="w-12 h-12 border border-white/20 rounded-full flex items-center justify-center group-hover:bg-primary group-hover:border-primary shrink-0 transition-all">
+                            <ArrowRight className="w-5 h-5 text-white group-hover:text-background transition-colors" />
+                          </Link>
                         </div>
                       </div>
 
-                    </article>
-                  </Link>
+                    </div>
+                  </article>
                 );
               })}
             </div>

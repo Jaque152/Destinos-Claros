@@ -1,193 +1,108 @@
-import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
-
-// Inicializamos Supabase con privilegios de administrador para bypass de RLS
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-const supabase = createClient(supabaseUrl, supabaseServiceKey);
+import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-// =========================================================
-// PALETA "MESA DE AUTOR" PARA CORREOS EXPLORAGO
-// =========================================================
-const primaryColor = '#1a1818'; 
-const accentColor = '#1d54c3'; 
-const bgSoft = '#f6f4f0'; 
-const textDark = '#1a1818';
-const textBase = '#4a4846'; 
-const textMuted = '#8a8580';
-const borderColor = '#e5e0d8';
-
-function escapeHtml(value: unknown) {
-  return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
-}
-
-function emptyLabel(isEnglish: boolean, fallback?: string) {
-  if (fallback) return escapeHtml(fallback);
-  return isEnglish ? 'Not provided' : 'No proporcionado';
-}
-
-function getLogoHeader(subtitle: string) {
-  return `
-    <div style="background-color: ${primaryColor}; padding: 60px 30px; text-align: center;">
-      <h1 style="color: white; margin: 0; font-size: 38px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; font-family: Arial, sans-serif;">
-        EXPLORA<span style="color: ${accentColor};">GO.</span>
-      </h1>
-      <p style="color: ${accentColor}; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 4px; margin-top: 15px; font-family: 'Times New Roman', Times, serif; font-style: italic;">
-        ${subtitle}
-      </p>
-    </div>
-  `;
-}
-
-function getEmailShell(content: string, subtitle: string) {
-  return `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; color: ${textDark}; border: 1px solid ${borderColor}; overflow: hidden; background-color: #ffffff;">
-      ${getLogoHeader(subtitle)}
-      <div style="padding: 50px 40px; background-color: #ffffff;">
-        ${content}
-      </div>
-    </div>
-  `;
-}
+const bgDark = '#0a0a0a';
+const textWhite = '#ffffff';
+const textMuted = '#888888';
+const accentRed = '#9b1c31';
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-
-    const {
-      type, customerName, email, phone, message, destination, locale, budget, startDate, travelers,
-    } = body;
-
-    if (type !== 'CONTACT' && type !== 'QUOTE') {
-      return NextResponse.json({ error: 'Tipo de correo no soportado' }, { status: 400 });
-    }
+    const { type, locale, email, phone, customerName, destination, budget, startDate, travelers, message } = await req.json();
 
     const currentLocale = String(locale || 'es').toLowerCase();
     const isEnglish = currentLocale.startsWith('en');
 
-    // 1. GUARDADO EN BASE DE DATOS (SERVER-SIDE)
-    if (type === 'CONTACT') {
-      const { error: dbError } = await supabase.from('contact_messages_expgo').insert([{ 
-        full_name: customerName, email: email, phone: phone, message: message 
-      }]);
-      if (dbError) throw new Error(`Database Error: ${dbError.message}`);
-    } else if (type === 'QUOTE') {
-      const { error: dbError } = await supabase.from('custom_quotes_expgo').insert([{
-        customer_name: customerName, customer_email: email, phone: phone, destination: destination,
-        start_date: startDate, pax_qty: travelers, budget: budget, special_requests: message, status: 'pending'
-      }]);
-      if (dbError) throw new Error(`Database Error: ${dbError.message}`);
-    }
-
-    // 2. PREPARACIÓN DE CORREOS
-    const safeName = escapeHtml(customerName);
-    const safeEmail = escapeHtml(email);
-    const safePhone = phone ? escapeHtml(phone) : emptyLabel(isEnglish);
-    const safeMessage = message ? escapeHtml(message) : (isEnglish ? 'No additional message.' : 'Sin mensaje adicional.');
-    const safeDestination = destination ? escapeHtml(destination) : emptyLabel(isEnglish);
-    const safeBudget = budget ? escapeHtml(budget) : emptyLabel(isEnglish);
-    const safeStartDate = startDate ? escapeHtml(startDate) : emptyLabel(isEnglish);
-    const safeTravelers = travelers ? escapeHtml(travelers) : emptyLabel(isEnglish);
-
-    let subjectClient = '';
-    let htmlClient = '';
-    let subjectInternal = '';
-    let htmlInternal = '';
-    const greeting = isEnglish ? `Hello ${safeName},` : `Hola ${safeName},`;
-
-    if (type === 'CONTACT') {
-      subjectClient = isEnglish ? '[Explorago] We received your message' : '[Explorago] Tu solicitud ha sido recibida';
-      subjectInternal = isEnglish ? `[NEW CONTACT MESSAGE] - ${safeName}` : `[NUEVA SOLICITUD DE CONTACTO] - ${safeName}`;
-      const subtitle = isEnglish ? 'Curated Culinary Journeys' : 'Turismo Gastronómico de Alto Nivel';
-
-      htmlClient = getEmailShell(`
-          <h2 style="color: ${primaryColor}; margin-top: 0; font-size: 22px; font-weight: 800; text-transform: uppercase;">${greeting}</h2>
-          <p style="font-size: 16px; line-height: 1.8; color: ${textBase};">
-            ${isEnglish ? 'We have successfully received your message. Our culinary concierge team is reviewing your request and will contact you shortly.' : 'Hemos recibido tu mensaje con éxito. Nuestro equipo de concierge gastronómico está revisando tu solicitud y se pondrá en contacto contigo a la brevedad.'}
-          </p>
-          <div style="margin: 35px 0; padding: 28px; background-color: ${bgSoft}; border-left: 3px solid ${accentColor};">
-            <p style="font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; color: ${primaryColor}; margin-top: 0; margin-bottom: 15px;">${isEnglish ? 'Your message record' : 'Registro de tu mensaje'}</p>
-            <p style="font-size: 15px; font-family: 'Times New Roman', Times, serif; font-style: italic; color: ${textBase}; margin: 0; line-height: 1.7;">"${safeMessage}"</p>
-          </div>
-        `, subtitle);
-
-      htmlInternal = getEmailShell(`
-          <h2 style="color: ${primaryColor}; margin-top: 0; font-size: 22px; font-weight: 800; text-transform: uppercase;">${isEnglish ? 'New Contact Message' : 'Nuevo Mensaje Web'}</h2>
-          <p style="font-size: 15px; line-height: 1.8; color: ${textBase};">${isEnglish ? 'A new contact message was submitted.' : 'Se recibió un nuevo mensaje desde el sitio web.'}</p>
-          <div style="padding: 28px; background-color: ${bgSoft}; border-left: 3px solid ${accentColor};">
-            <p style="margin: 10px 0; font-size: 13px; color: ${textBase};"><strong>${isEnglish ? 'Name:' : 'Nombre:'}</strong> ${safeName}</p>
-            <p style="margin: 10px 0; font-size: 13px; color: ${textBase};"><strong>Email:</strong> ${safeEmail}</p>
-            <p style="margin: 10px 0; font-size: 13px; color: ${textBase};"><strong>${isEnglish ? 'Phone:' : 'Teléfono:'}</strong> ${safePhone}</p>
-          </div>
-          <div style="margin-top: 30px; padding: 24px; border: 1px solid ${borderColor};">
-            <p style="font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; color: ${primaryColor}; margin-top: 0;">${isEnglish ? 'Message' : 'Mensaje'}</p>
-            <p style="font-size: 15px; font-family: 'Times New Roman', Times, serif; font-style: italic; color: ${textBase}; line-height: 1.7; margin-bottom: 0;">${safeMessage}</p>
-          </div>
-        `, isEnglish ? 'Internal notification' : 'Notificación interna');
-    }
+    let subjectClient = "";
+    let subjectAdmin = "";
+    let titleClient = "";
+    let textClient = "";
 
     if (type === 'QUOTE') {
-      subjectClient = isEnglish ? `[Explorago] Designing your culinary journey to ${safeDestination}` : `[Explorago] Diseñando tu ruta culinaria a ${safeDestination}`;
-      subjectInternal = isEnglish ? `[NEW ROUTE REQUEST] - ${safeDestination} - ${safeName}` : `[NUEVA RUTA A LA MEDIDA] - ${safeDestination} - ${safeName}`;
-      const subtitle = isEnglish ? 'Tailor-made culinary design' : 'Diseño de rutas a la medida';
-
-      htmlClient = getEmailShell(`
-          <h2 style="color: ${primaryColor}; margin-top: 0; font-size: 22px; font-weight: 800; text-transform: uppercase;">${greeting}</h2>
-          <p style="font-size: 16px; line-height: 1.8; color: ${textBase};">
-            ${isEnglish ? `We have received your request for an immersive culinary journey to <strong>${safeDestination}</strong>. Our local experts are already crafting a proposal tailored to your palate.` : `Hemos recibido tu solicitud para una inmersión culinaria en <strong>${safeDestination}</strong>. Nuestro equipo de expertos locales ya está diseñando una propuesta adaptada a tu paladar.`}
-          </p>
-          <table style="width: 100%; border-collapse: collapse; margin: 35px 0;">
-            <tbody>
-              <tr style="border-bottom: 1px solid ${borderColor};"><td style="padding: 16px 0; font-size: 11px; font-weight: bold; color: ${textMuted}; text-transform: uppercase;">${isEnglish ? 'Destination' : 'Destino'}</td><td style="padding: 16px 0; font-size: 15px; color: ${accentColor}; text-align: right; font-weight: bold;">${safeDestination}</td></tr>
-              <tr style="border-bottom: 1px solid ${borderColor};"><td style="padding: 16px 0; font-size: 11px; font-weight: bold; color: ${textMuted}; text-transform: uppercase;">${isEnglish ? 'Start date' : 'Fecha de inicio'}</td><td style="padding: 16px 0; font-size: 14px; color: ${textBase}; text-align: right;">${safeStartDate}</td></tr>
-              <tr style="border-bottom: 1px solid ${borderColor};"><td style="padding: 16px 0; font-size: 11px; font-weight: bold; color: ${textMuted}; text-transform: uppercase;">${isEnglish ? 'Travelers' : 'Viajeros'}</td><td style="padding: 16px 0; font-size: 14px; color: ${textBase}; text-align: right;">${safeTravelers}</td></tr>
-              <tr><td style="padding: 16px 0; font-size: 11px; font-weight: bold; color: ${textMuted}; text-transform: uppercase;">${isEnglish ? 'Budget' : 'Presupuesto'}</td><td style="padding: 16px 0; font-size: 14px; color: ${textBase}; text-align: right;">${safeBudget}</td></tr>
-            </tbody>
-          </table>
-        `, subtitle);
-
-      htmlInternal = getEmailShell(`
-          <h2 style="color: ${primaryColor}; margin-top: 0; font-size: 22px; font-weight: 800; text-transform: uppercase;">${isEnglish ? 'New Route Request' : 'Nueva Solicitud de Ruta'}</h2>
-          <div style="padding: 28px; background-color: ${bgSoft}; border-left: 3px solid ${accentColor};">
-            <p style="margin: 10px 0; font-size: 13px; color: ${textBase};"><strong>${isEnglish ? 'Client:' : 'Cliente:'}</strong> ${safeName}</p>
-            <p style="margin: 10px 0; font-size: 13px; color: ${textBase};"><strong>${isEnglish ? 'Destination:' : 'Destino:'}</strong> ${safeDestination}</p>
-            <p style="margin: 10px 0; font-size: 13px; color: ${textBase};"><strong>${isEnglish ? 'Start date:' : 'Fecha:'}</strong> ${safeStartDate}</p>
-            <p style="margin: 10px 0; font-size: 13px; color: ${textBase};"><strong>${isEnglish ? 'Travelers:' : 'Viajeros:'}</strong> ${safeTravelers}</p>
-            <p style="margin: 10px 0; font-size: 13px; color: ${textBase};"><strong>${isEnglish ? 'Budget:' : 'Presupuesto:'}</strong> ${safeBudget}</p>
-            <p style="margin: 10px 0; font-size: 13px; color: ${textBase};"><strong>Email:</strong> ${safeEmail}</p>
-            <p style="margin: 10px 0; font-size: 13px; color: ${textBase};"><strong>${isEnglish ? 'Phone:' : 'Teléfono:'}</strong> ${safePhone}</p>
-          </div>
-          <div style="margin-top: 30px; padding: 24px; border: 1px solid ${borderColor};">
-            <p style="font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; color: ${primaryColor}; margin-top: 0;">${isEnglish ? 'Special requests' : 'Requerimientos especiales'}</p>
-            <p style="font-size: 15px; font-family: 'Times New Roman', Times, serif; font-style: italic; color: ${textBase}; line-height: 1.7; margin-bottom: 0;">${safeMessage}</p>
-          </div>
-        `, isEnglish ? 'Internal notification' : 'Notificación interna');
+      subjectClient = isEnglish ? "Vision Received - RUTAE." : "Visión Recibida - RUTAE.";
+      subjectAdmin = `[NUEVA COTIZACIÓN] ${destination || 'Destino Abierto'} - ${customerName}`;
+      titleClient = isEnglish ? "CURATION REQUEST" : "SOLICITUD DE CURADURÍA";
+      textClient = isEnglish 
+        ? "Your sensory vision is in the hands of our curators. We will reach out within 24 hours with a preliminary proposal tailored to your expectations."
+        : "Tu visión sensorial está en manos de nuestros curadores. Nos pondremos en contacto en menos de 24 horas con una propuesta preliminar adaptada a tus expectativas.";
+    } else {
+      subjectClient = isEnglish ? "Message Received - RUTAE." : "Mensaje Recibido - RUTAE.";
+      subjectAdmin = `[NUEVO CONTACTO] - ${customerName}`;
+      titleClient = isEnglish ? "MESSAGE RECEIVED" : "MENSAJE RECIBIDO";
+      textClient = isEnglish
+        ? "Thank you for reaching out. A member of our concierge team will respond to your inquiry shortly."
+        : "Gracias por contactarnos. Un miembro de nuestro equipo de concierge responderá a tu solicitud a la brevedad.";
     }
 
-    // 3. ENVÍO DE CORREOS
-    const { error: clientError } = await resend.emails.send({
-      from: 'Explorago Concierge <atencion@explorago.com.mx>',
+    const htmlClient = `
+      <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; max-width: 600px; margin: auto; background-color: ${bgDark}; color: ${textWhite};">
+        <div style="padding: 60px 40px; text-align: center; border-bottom: 1px solid #222;">
+          <h1 style="margin: 0; font-size: 48px; font-weight: 900; letter-spacing: 4px;">RUTAE<span style="color: ${accentRed};">.</span></h1>
+        </div>
+        <div style="padding: 50px 40px;">
+          <h2 style="margin-top: 0; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 3px; color: ${accentRed}; mb-6">
+            ${titleClient}
+          </h2>
+          <p style="font-size: 24px; font-weight: bold; margin-bottom: 30px;">${isEnglish ? `Hello` : `Hola`} ${customerName},</p>
+          <p style="font-size: 15px; line-height: 1.8; color: ${textMuted}; margin-bottom: 40px;">${textClient}</p>
+          
+          <div style="background-color: #111; padding: 30px; border-left: 2px solid ${accentRed};">
+            <h3 style="margin: 0 0 20px; font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; color: ${textMuted};">
+              ${isEnglish ? "Details of your request" : "Detalles de tu solicitud"}
+            </h3>
+            ${destination ? `<p style="margin: 5px 0; font-size: 12px; color: #ccc;"><strong>${isEnglish ? "Destination:" : "Destino:"}</strong> ${destination}</p>` : ''}
+            ${startDate ? `<p style="margin: 5px 0; font-size: 12px; color: #ccc;"><strong>${isEnglish ? "Date:" : "Fecha:"}</strong> ${startDate}</p>` : ''}
+            ${travelers ? `<p style="margin: 5px 0; font-size: 12px; color: #ccc;"><strong>${isEnglish ? "Travelers:" : "Viajeros:"}</strong> ${travelers}</p>` : ''}
+            ${budget ? `<p style="margin: 5px 0; font-size: 12px; color: #ccc;"><strong>${isEnglish ? "Budget:" : "Inversión Estimada:"}</strong> ${budget}</p>` : ''}
+            <p style="margin: 15px 0 0; font-size: 12px; color: #888; font-style: italic;">"${message}"</p>
+          </div>
+        </div>
+        <div style="padding: 30px; text-align: center; border-top: 1px solid #222;">
+          <p style="font-size: 10px; color: ${textMuted}; text-transform: uppercase; letter-spacing: 2px;">© ${new Date().getFullYear()} RUTAE.</p>
+        </div>
+      </div>
+    `;
+
+    // Correo al cliente
+    await resend.emails.send({
+      from: 'RUTAE Concierge <hola@rutae.com.mx>',
       to: [email],
       subject: subjectClient,
       html: htmlClient,
     });
 
-    if (clientError) throw new Error(`Resend Error: ${clientError.message}`);
+    // Correo interno al admin
+    const htmlAdmin = `
+      <div style="font-family: Arial, sans-serif; background-color: ${bgDark}; color: ${textWhite}; padding: 40px;">
+        <h2 style="color: ${accentRed}; margin-top: 0;">NUEVO REQUERIMIENTO</h2>
+        <hr style="border: 1px solid #222; margin: 30px 0;"/>
+        <p><strong>Cliente:</strong> ${customerName}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Teléfono:</strong> ${phone}</p>
+        ${type === 'QUOTE' ? `
+          <p><strong>Destino:</strong> ${destination}</p>
+          <p><strong>Fecha:</strong> ${startDate}</p>
+          <p><strong>PAX:</strong> ${travelers}</p>
+          <p><strong>Presupuesto:</strong> ${budget}</p>
+        ` : ''}
+        <hr style="border: 1px solid #222; margin: 30px 0;"/>
+        <p><strong>Mensaje:</strong></p>
+        <p style="color: #ccc;">${message}</p>
+      </div>
+    `;
 
     await resend.emails.send({
-      from: 'Sistema Explorago <atencion@explorago.com.mx>',
-      to: ['atencion@explorago.com.mx'],
-      subject: subjectInternal,
-      html: htmlInternal,
+      from: 'RUTAE Sistema <hola@rutae.com.mx>',
+      to: ['hola@rutae.com.mx'],
+      subject: subjectAdmin,
+      html: htmlAdmin,
     });
 
-    return NextResponse.json({ ok: true });
-
+    return NextResponse.json({ success: true });
   } catch (error: unknown) {
-    const errObj = error instanceof Error ? error.message : String(error);
-    return NextResponse.json({ error: errObj }, { status: 500 });
+    const errorMessage = error instanceof Error ? error.message : "Error enviando correo";
+    return NextResponse.json({ success: false, error: errorMessage }, { status: 500 });
   }
 }
