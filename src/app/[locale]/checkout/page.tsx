@@ -94,6 +94,7 @@ function CheckoutContent() {
         <form onSubmit={handleSubmit} className="grid lg:grid-cols-12 gap-16 lg:gap-24 items-start">
           <div className="lg:col-span-7 xl:col-span-8 space-y-20">
             
+            {/* Panel de Contacto */}
             <div className="border-t border-white/10 pt-10">
               <h2 className="text-2xl font-display font-bold uppercase tracking-tight text-white mb-10 flex items-center gap-4"><User className="text-primary w-5 h-5"/><T>Datos del Titular</T></h2>
               <div className="grid sm:grid-cols-2 gap-x-12 gap-y-10">
@@ -104,6 +105,7 @@ function CheckoutContent() {
               </div>
             </div>
               
+            {/* Panel de Facturación */}
             <div className="border-t border-white/10 pt-10">
               <h2 className="text-2xl font-display font-bold uppercase tracking-tight text-white mb-10 flex items-center gap-4"><MapPin className="text-primary w-5 h-5"/><T>Facturación</T></h2>
               <div className="grid sm:grid-cols-2 gap-x-12 gap-y-10">
@@ -122,12 +124,21 @@ function CheckoutContent() {
               </div>
             </div>
 
+            {/* Panel de Pago Etomin Integrado */}
             <div className="bg-white/5 border border-white/10 p-10 md:p-16 relative">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-12">
-                <h2 className="text-2xl font-display font-bold uppercase tracking-tight text-white flex items-center gap-4"><CreditCard className="text-primary w-5 h-5" /><T>Pago Seguro</T></h2>
-                <div className="text-[10px] font-bold text-white/50 tracking-[0.3em] uppercase">Vía Etomin</div>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 border-b border-white/10 pb-8">
+                <h2 className="text-2xl font-display font-bold uppercase tracking-tight text-white flex items-center gap-4">
+                  <CreditCard className="text-primary w-5 h-5" />
+                  <T>Pago Seguro</T>
+                </h2>
+                {/* Logo principal de Etomin */}
+                <div className="flex items-center gap-4">
+                  <span className="text-[9px] font-bold text-white/30 tracking-[0.4em] uppercase">Powered By</span>
+                  <img src="/etomin_logo.svg" alt="Etomin" className="h-5 object-contain " />
+                </div>
               </div>
-              <div className="grid gap-8">
+
+              <div className="grid gap-10">
                 <div><label className={labelClass}><T>Número de Tarjeta</T></label><input required maxLength={19} value={cardInfo.number} onChange={(e)=>setCardInfo({...cardInfo, number: e.target.value.replace(/\D/g, '')})} className={`${inputClass} font-mono tracking-widest`} /></div>
                 <div><label className={labelClass}><T>Titular de la Tarjeta</T></label><input required value={cardInfo.name} onChange={(e)=>setCardInfo({...cardInfo, name: e.target.value.toUpperCase()})} className={inputClass} /></div>
                 <div className="grid grid-cols-2 gap-10">
@@ -135,9 +146,22 @@ function CheckoutContent() {
                   <div><label className={labelClass}><T>CVV</T></label><input type="password" required maxLength={4} value={cardInfo.cvv} onChange={(e)=>setCardInfo({...cardInfo, cvv: e.target.value.replace(/\D/g, '')})} className={`${inputClass} font-mono tracking-widest text-center`} /></div>
                 </div>
               </div>
+
+              {/* Insignia de Seguridad Etomin Inferior */}
+              <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div className="flex items-center gap-4">
+                  <ShieldCheck className="w-5 h-5 text-primary shrink-0" />
+                  <p className="text-[9px] font-bold text-white/40 tracking-widest uppercase max-w-[250px] leading-relaxed">
+                    <T>Tus datos están encriptados de extremo a extremo y protegidos por Etomin.</T>
+                  </p>
+                </div>
+                <img src="/etomin_secbadge.svg" alt="Etomin Secure Payment" className="h-10 object-contain opacity-50 mix-blend-lighten" />
+              </div>
             </div>
+
           </div>
             
+          {/* Panel Lateral Sticky: Resumen */}
           <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-40">
             <div className="bg-black border border-white/10 p-10 shadow-2xl">
               <h2 className="text-xl font-display font-bold uppercase text-white mb-8 border-b border-white/10 pb-6 tracking-tight"><T>Resumen</T></h2>
@@ -153,9 +177,9 @@ function CheckoutContent() {
                 <span className="text-primary font-bold uppercase tracking-[0.4em] text-[10px] block mb-4"><T>Inversión Total</T></span>
                 <div className="text-5xl font-serif font-black text-white tracking-tight">{formatPrice(finalTotal)}</div>
               </div>
-              <button type="submit" disabled={!isFormValid || isProcessing} className="w-full bg-white hover:bg-primary text-black hover:text-white font-bold tracking-[0.3em] uppercase text-[10px] h-16 transition-all flex items-center justify-center gap-4 disabled:opacity-30 disabled:cursor-not-allowed">
-                {isProcessing ? <Loader2 className="animate-spin w-4 h-4" /> : <ShieldCheck className="w-4 h-4" />}
-                {isProcessing ? <T>Procesando...</T> : <T>Autorizar Etomin</T>}
+              <button type="submit" disabled={!isFormValid || isProcessing} className="w-full bg-white hover:bg-primary text-black hover:text-white font-bold tracking-[0.3em] uppercase text-[10px] h-16 transition-all flex items-center justify-center gap-4 disabled:opacity-30 disabled:cursor-not-allowed group">
+                {isProcessing ? <Loader2 className="animate-spin w-4 h-4" /> : <ShieldCheck className="w-4 h-4 group-hover:scale-110 transition-transform" />}
+                {isProcessing ? <T>Procesando Vía Etomin...</T> : <T>Autorizar Pago</T>}
               </button>
             </div>
           </div>

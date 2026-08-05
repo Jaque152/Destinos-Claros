@@ -143,146 +143,152 @@ CREATE POLICY "Acceso total a items de reserva" ON public.booking_items_rutae FO
 CREATE POLICY "Permitir inserción anónima cotizaciones" ON public.custom_quotes_rutae FOR INSERT WITH CHECK (true);
 
 -- =====================================================================================
--- 4. INSERTAR CATEGORÍAS (Las 4 del Catálogo TasteMex)
+-- 4. INSERTAR CATEGORÍAS
 -- =====================================================================================
 INSERT INTO public.categories_rutae (name, slug) VALUES 
-('Talleres de Cocina y Mercados', 'talleres-mercados'),
+('Experiencias de Cocina', 'experiencias-cocina'),
 ('Rutas Gastronómicas Regionales', 'rutas-regionales'),
 ('Rutas de Café', 'rutas-cafe'),
 ('Rutas de Vino y Queso', 'rutas-vino-queso');
 
 -- =====================================================================================
--- 5. MIGRACIÓN DEL CATÁLOGO DE RUTAS GASTRONÓMICAS
+-- 5. MIGRACIÓN CON IMÁGENES ACTUALIZADAS
 -- =====================================================================================
 INSERT INTO public.activities_rutae (slug, title, plan_type, destination, price, currency, tax_included, description, included, logistics, category_id, images) VALUES
 
--- CATEGORÍA 1: TALLERES DE COCINA Y MERCADOS (ID 1)
-('cocina-tradicional-cuetzalan', 'Cocina Tradicional en Cuetzalan', 'TALLER', 'Puebla', 2800.00, 'MXN', true, 
-'Cuetzalan, en la Sierra Norte de Puebla, conserva una de las tradiciones gastronómicas más auténticas de la región. Entre calles cubiertas de neblina, mercados locales y cocinas de leña, esta experiencia permite conocer técnicas y recetas heredadas durante generaciones dentro de la cultura nahua. Inicia con un recorrido por el mercado y tianguis tradicional, posteriormente se preparan platillos típicos como tlayoyos rellenos de alverjón, y el proceso artesanal de tostado y molienda de café regional.', 
-'["Recorrido guiado por mercado tradicional", "Taller de cocina tradicional nahua", "Preparación de platillos regionales", "Comida tradicional", "Café tostado y molido (250 g para llevar)"]'::jsonb, 
+-- CATEGORÍA 1: EXPERIENCIAS DE COCINA (ID 1)
+('cocina-tradicional-cuetzalan', 'Cocina tradicional en Cuetzalan', 'Experiencias de cocina', 'Puebla', 2800.00, 'MXN', true, 
+'Cuetzalan, ubicado en la Sierra Norte de Puebla, conserva una de las tradiciones gastronómicas más auténticas de la región.', 
+'["Recorrido guiado por mercado tradicional", "Taller de cocina tradicional nahua", "Preparación de platillos regionales", "Comida tradicional", "Café tostado y molido (250 g)"]'::jsonb, 
 '{"no_incluye": ["Hospedaje en Cuetzalan", "Compras personales", "Propinas", "Servicios no especificados"]}'::jsonb, 1,
-'["https://images.unsplash.com/photo-1674290844001-006bd2a9c51c?q=80&w=1018&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?q=80&w=2000&auto=format&fit=crop"]'::jsonb),
+'["https://images.unsplash.com/photo-1564987258385-d6023d8c1c43?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
-('cocina-mixteca-huajuapan', 'Cocina Tradicional Mixteca', 'TALLER', 'Oaxaca', 8690.00, 'MXN', true, 
-'La cocina mixteca es una de las tradiciones gastronómicas más antiguas y menos exploradas de México. En Huajuapan de León, sobreviven recetas, ingredientes y técnicas ancestrales. Recorreremos mercados y productores locales para conocer chiles costeños, maíz criollo y quesos regionales. Después, en cocina tradicional, prepararemos tortillas mixtecas a mano, tasajo enchilado y caldo de gato.', 
-'["Recomendación de hotel boutique", "Desayuno", "Taller de cocina tradicional mixteca", "Comidas tradicionales", "Visita a productores locales", "Bolsa con productos regionales para llevar"]'::jsonb, 
-'{"no_incluye": ["Compras personales", "Propinas", "Servicios no especificados"]}'::jsonb, 1,
-'["https://images.pexels.com/photos/34035522/pexels-photo-34035522.jpeg"]'::jsonb),
-
-('cocinar-teotitlan-del-valle', 'Cocinar en Teotitlán del Valle', 'TALLER', 'Oaxaca', 3400.00, 'MXN', true, 
-'La cocina tradicional zapoteca conserva técnicas que han pasado de generación en generación. La jornada comienza en el mercado de Tlacolula y continúa en una cocina tradicional en Teotitlán del Valle, donde se elaboran tortillas a mano, mole negro, chiles rellenos zapotecos y nicuatole, usando nixtamalización, molienda manual y comal de barro.', 
+('cocinar-teotitlan-valle', 'Cocinar en Teotitlán del Valle', 'Experiencias de cocina', 'Oaxaca', 3400.00, 'MXN', true, 
+'La cocina tradicional zapoteca conserva técnicas que han pasado de generación en generación durante siglos.', 
 '["Recorrido guiado por mercado tradicional", "Taller de cocina tradicional zapoteca", "Preparación de platillos regionales", "Recetario impreso"]'::jsonb, 
 '{"no_incluye": ["Compras personales", "Cena", "Propinas", "Servicios no especificados"]}'::jsonb, 1,
-'["https://images.pexels.com/photos/27362438/pexels-photo-27362438.jpeg?q=80&w=2000&auto=format&fit=crop"]'::jsonb),
+'["https://images.unsplash.com/photo-1582281240161-0738e4a9057b?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
-('mercado-patzcuaro-sopa-tarasca', 'Mercado de Pátzcuaro + Sopa Tarasca', 'TALLER', 'Michoacán', 3610.00, 'MXN', true, 
-'La cocina purépecha conserva técnicas, ingredientes y recetas en las comunidades de la meseta michoacana. Comenzamos en el mercado de Pátzcuaro seleccionando ingredientes típicos. Luego en San Lorenzo, en cocina de tierra y comal artesanal se elaboran corundas, sopa tarasca, charales y atole de grano.', 
+('mercado-patzcuaro-sopa-tarasca', 'Mercado de Pátzcuaro + sopa tarasca con cocinera purépecha', 'Experiencias de cocina', 'Michoacán', 3610.00, 'MXN', true, 
+'La cocina purépecha conserva técnicas, ingredientes y recetas que han pasado de generación en generación en las comunidades de la meseta michoacana.', 
 '["Recorrido guiado por el mercado", "Experiencia culinaria tradicional purépecha", "Preparación de platillos regionales", "Comida tradicional en comunidad", "Recetario impreso"]'::jsonb, 
 '{"no_incluye": ["Hospedaje", "Compras personales"]}'::jsonb, 1,
-'["https://images.pexels.com/photos/12204852/pexels-photo-12204852.jpeg"]'::jsonb),
+'["https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
-('mercado-san-cristobal-tamales', 'Mercado de San Cristóbal + Tamales Tzeltales', 'TALLER', 'Chiapas', 3700.00, 'MXN', true, 
-'Los tamales en Chiapas tienen más de 20 variantes. En las comunidades tzeltales se utiliza hoja de mashan. Iniciamos en el mercado de Santo Domingo en San Cristóbal, para luego viajar a Tenejapa donde se elaboran tamales de chipilín, pollo, frijol y el pictc ceremonial.', 
-'["Recorrido por el mercado Santo Domingo", "Experiencia culinaria con familia local tzeltal", "Preparación tradicional de tamales", "4 tamales para llevar"]'::jsonb, 
+('mercado-san-cristobal-tamales', 'Mercado de San Cristóbal + tamales tzeltales', 'Experiencias de cocina', 'Chiapas', 3700.00, 'MXN', true, 
+'Los tamales en Chiapas tienen más de 20 variantes distintas según la comunidad. En las comunidades tzeltales se utiliza hoja de mashan.', 
+'["Recorrido por el mercado", "Experiencia culinaria con familia local tzeltal", "Preparación tradicional de tamales", "4 tamales para llevar"]'::jsonb, 
 '{"no_incluye": ["Hospedaje", "Compras personales"]}'::jsonb, 1,
-'["https://images.unsplash.com/photo-1599334521854-ee2c9e535f6b?q=80&w=1035&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?q=80&w=2000"]'::jsonb),
+'["https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
-('mercado-tradicional-merida', 'Mercado Tradicional de Mérida', 'TALLER', 'Yucatán', 2100.00, 'MXN', true, 
-'La cocina yucateca posee una identidad única gracias al uso de achiote, chile habanero y recados. El recorrido explora el mercado Lucas de Gálvez, puestos de pavo horneado, hierbas regionales y pescados. Se realizan degustaciones de panuchos, salbutes y vaporcitos.', 
-'["Recorrido guiado por el mercado Lucas de Gálvez", "Degustaciones tradicionales durante el recorrido", "Introducción a ingredientes y cocina yucateca", "Comida tradicional yucateca"]'::jsonb, 
-'{"no_incluye": ["Hospedaje", "Compras personales", "Propinas"]}'::jsonb, 1,
-'["https://images.pexels.com/photos/12016567/pexels-photo-12016567.jpeg"]'::jsonb),
+('mercado-tradicional-merida-2100', 'Mercado tradicional de Mérida', 'Experiencias de cocina', 'Yucatán', 2100.00, 'MXN', true, 
+'La cocina yucateca posee una identidad única dentro de México gracias al uso de ingredientes emblemáticos como achiote, chile habanero, naranja agria y recados tradicionales.', 
+'["Recorrido guiado por el mercado Lucas de Gálvez", "Degustaciones tradicionales durante el recorrido", "Introducción a ingredientes y cocina yucateca", "Comida tradicional yucateca", "Experiencia gastronómica guiada"]'::jsonb, 
+'{"no_incluye": ["Hospedaje", "Compras personales", "Propinas", "Servicios no especificados"]}'::jsonb, 1,
+'["https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
-('tianguis-tonala-horno-lena', 'Tianguis Tradicional y Cocina en Horno', 'TALLER', 'Jalisco', 2860.00, 'MXN', true, 
-'Tonalá conserva una de las tradiciones artesanales y gastronómicas más representativas de Jalisco. La experiencia comienza en el tianguis artesanal y continúa participando en una cocina tradicional con horno de leña de mezquite, cerrando con una visita a un taller de barro bruñido.', 
-'["Recorrido por el tianguis tradicional de Tonalá", "Comida preparada en horno de leña", "Visita a taller artesanal de alfarería", "Pieza de barro bruñido de regalo"]'::jsonb, 
-'{"no_incluye": ["Hospedaje", "Compras adicionales", "Propinas"]}'::jsonb, 1,
-'["https://images.pexels.com/photos/36214726/pexels-photo-36214726.jpeg"]'::jsonb),
+('mercado-tradicional-merida-3140', 'Mercado tradicional de Mérida', 'Experiencias de cocina', 'Yucatán', 3140.00, 'MXN', true, 
+'La cocina yucateca posee una identidad única dentro de México gracias al uso de ingredientes emblemáticos como achiote, chile habanero, naranja agria y recados tradicionales.', 
+'["Recorrido guiado por el mercado Lucas de Gálvez", "Introducción a ingredientes y cocina tradicional yucateca", "Degustaciones tradicionales durante el recorrido", "Comida tradicional yucateca"]'::jsonb, 
+'{"no_incluye": ["Hospedaje", "Compras personales", "Propinas", "Servicios no especificados"]}'::jsonb, 1,
+'["https://images.unsplash.com/photo-1625938146369-adc83368bda7?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
+
+('tianguis-tradicional-horno-lena', 'Tianguis tradicional y cocina en horno de leña', 'Experiencias de cocina', 'Jalisco', 2860.00, 'MXN', true, 
+'Tonalá conserva una de las tradiciones artesanales y gastronómicas más representativas de Jalisco.', 
+'["Recorrido por el tianguis tradicional de Tonalá", "Comida preparada en horno de leña", "Visita a taller artesanal de alfarería", "Pieza de barro burnido de regalo"]'::jsonb, 
+'{"no_incluye": ["Hospedaje", "Compras adicionales", "Propinas", "Servicios no especificados"]}'::jsonb, 1,
+'["https://images.unsplash.com/photo-1581349485608-9469926a8e5e?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
 -- CATEGORÍA 2: RUTAS GASTRONÓMICAS REGIONALES (ID 2)
-('ruta-cochinita-sabores-mayab', 'Ruta de la Cochinita y Sabores del Mayab', 'RUTA REGIONAL', 'Yucatán', 18590.00, 'MXN', true, 
-'La cocina yucateca es una de las más distintivas. La ruta comienza en Mérida, viaja a una comunidad maya (Yaxunah o Mucuyché) para cocinar cochinita en horno pib con una cocinera tradicional, visita un apiario de miel melipona y concluye en una hacienda restaurada.', 
-'["Recomendación: 1 noche en hotel boutique en Mérida + 1 noche en hacienda restaurada", "Desayuno", "Comida", "Mercados + cocinera maya + horno pib + apiario", "Transporte desde Mérida"]'::jsonb, 
-'{"no_incluye": ["Vuelo a Mérida", "Compras personales", "Hospedaje"]}'::jsonb, 2,
-'["https://images.pexels.com/photos/33614195/pexels-photo-33614195.jpeg"]'::jsonb),
+('cocina-tradicional-mixteca-huajuapan', 'Cocina tradicional mixteca en Huajuapan', 'Rutas gastronómicas', 'Oaxaca', 8690.00, 'MXN', true, 
+'La cocina mixteca es una de las tradiciones gastronómicas más antiguas y menos exploradas de México.', 
+'["Hotel boutique", "Desayuno", "Taller de cocina tradicional mixteca", "Comidas tradicionales", "Visita a productores locales", "Bolsa con productos regionales para llevar"]'::jsonb, 
+'{"no_incluye": ["Compras personales", "Propinas", "Servicios no especificados"]}'::jsonb, 2,
+'["https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
-('ruta-siete-moles-oaxaca', 'Ruta de los Siete Moles de Oaxaca', 'RUTA REGIONAL', 'Oaxaca', 21440.00, 'MXN', true, 
-'El mole oaxaqueño no es uno solo: son siete variedades tradicionales (negro, coloradito, amarillo, verde, rojo, chichilo y manchamanteles). Esta ruta recorre comunidades y cocinas que conservan estas preparaciones ancestrales.', 
-'["Hospedaje recomendado en hotel boutique en Oaxaca", "Desayunos y comidas tradicionales", "Visita a comunidades y mercados de los 7 moles", "Clases con cocineras tradicionales", "Transporte incluido en ruta"]'::jsonb, 
-'{"no_incluye": ["Vuelo a Oaxaca", "Alcohol", "Compras personales", "Hospedaje"]}'::jsonb, 2,
-'["https://images.pexels.com/photos/34550456/pexels-photo-34550456.jpeg"]'::jsonb),
+('ruta-cochinita-sabores-mayab', 'Ruta de la Cochinita y los Sabores del Mayab', 'Rutas gastronómicas', 'Yucatán', 18590.00, 'MXN', true, 
+'La cocina yucateca es una de las más distintivas de México gracias a ingredientes únicos como el achiote, el chile habanero y la naranja agria.', 
+'["1 Noche en Hotel Boutique en Mérida + 1 Noche en Hacienda Restaurada", "Desayuno", "Comida", "Mercados + Cocinera Maya + Horno Pib + Apiario", "Transporte desde Mérida"]'::jsonb, 
+'{"no_incluye": ["Vuelo a Mérida", "Compras Personales"]}'::jsonb, 2,
+'["https://images.unsplash.com/photo-1562252185-16feebe22b25?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
-('ruta-mariscos-costa-sinaloa', 'Ruta de Mariscos en la Costa de Sinaloa', 'RUTA REGIONAL', 'Sinaloa', 16760.00, 'MXN', true, 
-'Sinaloa es una de las despensas marinas más importantes del país. La experiencia comienza en Mazatlán, traslado a Altata para salir en panga con pescadores artesanales y cocinar con la captura del día, continuando hacia la sierra sinaloense en Cosalá.', 
-'["Recomendación de hotel boutique en Mazatlán", "Desayuno y Comida", "Mercado + Panga + Cosalá", "Transporte desde aeropuerto Mazatlán"]'::jsonb, 
-'{"no_incluye": ["Vuelo", "Compras personales", "Hospedaje"]}'::jsonb, 2,
-'["https://images.pexels.com/photos/16741150/pexels-photo-16741150.jpeg"]'::jsonb),
+('ruta-siete-moles-oaxaca', 'Ruta de los Siete Moles de Oaxaca', 'Rutas gastronómicas', 'Oaxaca', 21440.00, 'MXN', true, 
+'El mole oaxaqueño no es uno solo: son siete variedades tradicionales, cada una ligada a una región, celebración y forma distinta de cocinar.', 
+'["Hotel Boutique", "Desayuno", "Comida", "3 Cocineras + 4 Clases", "Mercados", "Transporte Interno"]'::jsonb, 
+'{"no_incluye": ["Vuelo a Oaxaca", "Compras Personales"]}'::jsonb, 2,
+'["https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
-('ruta-cacao-chocolate-tabasco', 'Ruta del Cacao y Chocolate en Tabasco', 'RUTA REGIONAL', 'Tabasco', 11820.00, 'MXN', true, 
-'Tabasco es una de las regiones de origen del cacao en Mesoamérica. Recorreremos haciendas cacaoteras activas para conocer cultivos, fermentación y secado. Incluye un taller práctico de chocolate artesanal desde el grano: tostado en comal y molienda en metate.', 
-'["Recomendación de hospedaje en hacienda boutique", "Desayuno y 2 comidas", "Visita a 2 haciendas cacaoteras", "Taller de chocolate desde el grano", "Transporte desde Villahermosa", "250 g de chocolate propio"]'::jsonb, 
-'{"no_incluye": ["Vuelo", "Compras personales", "Hospedaje"]}'::jsonb, 2,
-'["https://images.pexels.com/photos/7543116/pexels-photo-7543116.jpeg"]'::jsonb),
+('ruta-mariscos-costa-sinaloa', 'Ruta de Mariscos en la Costa de Sinaloa', 'Rutas gastronómicas', 'Sinaloa', 16760.00, 'MXN', true, 
+'Sinaloa es una de las despensas marinas más importantes del país: camarón azul del Pacífico, callo de hacha, almejas blancas, huachinango, pargo y róbalo.', 
+'["Hotel Boutique en Mazatlán", "Desayuno", "Comida", "Mercado + Panga + Cosalá", "Transporte desde Aeropuerto Mazatlán"]'::jsonb, 
+'{"no_incluye": ["Vuelo", "Compras Personales"]}'::jsonb, 2,
+'["https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
-('ruta-maiz-criollo-mixteca', 'Ruta del Maíz Criollo en la Mixteca', 'RUTA REGIONAL', 'Oaxaca', 16630.00, 'MXN', true, 
-'La Mixteca alta de Oaxaca conserva una de las mayores diversidades de maíz criollo. La ruta incluye convivencia con productores locales, caminatas por la milpa, y participación en nixtamalización, elaboración de tortillas a mano y atoles.', 
-'["Recomendación de hospedaje en posada rural", "Desayuno y Comida", "Productores + caminatas + cocina", "1 kg de maíz criollo para llevar"]'::jsonb, 
-'{"no_incluye": ["Vuelo", "Alcohol", "Hospedaje"]}'::jsonb, 2,
-'["https://images.pexels.com/photos/5648605/pexels-photo-5648605.jpeg"]'::jsonb),
+('ruta-cacao-chocolate-tabasco', 'Ruta del Cacao y Chocolate en Tabasco', 'Rutas gastronómicas', 'Tabasco', 11820.00, 'MXN', true, 
+'Tabasco es una de las regiones de origen del cacao en Mesoamérica. Desde tiempos olmecas y mayas, el cacao ha formado parte de la alimentación.', 
+'["Hacienda boutique", "Desayuno", "2 Comidas", "Visita a 2 haciendas cacaoteras", "Taller de chocolate desde el grano", "Transporte desde Villahermosa", "250 g de chocolate de propia hechura"]'::jsonb, 
+'{"no_incluye": ["Vuelo", "Compras personales"]}'::jsonb, 2,
+'["https://images.unsplash.com/photo-1549007994-cb92caebd54b?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
-('ruta-mole-poblano-conventual', 'Ruta del Mole Poblano y Cocina Conventual', 'RUTA REGIONAL', 'Puebla', 7400.00, 'MXN', true, 
-'Muchos de los platillos poblanos surgieron en las cocinas conventuales de los siglos XVII y XVIII. Recorreremos el Museo de la Cocina Poblana, tomaremos clase culinaria de mole en metate y visitaremos a un productor de chile poblano.', 
-'["Recomendación de hotel boutique en Puebla", "Desayuno y 2 comidas", "2 conventos + cocinera + productor"]'::jsonb, 
-'{"no_incluye": ["Vuelo a Puebla", "Alcohol", "Hospedaje"]}'::jsonb, 2,
-'["https://images.pexels.com/photos/27960408/pexels-photo-27960408.jpeg"]'::jsonb),
+('ruta-maiz-criollo-mixteca', 'Ruta del Maíz Criollo en la Mixteca', 'Rutas gastronómicas', 'Oaxaca', 16630.00, 'MXN', true, 
+'México cuenta con 64 razas de maíz criollo documentadas y la Mixteca alta de Oaxaca conserva una de las mayores diversidades del país.', 
+'["Posada Rural", "Desayuno", "Comida", "Productores + Caminatas + Cocina", "Kilo de Maíz Criollo para Llevar"]'::jsonb, 
+'{"no_incluye": ["Vuelo", "Alcohol"]}'::jsonb, 2,
+'["https://images.unsplash.com/photo-1601369324707-160dcbf128a1?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
+
+('ruta-mole-poblano-conventual', 'Ruta del Mole Poblano y la Cocina Conventual', 'Rutas gastronómicas', 'Puebla', 7400.00, 'MXN', true, 
+'La cocina poblana es una de las tradiciones gastronómicas más importantes y documentadas de México. Muchos de sus platillos surgieron en las cocinas conventuales.', 
+'["Hotel Boutique en Puebla", "Desayuno", "2 Comidas", "2 Conventos + Cocinera + Productor"]'::jsonb, 
+'{"no_incluye": ["Vuelo a Puebla", "Alcohol"]}'::jsonb, 2,
+'["https://images.unsplash.com/photo-1541529086526-db283c563270?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
 -- CATEGORÍA 3: RUTAS DE CAFÉ (ID 3)
-('ruta-cafe-veracruz-coatepec', 'Ruta del Café de Veracruz', 'RUTA DE CAFÉ', 'Veracruz', 9230.00, 'MXN', true, 
-'La zona cafetalera del centro de Veracruz produce algunos de los cafés de altura más reconocidos del país. Traslado a una finca en Coatepec para conocer el proceso completo, sesión de cupping profesional, comida en Xico y taller de tostado en Coscomatepec.', 
-'["Recomendación de hotel boutique", "Desayuno y 2 comidas", "2 fincas + tostadora", "Sesión de cupping", "Transporte desde Xalapa"]'::jsonb, 
-'{"no_incluye": ["Vuelo o autobús", "Hospedaje"]}'::jsonb, 3,
-'["https://images.pexels.com/photos/34536647/pexels-photo-34536647.jpeg"]'::jsonb),
+('ruta-cafe-veracruz-coatepec', 'Ruta del Café de Veracruz: Coatepec, Xico, Coscomatepec', 'Rutas gastronómicas', 'Veracruz', 9230.00, 'MXN', true, 
+'La zona cafetalera del centro de Veracruz produce algunos de los cafés de altura más reconocidos del país gracias a sus suelos volcánicos.', 
+'["Hotel Boutique", "Desayuno", "2 Comidas", "2 Fincas + Tostadora", "Cupping", "Transporte desde Xalapa"]'::jsonb, 
+'{"no_incluye": ["Vuelo o Autobús"]}'::jsonb, 3,
+'["https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
-('ruta-cafe-pluma-hidalgo', 'Ruta del Café en Pluma Hidalgo', 'RUTA DE CAFÉ', 'Oaxaca / Veracruz', 10470.00, 'MXN', true, 
-'La experiencia se desarrolla en una finca activa: caminata por cafetales, conocimiento de variedades, participación en la pizca (según temporada) y recorrido por el beneficio de café. Incluye cupping profesional y el tostado de tu propio lote.', 
-'["Recomendación de finca o cabaña boutique", "Desayuno y 2 comidas", "Caminata por cafetales y recorrido por beneficio", "Cata y cupping profesional", "Tostado de tu propio lote", "Transporte"]'::jsonb, 
-'{"no_incluye": ["Vuelo o autobús", "Compras personales", "Hospedaje"]}'::jsonb, 3,
-'["https://images.pexels.com/photos/34944778/pexels-photo-34944778.jpeg"]'::jsonb),
+('ruta-cafe-coatepec-pluma', 'Ruta del Café en Coatepec o Pluma Hidalgo', 'Rutas gastronómicas', 'Veracruz / Oaxaca', 10470.00, 'MXN', true, 
+'México fue durante décadas uno de los principales productores de café del mundo y actualmente mantiene algunas de las regiones cafetaleras de especialidad más importantes.', 
+'["Hospedaje en finca o cabaña boutique", "Desayuno", "2 Comidas", "Caminata por cafetales", "Recorrido por el beneficio de café", "Cata y cupping profesional", "Tostado de tu propio lote (250 g para llevar)", "Transporte desde Xalapa o Pochutla"]'::jsonb, 
+'{"no_incluye": ["Vuelo o autobús", "Compras personales"]}'::jsonb, 3,
+'["https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
 -- CATEGORÍA 4: RUTAS DE VINO Y QUESO (ID 4)
-('ruta-queso-vino-queretaro', 'Ruta del Queso y Vino, Querétaro', 'RUTA ENOLÓGICA', 'Querétaro', 13220.00, 'MXN', true, 
-'Querétaro se ha consolidado combinando producción de vino de altura con quesos artesanales. La ruta recorre vinícolas y queserías boutique del Bajío, con catas guiadas y gastronomía regional queretana.', 
-'["Recomendación de hotel boutique", "Desayunos y comidas", "Visitas a vinícolas y queserías", "Catas de vino y queso guiadas", "Transporte incluido en ruta"]'::jsonb, 
-'{"no_incluye": ["Vuelo", "Compras personales", "Hospedaje"]}'::jsonb, 4,
-'["https://images.pexels.com/photos/32306361/pexels-photo-32306361.jpeg"]'::jsonb),
+('ruta-queso-vino-queretaro', 'Ruta del Queso y Vino, Querétaro', 'Rutas gastronómicas', 'Querétaro', 13220.00, 'MXN', true, 
+'Querétaro se ha consolidado como una de las regiones gastronómicas y vinícolas más importantes del país, combinando producción artesanal de quesos europeos con vinos del semidesierto.', 
+'["Hotel Boutique", "Desayuno", "2 Comidas", "3 Vinícolas + 2 Queserías con Cata", "Sommelier"]'::jsonb, 
+'{"no_incluye": ["Botellas o Quesos Adicionales", "Alcohol fuera de las Catas"]}'::jsonb, 4,
+'["https://images.unsplash.com/photo-1528823872057-9c018a7a7553?q=80&w=1000&auto=format&fit=crop"]'::jsonb),
 
-('valle-guadalupe-tres-casas', 'Valle de Guadalupe: Tres Casas Boutique', 'RUTA ENOLÓGICA', 'Baja California', 15580.00, 'MXN', true, 
-'El Valle de Guadalupe produce más del 80% del vino mexicano. La experiencia recorre tres pequeñas vinícolas boutique con producción artesanal. Incluye degustaciones guiadas de perfiles aromáticos y comidas rodeados de viñedos con un sommelier privado.', 
-'["Recomendación de hotel de viñedo", "Desayuno y 2 comidas", "Visita técnica a 3 vinícolas boutique", "Cata de 12 vinos", "Sommelier privado", "Transporte desde Tijuana o Ensenada"]'::jsonb, 
-'{"no_incluye": ["Vuelo", "Botellas adicionales", "Compras personales", "Hospedaje"]}'::jsonb, 4,
-'["https://images.pexels.com/photos/33526542/pexels-photo-33526542.jpeg"]'::jsonb);
+('valle-guadalupe-tres-casas', 'Valle de Guadalupe: tres casas boutique con sommelier', 'Rutas gastronómicas', 'Baja California', 15580.00, 'MXN', true, 
+'El Valle de Guadalupe produce actualmente más del 80% del vino mexicano y se ha consolidado como la región vinícola más importante del país.', 
+'["Hotel de viñedo", "Desayuno", "Visita técnica a 3 vinícolas boutique", "Cata de 12 vinos", "2 Comidas (incluyendo restaurante en viñedo)", "Sommelier privado", "Transporte desde Tijuana o Ensenada"]'::jsonb, 
+'{"no_incluye": ["Vuelo", "Botellas adicionales", "Compras personales"]}'::jsonb, 4,
+'["https://images.unsplash.com/photo-1599509221192-5a9f7f37ca2a?q=80&w=1000&auto=format&fit=crop"]'::jsonb);
 
 -- =====================================================================================
--- 6. INSERTAR DETALLES MUNDIAL (FIFA)
+-- 6. INSERTAR DETALLES MUNDIAL (FIFA) CON IMÁGENES ACTUALIZADAS
 -- =====================================================================================
 INSERT INTO public.fifa_experiences_rutae (title, subtitle, description, items, image_url, order_index) VALUES
 
 ('Estadios y Museos', 'Recorridos Históricos', 'Visitas guiadas a los templos del fútbol y acceso a zonas restringidas.', 
 '["Visitas guiadas a estadios FIFA y campos históricos", "Acceso a vestidores y zonas VIP (fotos y experiencias interactivas)", "Recorridos por museos de fútbol y exhibiciones temáticas"]'::jsonb, 
-'https://images.pexels.com/photos/37463566/pexels-photo-37463566.jpeg', 1),
+'https://images.unsplash.com/photo-1518605368461-1e1e38ce8058?q=80&w=1000&auto=format&fit=crop', 1),
 
 ('Fan Experiences', 'Interacción Total', 'Zonas de realidad virtual y encuentros con leyendas del deporte.', 
 '["Clínicas de fútbol y retos de habilidades", "Realidad virtual de partidos históricos", "Meet & greet con leyendas"]'::jsonb, 
-'https://images.pexels.com/photos/38109922/pexels-photo-38109922.jpeg', 2),
+'https://images.unsplash.com/photo-1592030581891-6ebac71d3af2?q=80&w=1000&auto=format&fit=crop', 2),
 
 ('Viewing Parties', 'Eventos en Vivo', 'Proyección de partidos en pantallas gigantes con ambiente temático.', 
 '["Pantallas gigantes", "Trivia y juegos recreativos", "Catering temático y snacks"]'::jsonb, 
-'https://images.pexels.com/photos/23495482/pexels-photo-23495482.jpeg', 3),
+'https://images.unsplash.com/photo-1614632537197-38a4705f4649?q=80&w=1000&auto=format&fit=crop', 3),
 
 ('Cultura y Ciudad', 'Recorridos Urbanos', 'Explora el lado futbolero de las sedes mundialistas.', 
 '["Street football tours", "Bares deportivos icónicos", "Arte urbano y murales de fútbol"]'::jsonb, 
-'https://images.pexels.com/photos/13517352/pexels-photo-13517352.jpeg', 4),
+'https://images.unsplash.com/photo-1516738901171-8eb4fc13bd20?q=80&w=1000&auto=format&fit=crop', 4),
 
 ('Experiencias educativas', 'Historia del fútbol y estrategias de juego', 'Descubre más acerca del fútbol y domina la cancha.', 
 '["Talleres tácticos", "Trivia con premios", "Historia de los mundiales"]'::jsonb, 
-'https://images.pexels.com/photos/38233935/pexels-photo-38233935.jpeg', 5);
+'https://images.unsplash.com/photo-1508344928928-7137b29de218?q=80&w=1000&auto=format&fit=crop', 5);
