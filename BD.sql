@@ -4,27 +4,27 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 -- =====================================================================================
 -- 1. LIMPIEZA PREVIA (Borramos todo el historial de la BD)
 -- =====================================================================================
-DROP TABLE IF EXISTS public.booking_items_expgo CASCADE;
-DROP TABLE IF EXISTS public.cart_items_expgo CASCADE;
-DROP TABLE IF EXISTS public.bookings_expgo CASCADE;
-DROP TABLE IF EXISTS public.activity_packages_expgo CASCADE;
-DROP TABLE IF EXISTS public.activities_expgo CASCADE;
-DROP TABLE IF EXISTS public.categories_expgo CASCADE;
-DROP TABLE IF EXISTS public.customers_expgo CASCADE;
-DROP TABLE IF EXISTS public.contact_messages_expgo CASCADE;
-DROP TABLE IF EXISTS public.custom_quotes_expgo CASCADE;
-DROP TABLE IF EXISTS public.fifa_experiences_expgo CASCADE;
+DROP TABLE IF EXISTS public.booking_items_rutae CASCADE;
+DROP TABLE IF EXISTS public.cart_items_rutae CASCADE;
+DROP TABLE IF EXISTS public.bookings_rutae CASCADE;
+DROP TABLE IF EXISTS public.activity_packages_rutae CASCADE;
+DROP TABLE IF EXISTS public.activities_rutae CASCADE;
+DROP TABLE IF EXISTS public.categories_rutae CASCADE;
+DROP TABLE IF EXISTS public.customers_rutae CASCADE;
+DROP TABLE IF EXISTS public.contact_messages_rutae CASCADE;
+DROP TABLE IF EXISTS public.custom_quotes_rutae CASCADE;
+DROP TABLE IF EXISTS public.fifa_experiences_rutae CASCADE;
 
 -- =====================================================================================
 -- 2. CREACIÓN DE TABLAS
 -- =====================================================================================
-CREATE TABLE public.categories_expgo (
+CREATE TABLE public.categories_rutae (
   id SERIAL PRIMARY KEY,
   name VARCHAR NOT NULL,
   slug VARCHAR NOT NULL UNIQUE
 );
 
-CREATE TABLE public.activities_expgo (
+CREATE TABLE public.activities_rutae (
   id SERIAL PRIMARY KEY,
   slug VARCHAR NOT NULL UNIQUE, 
   title VARCHAR NOT NULL,
@@ -37,12 +37,12 @@ CREATE TABLE public.activities_expgo (
   suggested_route JSONB DEFAULT '[]'::jsonb, 
   included JSONB DEFAULT '[]'::jsonb, 
   logistics JSONB DEFAULT '{}'::jsonb, 
-  category_id INTEGER REFERENCES public.categories_expgo(id),
+  category_id INTEGER REFERENCES public.categories_rutae(id),
   images JSONB DEFAULT '[]'::jsonb, 
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-CREATE TABLE public.customers_expgo (
+CREATE TABLE public.customers_rutae (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   first_name VARCHAR NOT NULL,
   last_name VARCHAR NOT NULL,
@@ -51,7 +51,7 @@ CREATE TABLE public.customers_expgo (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-CREATE TABLE public.custom_quotes_expgo (
+CREATE TABLE public.custom_quotes_rutae (
   id SERIAL PRIMARY KEY,
   customer_name VARCHAR NOT NULL,
   customer_email VARCHAR NOT NULL,
@@ -65,7 +65,7 @@ CREATE TABLE public.custom_quotes_expgo (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-CREATE TABLE public.contact_messages_expgo (
+CREATE TABLE public.contact_messages_rutae (
   id SERIAL PRIMARY KEY,
   full_name VARCHAR,
   phone VARCHAR,
@@ -74,19 +74,19 @@ CREATE TABLE public.contact_messages_expgo (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-CREATE TABLE public.cart_items_expgo (
+CREATE TABLE public.cart_items_rutae (
   id SERIAL PRIMARY KEY,
   session_id VARCHAR NOT NULL,
-  activity_id INTEGER REFERENCES public.activities_expgo(id),
+  activity_id INTEGER REFERENCES public.activities_rutae(id),
   scheduled_date DATE NOT NULL,
   scheduled_time TIME,
   pax_qty INTEGER DEFAULT 1,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-CREATE TABLE public.bookings_expgo (
+CREATE TABLE public.bookings_rutae (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  customer_id UUID REFERENCES public.customers_expgo(id),
+  customer_id UUID REFERENCES public.customers_rutae(id),
   session_id VARCHAR, 
   total_amount NUMERIC NOT NULL,
   payment_status VARCHAR DEFAULT 'pending',
@@ -102,10 +102,10 @@ CREATE TABLE public.bookings_expgo (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-CREATE TABLE public.booking_items_expgo (
+CREATE TABLE public.booking_items_rutae (
   id SERIAL PRIMARY KEY,
-  booking_id UUID REFERENCES public.bookings_expgo(id),
-  activity_id INTEGER REFERENCES public.activities_expgo(id),
+  booking_id UUID REFERENCES public.bookings_rutae(id),
+  activity_id INTEGER REFERENCES public.activities_rutae(id),
   scheduled_date DATE NOT NULL,
   scheduled_time TIME,
   pax_qty INTEGER DEFAULT 1,
@@ -113,7 +113,7 @@ CREATE TABLE public.booking_items_expgo (
   custom_destination VARCHAR
 );
 
-CREATE TABLE public.fifa_experiences_expgo (
+CREATE TABLE public.fifa_experiences_rutae (
   id SERIAL PRIMARY KEY,
   title VARCHAR NOT NULL,
   subtitle VARCHAR,
@@ -126,26 +126,26 @@ CREATE TABLE public.fifa_experiences_expgo (
 -- =====================================================================================
 -- 3. POLÍTICAS DE SEGURIDAD RLS
 -- =====================================================================================
-ALTER TABLE public.categories_expgo ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.activities_expgo ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.fifa_experiences_expgo ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.customers_expgo ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.bookings_expgo ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.booking_items_expgo ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.custom_quotes_expgo ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.categories_rutae ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.activities_rutae ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.fifa_experiences_rutae ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.customers_rutae ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.bookings_rutae ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.booking_items_rutae ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.custom_quotes_rutae ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Lectura pública catálogos" ON public.categories_expgo FOR SELECT USING (true);
-CREATE POLICY "Lectura pública actividades" ON public.activities_expgo FOR SELECT USING (true);
-CREATE POLICY "Lectura pública fifa" ON public.fifa_experiences_expgo FOR SELECT USING (true);
-CREATE POLICY "Acceso total a clientes en checkout" ON public.customers_expgo FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Acceso total a reservas en checkout" ON public.bookings_expgo FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Acceso total a items de reserva" ON public.booking_items_expgo FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Permitir inserción anónima cotizaciones" ON public.custom_quotes_expgo FOR INSERT WITH CHECK (true);
+CREATE POLICY "Lectura pública catálogos" ON public.categories_rutae FOR SELECT USING (true);
+CREATE POLICY "Lectura pública actividades" ON public.activities_rutae FOR SELECT USING (true);
+CREATE POLICY "Lectura pública fifa" ON public.fifa_experiences_rutae FOR SELECT USING (true);
+CREATE POLICY "Acceso total a clientes en checkout" ON public.customers_rutae FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Acceso total a reservas en checkout" ON public.bookings_rutae FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Acceso total a items de reserva" ON public.booking_items_rutae FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Permitir inserción anónima cotizaciones" ON public.custom_quotes_rutae FOR INSERT WITH CHECK (true);
 
 -- =====================================================================================
 -- 4. INSERTAR CATEGORÍAS (Las 4 del Catálogo TasteMex)
 -- =====================================================================================
-INSERT INTO public.categories_expgo (name, slug) VALUES 
+INSERT INTO public.categories_rutae (name, slug) VALUES 
 ('Talleres de Cocina y Mercados', 'talleres-mercados'),
 ('Rutas Gastronómicas Regionales', 'rutas-regionales'),
 ('Rutas de Café', 'rutas-cafe'),
@@ -154,7 +154,7 @@ INSERT INTO public.categories_expgo (name, slug) VALUES
 -- =====================================================================================
 -- 5. MIGRACIÓN DEL CATÁLOGO DE RUTAS GASTRONÓMICAS
 -- =====================================================================================
-INSERT INTO public.activities_expgo (slug, title, plan_type, destination, price, currency, tax_included, description, included, logistics, category_id, images) VALUES
+INSERT INTO public.activities_rutae (slug, title, plan_type, destination, price, currency, tax_included, description, included, logistics, category_id, images) VALUES
 
 -- CATEGORÍA 1: TALLERES DE COCINA Y MERCADOS (ID 1)
 ('cocina-tradicional-cuetzalan', 'Cocina Tradicional en Cuetzalan', 'TALLER', 'Puebla', 2800.00, 'MXN', true, 
@@ -265,7 +265,7 @@ INSERT INTO public.activities_expgo (slug, title, plan_type, destination, price,
 -- =====================================================================================
 -- 6. INSERTAR DETALLES MUNDIAL (FIFA)
 -- =====================================================================================
-INSERT INTO public.fifa_experiences_expgo (title, subtitle, description, items, image_url, order_index) VALUES
+INSERT INTO public.fifa_experiences_rutae (title, subtitle, description, items, image_url, order_index) VALUES
 
 ('Estadios y Museos', 'Recorridos Históricos', 'Visitas guiadas a los templos del fútbol y acceso a zonas restringidas.', 
 '["Visitas guiadas a estadios FIFA y campos históricos", "Acceso a vestidores y zonas VIP (fotos y experiencias interactivas)", "Recorridos por museos de fútbol y exhibiciones temáticas"]'::jsonb, 

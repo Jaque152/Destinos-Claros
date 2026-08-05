@@ -29,14 +29,14 @@ function ExperienciasContent() {
     async function fetchData() {
       setLoading(true);
       try {
-        const { data: catData } = await supabase.from('categories_expgo').select('*');
+        const { data: catData } = await supabase.from('categories_rutae').select('*');
         if (catData) setCategories(catData);
 
         const { data: actData } = await supabase
-          .from('activities_expgo')
+          .from('activities_rutae')
           .select(`
             id, title, slug, plan_type, destination, price, description, images, category_id,
-            categories:categories_expgo (id, name, slug)
+            categories:categories_rutae (id, name, slug)
           `);
 
         if (actData) {

@@ -129,8 +129,8 @@ export default function ExperienceDetailPage() {
       setLoading(true);
       try {
         const { data: activity } = await supabase
-          .from('activities_expgo')
-          .select('*, categories:categories_expgo(name, slug)')
+          .from('activities_rutae')
+          .select('*, categories:categories_rutae(name, slug)')
           .eq('id', params.id)
           .single();
         if (activity) setExperience(activity as Experience);

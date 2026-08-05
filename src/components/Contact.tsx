@@ -20,7 +20,7 @@ export function Contact() {
     
     try {
       try {
-        const { error: dbError } = await supabase.from("contact_messages_expgo").insert([
+        const { error: dbError } = await supabase.from("contact_messages_rutae").insert([
           { full_name: formData.name, email: formData.email, phone: formData.phone, message: formData.message }
         ]);
         if (dbError) console.error("BD Error:", dbError.message);
