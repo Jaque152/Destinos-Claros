@@ -97,8 +97,9 @@ export function Footer() {
           <p>© {new Date().getFullYear()} RUTAE <T>Todos los derechos reservados.</T></p>
           
           <div className="flex gap-6">
-            <Link href={`/${locale}/aviso-de-privacidad`} className="hover:text-white transition-colors"><T>Privacidad</T></Link>
-            <Link href={`/${locale}/terminos`} className="hover:text-white transition-colors"><T>Términos</T></Link>
+            <Link href={`/${locale}/aviso-de-privacidad`} className="hover:text-white transition-colors"><T>Aviso de Privacidad</T></Link>
+            <Link href={`/${locale}/terminos-y-condiciones`} className="hover:text-white transition-colors"><T>Términos y Condiciones</T></Link>
+            <Link href={`/${locale}/politica-de-cancelacion`} className="hover:text-white transition-colors"><T>Políticas de Reembolso</T></Link>
           </div>
         </div>
 
