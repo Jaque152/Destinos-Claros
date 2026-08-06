@@ -35,7 +35,7 @@ export function Footer() {
               <T>Concierge Privado</T>
             </span>
             <p className="text-white/60 font-sans text-sm leading-relaxed mb-6">
-              Ciudad de México, MX.<br/>
+              Av. Bosque de los Cedros 100 · Bosques de las Lomas · 05120 · CDMX, México.<br/>
               Redefiniendo la hospitalidad y la alta gastronomía de origen.
             </p>
             <a href="mailto:hola@rutae.com.mx" className="text-white hover:text-primary transition-colors text-sm font-bold tracking-widest uppercase">
