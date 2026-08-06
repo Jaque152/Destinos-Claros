@@ -61,8 +61,10 @@ export default function CotizarPage() {
   };
 
   const minDateStr = new Date(Date.now() + 86400000).toISOString().split("T")[0];
-  const inputClass = "w-full bg-transparent border-b border-white/20 pb-4 text-2xl md:text-4xl font-display font-bold text-white placeholder:text-white/20 focus:border-primary outline-none rounded-none transition-colors";
-  const labelClass = "block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-4";
+  
+  // CLASES CORREGIDAS
+  const inputClass = "w-full bg-transparent border-b border-white/20 px-4 pt-4 pb-5 text-base md:text-lg font-sans font-light text-white placeholder:text-white/20 focus:border-primary outline-none rounded-none transition-colors leading-relaxed";
+  const labelClass = "block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-2 pl-4";
 
   if (showSuccess) {
     return (
@@ -106,7 +108,7 @@ export default function CotizarPage() {
                 <div className="group"><label className={labelClass}><T>Fecha de Inicio *</T></label><input type="date" style={{ colorScheme: 'dark' }} value={formData.startDate} onChange={(e) => setFormData({ ...formData, startDate: e.target.value })} min={minDateStr} required className={`${inputClass} [&::-webkit-calendar-picker-indicator]:invert opacity-50 focus:opacity-100 cursor-pointer`} /></div>
                 <div className="group"><label className={labelClass}><T>Viajeros</T></label><input type="number" value={formData.travelers || ''} onChange={(e) => setFormData({ ...formData, travelers: parseInt(e.target.value) || 1 })} min={1} className={inputClass} placeholder="2" /></div>
                 <div className="lg:col-span-2 group"><label className={labelClass}><T>Presupuesto Estimado</T></label><select value={formData.budget} onChange={(e) => setFormData({ ...formData, budget: e.target.value })} className={`${inputClass} cursor-pointer appearance-none`}><option value="" disabled className="text-white/20">{phSelectRange}</option>{BUDGET_OPTIONS.map((o) => <TranslatedOption key={o} value={o} />)}</select></div>
-                <div className="lg:col-span-2 group"><label className={labelClass}><T>Visión Sensorial</T></label><textarea value={formData.requirements} onChange={(e) => setFormData({ ...formData, requirements: e.target.value })} placeholder={phRequirements} rows={2} className={`${inputClass} resize-none min-h-[100px] text-xl md:text-3xl`} /></div>
+                <div className="lg:col-span-2 group"><label className={labelClass}><T>Visión Sensorial</T></label><textarea value={formData.requirements} onChange={(e) => setFormData({ ...formData, requirements: e.target.value })} placeholder={phRequirements} rows={3} className={`${inputClass} resize-none min-h-[120px]`} /></div>
               </div>
             </div>
 

@@ -43,14 +43,14 @@ export function Contact() {
     }
   };
 
-  const inputStyles = "w-full bg-transparent border-b border-white/20 pb-4 text-3xl md:text-5xl font-display font-bold text-white placeholder:text-white/10 focus:border-primary outline-none transition-colors rounded-none";
+  // CLASES CORREGIDAS: font-sans, tamaño moderado, px-4 para la "J", pb-5 para la "g", y leading-relaxed.
+  const inputStyles = "w-full bg-transparent border-b border-white/20 px-4 pt-4 pb-5 text-base md:text-lg font-sans font-light text-white placeholder:text-white/10 focus:border-primary outline-none transition-colors rounded-none leading-relaxed";
 
   return (
     <section id="contacto" className="relative bg-background pt-32 pb-40 border-t border-white/5">
       <div className="absolute inset-0 bg-texture mix-blend-overlay opacity-30 pointer-events-none" />
       <div className="container mx-auto px-6 lg:px-12 max-w-screen-xl relative z-10">
         
-        {/* Cabecera Gigante */}
         <div className="mb-20 md:mb-32">
           <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-6 block border-l-2 border-primary pl-4">
             <T>Concierge</T>
@@ -79,26 +79,25 @@ export function Contact() {
                <div className="text-red-400 flex gap-4 items-center bg-red-500/10 p-6 border border-red-500/20 text-xs font-bold uppercase tracking-widest"><AlertCircle className="w-4 h-4"/>{errorMessage}</div>
             )}
 
-            {/* FORMULARIO BRUTALISTA */}
             <div className="group">
-              <label className="block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-6"><T>Nombre Completo</T></label>
+              <label className="block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-2 pl-4"><T>Nombre Completo</T></label>
               <input required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className={inputStyles} placeholder="JOHN DOE" />
             </div>
 
             <div className="grid md:grid-cols-2 gap-20 md:gap-24">
               <div className="group">
-                <label className="block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-6"><T>Correo Electrónico</T></label>
+                <label className="block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-2 pl-4"><T>Correo Electrónico</T></label>
                 <input required type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className={inputStyles} placeholder="HELLO@MAIL.COM" />
               </div>
               <div className="group">
-                <label className="block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-6"><T>Teléfono</T></label>
+                <label className="block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-2 pl-4"><T>Teléfono</T></label>
                 <input required type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className={inputStyles} placeholder="+52" />
               </div>
             </div>
 
             <div className="group">
-              <label className="block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-6"><T>Visión Sensorial</T></label>
-              <textarea required value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} rows={2} className={`${inputStyles} resize-none min-h-[120px]`} placeholder={locale === 'en' ? 'YOUR EXPECTATIONS...' : 'TUS EXPECTATIVAS...'} />
+              <label className="block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-2 pl-4"><T>Visión Sensorial</T></label>
+              <textarea required value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} rows={3} className={`${inputStyles} resize-none min-h-[120px]`} placeholder={locale === 'en' ? 'YOUR EXPECTATIONS...' : 'TUS EXPECTATIVAS...'} />
             </div>
 
             <div className="flex justify-end pt-8 border-t border-white/10">

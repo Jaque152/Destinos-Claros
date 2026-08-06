@@ -29,14 +29,14 @@ function ExperienciasContent() {
     async function fetchData() {
       setLoading(true);
       try {
-        const { data: catData } = await supabase.from('categories_rutae').select('*');
+        const { data: catData } = await supabase.from('categories_expgo').select('*');
         if (catData) setCategories(catData);
 
         const { data: actData } = await supabase
-          .from('activities_rutae')
+          .from('activities_expgo')
           .select(`
             id, title, slug, plan_type, destination, price, description, images, category_id,
-            categories:categories_rutae (id, name, slug)
+            categories:categories_expgo (id, name, slug)
           `);
 
         if (actData) {
@@ -96,9 +96,12 @@ function ExperienciasContent() {
           
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12 pt-10 md:pt-20 mb-12">
             <div>
-              <span className="text-[20px] font-bold uppercase tracking-[0.4em] text-primary mb-6 block border-l-2 border-primary pl-4">
+              <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-6 block border-l-2 border-primary pl-4">
                 <T>Colección de Experiencias</T>
               </span>
+              <h1 className="text-6xl md:text-8xl lg:text-[11rem] font-serif font-black tracking-tighter text-white uppercase leading-[0.8]">
+                ORIGEN<span className="text-primary">.</span>
+              </h1>
             </div>
 
             <div className="w-full lg:w-80">
@@ -143,7 +146,7 @@ function ExperienciasContent() {
         </div>
 
         {/* =========================================================
-            LISTA DE RUTAS (Imágenes a Sangre y Alternadas - CORREGIDO)
+            LISTA DE RUTAS (Imágenes a Sangre ajustadas)
             ========================================================= */}
         <section className="w-full border-t border-white/10">
           
@@ -160,12 +163,16 @@ function ExperienciasContent() {
                 const isEven = index % 2 === 0;
 
                 return (
+                  // Usamos items-stretch para que ambos lados midan lo mismo siempre
                   <article key={exp.id} className="w-full border-b border-white/10 flex flex-col lg:flex-row items-stretch group overflow-hidden bg-background">
                     
-                    {/* BLOQUE DE IMAGEN (55% del ancho) - Alterna Izquierda/Derecha */}
-                    <div className={`w-full lg:w-[55%] h-[50vh] lg:h-[75vh] relative overflow-hidden bg-black shrink-0 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-                      <div className="absolute inset-0 bg-background/20 mix-blend-overlay z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
-                      <Link href={`/${locale}/experiencias/${exp.id}`}>
+                    {/* BLOQUE DE IMAGEN (Corregido para evitar huecos negros) */}
+                    {/* h-[50vh] en móvil, pero h-auto en desktop para igualar al texto */}
+                    <div className={`w-full lg:w-[55%] h-[50vh] lg:h-auto relative overflow-hidden bg-black shrink-0 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                      <div className="absolute inset-0 bg-background/20 mix-blend-overlay z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
+                      
+                      {/* El Link ahora abarca el 100% absoluto de la caja */}
+                      <Link href={`/${locale}/experiencias/${exp.id}`} className="block absolute inset-0 w-full h-full z-10">
                         <Image 
                           src={thumbImage} alt={exp.title} fill sizes="(max-width: 1200px) 100vw, 55vw"
                           className="object-cover scale-100 group-hover:scale-105 grayscale-[30%] group-hover:grayscale-0 transition-all duration-[1.5s]" 
@@ -173,7 +180,7 @@ function ExperienciasContent() {
                       </Link>
                     </div>
 
-                    {/* BLOQUE DE TEXTO (45% del ancho) - min-w-0 corrige el overflow flexbox */}
+                    {/* BLOQUE DE TEXTO */}
                     <div className={`w-full lg:w-[45%] relative flex flex-col justify-center p-8 md:p-14 xl:p-20 min-w-0 ${isEven ? 'lg:order-2 lg:border-l' : 'lg:order-1 lg:border-r'} border-white/10`}>
                       
                       {/* Marca de Agua Gigante */}
@@ -183,7 +190,6 @@ function ExperienciasContent() {
 
                       <div className="relative z-10 h-full flex flex-col justify-center w-full">
                         
-                        {/* Etiquetas con flex-wrap para que no colapsen */}
                         <div className="flex flex-wrap justify-between items-start gap-4 mb-8">
                           <span className="text-[10px] font-bold text-primary uppercase tracking-[0.4em] break-words">
                             <T>{exp.destination}</T>
@@ -193,7 +199,6 @@ function ExperienciasContent() {
                           </span>
                         </div>
                         
-                        {/* Título Responsivo y con Interlineado Adecuado */}
                         <h3 className="text-3xl md:text-4xl xl:text-5xl font-display font-bold uppercase tracking-tight text-white mb-8 leading-[1.1] break-words">
                           <Link href={`/${locale}/experiencias/${exp.id}`} className="hover:text-white/60 transition-colors">
                             <T>{exp.title}</T>
@@ -204,14 +209,13 @@ function ExperienciasContent() {
                           <T>{exp.description}</T>
                         </p>
 
-                        {/* Pie de la tarjeta */}
                         <div className="mt-auto border-t border-white/10 pt-8 flex items-end justify-between gap-4 flex-wrap">
                           <div>
                             <span className="block text-[9px] font-bold text-white/30 uppercase tracking-[0.3em] mb-2"><T>Inversión</T></span>
                             <span className="text-2xl font-serif font-bold text-white whitespace-nowrap">{formatPrice(exp.price)}</span>
                           </div>
                           
-                          <Link href={`/${locale}/experiencias/${exp.id}`} className="w-12 h-12 border border-white/20 rounded-full flex items-center justify-center group-hover:bg-primary group-hover:border-primary shrink-0 transition-all">
+                          <Link href={`/${locale}/experiencias/${exp.id}`} className="w-12 h-12 border border-white/20 rounded-full flex items-center justify-center group-hover:bg-primary group-hover:border-primary shrink-0 transition-all relative z-20">
                             <ArrowRight className="w-5 h-5 text-white group-hover:text-background transition-colors" />
                           </Link>
                         </div>

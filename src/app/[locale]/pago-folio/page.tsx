@@ -53,9 +53,9 @@ export default function PagoFolioPage() {
   minDate.setDate(minDate.getDate() + 1);
   const minDateStr = minDate.toISOString().split("T")[0];
 
-  // ESTILOS BRUTALISTAS
-  const inputClass = "w-full bg-transparent border-b border-white/20 pb-4 text-2xl md:text-3xl font-display font-bold text-white placeholder:text-white/20 focus:border-primary outline-none rounded-none transition-colors";
-  const labelClass = "block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-4";
+  // CLASES CORREGIDAS
+  const inputClass = "w-full bg-transparent border-b border-white/20 px-4 pt-4 pb-5 text-base md:text-lg font-sans font-light text-white placeholder:text-white/20 focus:border-primary outline-none rounded-none transition-colors leading-relaxed";
+  const labelClass = "block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-2 pl-4";
 
   return (
     <div className="min-h-screen flex flex-col bg-background selection:bg-primary/30 relative">
@@ -80,19 +80,18 @@ export default function PagoFolioPage() {
           <div className="bg-black border border-white/10 p-10 md:p-20 shadow-2xl">
             <form onSubmit={handleConfirmarReserva} className="flex flex-col gap-20">
               
-              {/* Monto Monumental */}
               <div>
-                <label className="block text-[20px] font-bold text-primary uppercase tracking-[0.4em] mb-6"><T>Valor de Inversión (MXN)</T></label>
+                <label className="block text-[10px] font-bold text-primary uppercase tracking-[0.4em] mb-4 pl-4"><T>Valor de Inversión (MXN)</T></label>
                 <div className="flex items-end gap-6 border-b border-white pb-6 focus-within:border-primary transition-colors">
-                  <span className="text-5xl md:text-7xl font-serif italic text-white leading-none">$</span>
+                  <span className="text-4xl md:text-6xl font-serif italic text-white/30 leading-none pl-2 pb-2">$</span>
+                  {/* Monto corregido con padding para que los números grandes no choquen */}
                   <input 
                     type="text" value={monto} onChange={handleMontoChange} placeholder="0.00" required
-                    className="border-none bg-transparent p-0 text-6xl md:text-8xl lg:text-9xl font-display font-black/20 text-white focus:outline-none focus-visible:ring-0 shadow-none h-auto placeholder:text-white/10 tracking-tighter w-full"
+                    className="border-none bg-transparent px-4 pb-2 pt-2 text-5xl md:text-7xl font-sans font-black text-white focus:outline-none focus-visible:ring-0 shadow-none h-auto placeholder:text-white/10 tracking-tighter w-full leading-none"
                   />
                 </div>
               </div>
 
-              {/* Grid de Datos Confidenciales */}
               <div className="grid md:grid-cols-2 gap-16 md:gap-24">
                 <div className="group">
                   <label className={labelClass}><T>Titular de la Reserva</T></label>
@@ -112,7 +111,6 @@ export default function PagoFolioPage() {
                 </div>
               </div>
 
-              {/* Botón */}
               <div className="pt-8 border-t border-white/10 flex justify-end">
                 <button type="submit" disabled={!isFormValid} className="w-full md:w-auto h-16 px-16 bg-white hover:bg-primary text-black hover:text-white font-bold tracking-[0.4em] uppercase text-[10px] transition-all disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center gap-4 group">
                   <T>Añadir al Dossier</T>

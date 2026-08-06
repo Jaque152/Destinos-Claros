@@ -67,8 +67,9 @@ function CheckoutContent() {
     setCardInfo({ ...cardInfo, expiry: val });
   };
 
-  const inputClass = "w-full h-14 border-0 border-b border-white/20 bg-transparent focus-visible:ring-0 focus-visible:border-primary rounded-none px-0 font-sans text-lg text-white placeholder:text-white/20 transition-colors";
-  const labelClass = "text-[10px] font-bold uppercase tracking-[0.4em] text-white/40 mb-2 block";
+  // CLASES CORREGIDAS
+  const inputClass = "w-full bg-transparent border-b border-white/20 px-4 pt-4 pb-5 text-base md:text-lg font-sans font-light text-white placeholder:text-white/20 focus:border-primary outline-none rounded-none transition-colors leading-relaxed";
+  const labelClass = "text-[10px] font-bold uppercase tracking-[0.4em] text-white/40 mb-2 pl-4 block";
 
   if (showSuccess) {
     return (
@@ -94,7 +95,6 @@ function CheckoutContent() {
         <form onSubmit={handleSubmit} className="grid lg:grid-cols-12 gap-16 lg:gap-24 items-start">
           <div className="lg:col-span-7 xl:col-span-8 space-y-20">
             
-            {/* Panel de Contacto */}
             <div className="border-t border-white/10 pt-10">
               <h2 className="text-2xl font-display font-bold uppercase tracking-tight text-white mb-10 flex items-center gap-4"><User className="text-primary w-5 h-5"/><T>Datos del Titular</T></h2>
               <div className="grid sm:grid-cols-2 gap-x-12 gap-y-10">
@@ -105,7 +105,6 @@ function CheckoutContent() {
               </div>
             </div>
               
-            {/* Panel de Facturación */}
             <div className="border-t border-white/10 pt-10">
               <h2 className="text-2xl font-display font-bold uppercase tracking-tight text-white mb-10 flex items-center gap-4"><MapPin className="text-primary w-5 h-5"/><T>Facturación</T></h2>
               <div className="grid sm:grid-cols-2 gap-x-12 gap-y-10">
@@ -120,21 +119,19 @@ function CheckoutContent() {
                   <input type="checkbox" checked={addNotes} onChange={(e)=>setAddNotes(e.target.checked)} className="w-4 h-4 accent-primary bg-transparent border-white/20" />
                   <T>Añadir indicaciones al concierge (Opcional)</T>
                 </label>
-                {addNotes && <textarea value={orderNotes} onChange={(e) => setOrderNotes(e.target.value)} className="w-full bg-transparent border-0 border-b border-white/20 mt-6 min-h-[80px] font-sans text-lg text-white focus:outline-none resize-none placeholder:text-white/20" placeholder="Alergias, peticiones..." />}
+                {addNotes && <textarea value={orderNotes} onChange={(e) => setOrderNotes(e.target.value)} className="w-full bg-transparent border-0 border-b border-white/20 mt-6 min-h-[100px] p-4 font-sans text-base leading-relaxed text-white focus:outline-none resize-none placeholder:text-white/20" placeholder="Alergias, peticiones..." />}
               </div>
             </div>
 
-            {/* Panel de Pago Etomin Integrado */}
             <div className="bg-white/5 border border-white/10 p-10 md:p-16 relative">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 border-b border-white/10 pb-8">
                 <h2 className="text-2xl font-display font-bold uppercase tracking-tight text-white flex items-center gap-4">
                   <CreditCard className="text-primary w-5 h-5" />
                   <T>Pago Seguro</T>
                 </h2>
-                {/* Logo principal de Etomin */}
                 <div className="flex items-center gap-4">
                   <span className="text-[9px] font-bold text-white/30 tracking-[0.4em] uppercase">Powered By</span>
-                  <img src="/etomin_logo.svg" alt="Etomin" className="h-5 object-contain " />
+                  <img src="/etomin_logo.svg" alt="Etomin" className="h-5 object-contain brightness-0 invert opacity-70" />
                 </div>
               </div>
 
@@ -147,7 +144,6 @@ function CheckoutContent() {
                 </div>
               </div>
 
-              {/* Insignia de Seguridad Etomin Inferior */}
               <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
                 <div className="flex items-center gap-4">
                   <ShieldCheck className="w-5 h-5 text-primary shrink-0" />
@@ -161,7 +157,6 @@ function CheckoutContent() {
 
           </div>
             
-          {/* Panel Lateral Sticky: Resumen */}
           <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-40">
             <div className="bg-black border border-white/10 p-10 shadow-2xl">
               <h2 className="text-xl font-display font-bold uppercase text-white mb-8 border-b border-white/10 pb-6 tracking-tight"><T>Resumen</T></h2>

@@ -1,7 +1,8 @@
 "use client";
+
 import { useLocale } from 'next-intl';
 import { useState, useEffect } from "react";
-import { ArrowRight, Trophy } from "lucide-react";
+import { ArrowRight, Trophy, Check } from "lucide-react";
 import Link from "next/link";
 import { supabase } from '@/lib/supabase';
 import { FifaExp } from "@/lib/types";
@@ -9,11 +10,11 @@ import { T } from "@/components/T";
 
 export function FifaSection() {
   const [fifaExps, setFifaExps] = useState<FifaExp[]>([]);
-  const [activeExpId, setActiveExpId] = useState<number | null>(null);
   const locale = useLocale();
 
   useEffect(() => {
     async function loadFifaData() {
+      // Apuntamos a la nueva tabla definida en la BD: fifa_experiences_rutae
       const { data, error } = await supabase
         .from('fifa_experiences_rutae')
         .select('*')
@@ -23,89 +24,102 @@ export function FifaSection() {
 
       if (data && data.length > 0) {
         setFifaExps(data);
-        setActiveExpId(data[0].id); 
       }
     }
     loadFifaData();
   }, []);
 
-  const activeExp = fifaExps.find(exp => exp.id === activeExpId);
-
   return (
     <section className="relative bg-background pt-32 pb-40 overflow-hidden border-t border-white/5">
       <div className="absolute inset-0 bg-texture mix-blend-overlay opacity-20 pointer-events-none" />
 
-      <div className="container mx-auto px-6 lg:px-12 relative z-10 max-w-screen-2xl">
-        
-        {/* Cabecera Editorial Asimétrica */}
-        <div className="mb-24 md:mb-32 max-w-3xl">
-          <div className="flex items-center gap-4 mb-8">
-            <Trophy className="w-4 h-4 text-primary" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary">
-              <T>Acceso Reservado</T>
-            </span>
-          </div>
-          <h2 className="text-6xl md:text-8xl font-display font-bold uppercase tracking-tight text-white leading-[0.85]">
-            <T>El mundo</T><br/>
-            <span className="text-white/30"><T>mira.</T></span><br/>
-            <span className="font-serif italic text-primary normal-case tracking-normal text-5xl md:text-7xl">
-              <T>Tú lo vives.</T>
-            </span>
-          </h2>
+      {/* =========================================================
+          CABECERA CENTRADA Y MASIVA
+          ========================================================= */}
+      <div className="max-w-5xl mx-auto px-6 lg:px-12 mb-32 text-center relative z-10">
+        <div className="flex items-center justify-center gap-4 mb-8">
+          <Trophy className="w-4 h-4 text-primary" />
+          <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary">
+            <T>Acceso Reservado</T>
+          </span>
         </div>
+        <h2 className="text-6xl md:text-8xl lg:text-[9rem] font-serif font-black uppercase tracking-tighter text-white leading-[0.85]">
+          MUNDIAL<span className="text-primary">.</span>
+        </h2>
+        <p className="text-xl md:text-2xl text-white/50 font-sans max-w-2xl mx-auto leading-relaxed font-light mt-10">
+          <T>El mundo mira. Tú lo vives. Accesos exclusivos y hospitalidad de alto nivel.</T>
+        </p>
+      </div>
 
-        {/* Layout Brutalista: 7 Columnas Texto / 5 Columnas Imagen Fija */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-start relative">
-          
-          {/* LADO IZQUIERDO: Menú Textual Masivo */}
-          <div className="lg:col-span-7 flex flex-col border-t border-white/10">
-            {fifaExps.map((exp, i) => (
-              <button 
-                key={exp.id}
-                onMouseEnter={() => setActiveExpId(exp.id)}
-                onClick={() => setActiveExpId(exp.id)} 
-                className="group flex flex-col md:flex-row md:items-baseline gap-4 md:gap-8 py-10 border-b border-white/10 text-left transition-all hover:border-primary"
-              >
-                <span className={`text-4xl md:text-5xl font-serif italic transition-colors ${activeExpId === exp.id ? 'text-primary' : 'text-white/20 group-hover:text-white/40'}`}>
-                  0{i + 1}
-                </span>
-                <span className={`text-3xl md:text-5xl font-display font-bold uppercase tracking-tight transition-colors ${activeExpId === exp.id ? 'text-white' : 'text-white/30 group-hover:text-white'}`}>
-                  <T>{exp.title}</T>
-                </span>
-              </button>
-            ))}
-          </div>
+      {/* =========================================================
+          LISTADO EDITORIAL (Toda la información 100% visible)
+          ========================================================= */}
+      <div className="container mx-auto px-6 lg:px-12 relative z-10 max-w-screen-2xl">
+        <div className="flex flex-col gap-32 md:gap-48">
+          {fifaExps.map((exp, i) => {
+            // Alternamos el orden de la imagen para crear asimetría visual
+            const isEven = i % 2 === 0;
 
-          {/* LADO DERECHO: Pilar Fotográfico (Sticky) */}
-          <div className="lg:col-span-5 lg:sticky lg:top-40 h-[65vh] w-full relative border border-white/10 bg-black p-2 md:p-4">
-            {activeExp && (
-              <div key={activeExp.id} className="w-full h-full relative overflow-hidden animate-fade-in group">
-                <img 
-                  src={activeExp.image_url} 
-                  alt={activeExp.title} 
-                  className="w-full h-full object-cover grayscale-[50%] group-hover:grayscale-0 scale-100 group-hover:scale-105 transition-all duration-1000" 
-                />
+            return (
+              <article key={exp.id} className="flex flex-col lg:flex-row items-center gap-12 lg:gap-24 group">
                 
-                {/* Overlay Oscuro para lectura */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-                
-                {/* Contenido flotando sobre la imagen */}
-                <div className="absolute bottom-0 left-0 right-0 p-8 md:p-10 flex flex-col justify-end">
-                  <h3 className="text-2xl font-display font-bold uppercase text-white mb-4 tracking-tight">
-                    <T>{activeExp.subtitle}</T>
-                  </h3>
-                  <p className="text-white/60 font-sans text-sm leading-relaxed mb-8 border-l border-primary pl-4">
-                    <T>{activeExp.description}</T>
-                  </p>
-                  
-                  <Link href={`/${locale}/cotizar`} className="inline-flex items-center gap-4 text-[10px] font-bold text-white uppercase tracking-[0.3em] hover:text-primary transition-all w-fit">
-                    <T>Solicitar Acceso</T> <ArrowRight className="w-4 h-4" />
-                  </Link>
+                {/* BLOQUE DE FOTOGRAFÍA */}
+                <div className={`w-full lg:w-[50%] h-[50vh] lg:h-[70vh] relative overflow-hidden bg-black ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                  <div className="absolute inset-0 bg-background/20 mix-blend-overlay z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none" />
+                  <img 
+                    src={exp.image_url} 
+                    alt={exp.title} 
+                    className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 scale-100 group-hover:scale-105 transition-all duration-[1.5s]" 
+                  />
                 </div>
-              </div>
-            )}
-          </div>
 
+                {/* BLOQUE DE TEXTO (Información Expuesta) */}
+                <div className={`w-full lg:w-[50%] relative flex flex-col justify-center ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+                  
+                  {/* Marca de Agua Numérica */}
+                  <span className="text-[10rem] lg:text-[14rem] font-serif italic text-white/5 leading-none absolute top-0 left-0 -translate-x-12 -translate-y-16 select-none pointer-events-none z-0">
+                    0{i + 1}
+                  </span>
+
+                  <div className="relative z-10">
+                    <h4 className="text-[10px] font-bold text-primary uppercase tracking-[0.4em] mb-6">
+                      <T>{exp.subtitle}</T>
+                    </h4>
+                    
+                    <h3 className="text-4xl md:text-6xl font-display font-bold uppercase tracking-tight text-white mb-8 leading-[0.9]">
+                      <T>{exp.title}</T>
+                    </h3>
+                    
+                    <p className="text-white/70 font-sans text-base md:text-lg leading-[1.8] mb-12 font-light max-w-xl">
+                      <T>{exp.description}</T>
+                    </p>
+                    
+                    {/* Lista de Items (Siempre visible) */}
+                    {exp.items && exp.items.length > 0 && (
+                      <div className="bg-white/5 border border-white/10 p-8 md:p-10 mb-12">
+                        <h5 className="text-[10px] font-bold text-white/40 uppercase tracking-[0.3em] mb-8">
+                          <T>Beneficios Exclusivos</T>
+                        </h5>
+                        <ul className="flex flex-col gap-6">
+                          {exp.items.map((item, idx) => (
+                            <li key={idx} className="flex items-start gap-4">
+                              <Check className="w-4 h-4 text-primary shrink-0 mt-1" />
+                              <span className="text-sm font-sans text-white/80 leading-relaxed"><T>{item}</T></span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    <Link href={`/${locale}/cotizar`} className="inline-flex items-center gap-6 text-[10px] font-bold text-white uppercase tracking-[0.4em] hover:text-primary transition-all group/btn border-b border-transparent hover:border-primary pb-2 w-fit">
+                      <T>Solicitar Acceso VIP</T> <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-2 transition-transform" />
+                    </Link>
+                  </div>
+
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
