@@ -11,339 +11,281 @@ export default function PoliticasReembolso() {
   const sections = [
     {
       heading: isEn
-        ? "Refunds and Returns Policy"
-        : "Política de devoluciones y reembolsos",
+        ? "Cancellation and Refund Policy"
+        : "Política de Cancelaciones y Reembolsos",
       content: isEn
-        ? `Last updated: October 2026
-
-At Rutae, we strive to provide high-quality tourism and entertainment experiences, with clear planning and personalized attention throughout the entire process. Due to the nature of our services, cancellation, modification, and refund conditions may vary depending on the type of experience, reservation date, and providers involved.
-
-This Refunds and Returns Policy establishes the conditions applicable to requests for cancellation, modification, and refund of services contracted with Rutae.`
-        : `Última actualización: Octubre de 2026
-
-En Rutae buscamos brindar experiencias turísticas y de entretenimiento de alta calidad, con una planeación clara y atención personalizada durante todo el proceso. Debido a la naturaleza de los servicios, las condiciones de cancelación, modificación y reembolso pueden variar dependiendo del tipo de experiencia, la fecha de reservación y los proveedores involucrados.
-
-La presente Política de Reembolsos y Devoluciones establece las condiciones aplicables a las solicitudes de cancelación, modificación y reembolso de los servicios contratados con Rutae.`,
+        ? `Effective date: October 2026`
+        : `Fecha de vigencia: Octubre 2026`,
     },
     {
       heading: isEn
-        ? "1. Scope of the Policy"
-        : "1. Alcance de la política",
+        ? "Section 1. Who Handles Requests"
+        : "Sección 1. Quién atiende las solicitudes",
       content: isEn
-        ? `This policy applies to all services and experiences contracted through Rutae, including personalized itineraries, tours, cultural activities, nature and adventure experiences, water activities, gastronomic experiences, tastings, urban events, and other tourism or operational services offered.
+        ? `At Rutae, located at Concha De Villareal 8, San Simón, Benito Juárez, 03660 Mexico City, CDMX, website https://rutae.com.mx, email hola@rutae.com.mx, and telephone +52 1 55 5440 9456, we handle cancellation, rescheduling, and refund requests related to our gastronomic and cultural experiences in Mexico.
 
-Each reservation may be subject to specific conditions that will be communicated to the customer before the service is confirmed.`
-        : `Esta política aplica a todos los servicios y experiencias contratados a través de Rutae, incluyendo itinerarios personalizados, tours, actividades culturales, experiencias de naturaleza y aventura, actividades acuáticas, experiencias gastronómicas, catas, eventos urbanos y demás servicios turísticos u operativos ofrecidos.
+This policy supplements the Terms and Conditions and explains when a cancellation is permitted, when a full or partial refund may apply, when a refund is not applicable, and how requests must be submitted.`
+        : `En Rutae, con domicilio en Concha De Villareal 8, San Simón, Benito Juárez, 03660 Ciudad De México, CDMX, sitio https://rutae.com.mx, correo hola@rutae.com.mx y teléfono +52 1 55 5440 9456, atendemos las solicitudes de cancelación, reprogramación y reembolso relacionadas con nuestras experiencias gastronómicas y culturales en México.
 
-Cada reservación podrá estar sujeta a condiciones particulares que serán comunicadas al cliente antes de confirmar el servicio.`,
+Esta política complementa los Términos y Condiciones y explica en qué casos procede una cancelación, cuándo puede haber reembolso total o parcial, cuándo no procede y cómo debe solicitarse.`,
     },
     {
       heading: isEn
-        ? "2. General Conditions"
-        : "2. Condiciones generales",
+        ? "Section 2. Scope of This Policy"
+        : "Sección 2. Alcance de esta política",
       content: isEn
-        ? `All services are subject to availability at the time of booking.
+        ? `This policy generally applies to gastronomic and cultural experiences booked with Rutae, including individual, private, or personalized services.
 
-Because certain experiences require the hiring or coordination of external providers (such as transportation companies, venues, guides, or accommodation establishments), cancellation and refund conditions largely depend on the policies established by those third parties.
+Each request is reviewed considering the contracted experience, departure date, type of service, number of participants, components reserved with third parties, and the time at which the request is submitted.`
+        : `Esta política aplica de forma general a las experiencias gastronómicas y culturales reservadas con Rutae, incluyendo servicios individuales, privados o personalizados.
 
-Before making a payment or confirming a reservation, customers are advised to carefully review the specific conditions indicated in the quotation or service confirmation. Acceptance of a quotation and the corresponding payment imply acceptance of the particular conditions applicable to the contracted experience.`
-        : `Todos los servicios están sujetos a disponibilidad al momento de realizar la reservación.
-
-Debido a que determinadas experiencias requieren la contratación o coordinación de proveedores externos (como transportistas, recintos, guías o establecimientos de hospedaje), las condiciones de cancelación y reembolso dependen en gran medida de las políticas establecidas por dichos terceros.
-
-Antes de realizar un pago o confirmar una reservación, se recomienda revisar detalladamente las condiciones específicas indicadas en la cotización o confirmación del servicio. La aceptación de una cotización y el pago correspondiente implican la aceptación implícita de las condiciones particulares aplicables a la experiencia contratada.`,
+Cada solicitud se revisa considerando la experiencia contratada, la fecha de salida, el tipo de servicio, el número de participantes, los componentes apartados con terceros y el momento en que se presenta la solicitud.`,
     },
     {
       heading: isEn
-        ? "3. Cancellation Requests"
-        : "3. Solicitudes de cancelación",
+        ? "Section 3. General Flexible Cancellation Rule"
+        : "Sección 3. Regla general de cancelación flexible",
       content: isEn
-        ? `All cancellation requests must be formally submitted in writing by email to hola@rutae.com.mx.
+        ? `When an experience listing states "flexible cancellation up to 14 days before," this means that the customer may request cancellation up to 14 calendar days before the experience start date and, in principle, may qualify for the corresponding refund under this Policy.
 
-The request must include the following information:
+After that deadline, refund eligibility will depend on the type of experience, services already reserved, non-recoverable charges, and the operational conditions or third-party providers involved.`
+        : `Cuando en la ficha de una experiencia se indique “cancelación flexible hasta 14 días antes”, ello significa que la persona cliente podrá solicitar la cancelación hasta 14 días naturales antes de la fecha de inicio de la experiencia y, en principio, podrá acceder al reembolso correspondiente conforme a esta Política.
 
-• Full name of the person who made the reservation.
-• Reservation or quotation number or reference.
-• Scheduled date of the experience.
-• Contracted service or package.
-• Reason for cancellation.
-• Contact information for following up on the request.
-
-The date and time when Rutae receives the request by email will be officially considered when determining eligibility and the applicable cancellation percentages or charges.`
-        : `Todas las solicitudes de cancelación deberán realizarse formalmente por escrito mediante el correo electrónico: hola@rutae.com.mx.
-
-La solicitud deberá incluir los siguientes datos:
-
-• Nombre completo de la persona que realizó la reservación.
-• Número o referencia de la reservación o cotización.
-• Fecha programada para la experiencia.
-• Servicio o paquete contratado.
-• Motivo de la cancelación.
-• Datos de contacto para dar seguimiento a la solicitud.
-
-La fecha y hora en que Rutae reciba la solicitud por correo electrónico será la considerada oficialmente para determinar la procedencia y los porcentajes o cargos de cancelación aplicables.`,
+Después de ese plazo, la procedencia del reembolso dependerá del tipo de experiencia, de los servicios ya apartados, de los cargos no recuperables y de las condiciones operativas o de terceros involucrados.`,
     },
     {
       heading: isEn
-        ? "4. Cancellations Eligible for Refund"
-        : "4. Cancelaciones con derecho a reembolso",
+        ? "Section 4. Customer Cancellation 14 or More Days in Advance"
+        : "Sección 4. Cancelación por parte del cliente con 14 días o más de anticipación",
       content: isEn
-        ? `When the specific conditions of an experience allow cancellation with a refund, the corresponding amount will be determined according to:
+        ? `If cancellation is requested 14 or more calendar days before the experience begins, a refund of the amount paid will be issued, except for justified deductions corresponding to effectively non-recoverable charges already committed to third parties for that reservation, provided that such charges were disclosed or reasonably arise from the nature of the reserved service.
 
-• How far in advance the cancellation is requested before the service date.
-• The type of service or package contracted.
-• The conditions expressly communicated in the quotation or confirmation.
-• Administrative or management expenses already incurred.
-• Non-refundable amounts retained by external providers.
+For personalized, private, group, or extraordinary-component experiences, a refund within this period may also depend on whether specific non-recoverable reservations had already been made with accommodation providers, transportation companies, host communities, cooks, producers, or other local providers.`
+        : `Si la cancelación se solicita con 14 días naturales o más de anticipación respecto del inicio de la experiencia, procederá el reembolso del monto pagado, salvo deducciones justificadas por cargos efectivamente no recuperables ya comprometidos con terceros para esa reservación, siempre que dichos cargos hayan sido informados o deriven razonablemente de la naturaleza del servicio reservado.
 
-When a partial refund applies, any non-recoverable amounts, service charges, bank fees, or penalties will be deducted.`
-        : `Cuando las condiciones particulares de la experiencia permitan una cancelación con reembolso, el importe correspondiente será determinado de acuerdo con:
-
-• La anticipación con la que se solicite la cancelación previa a la fecha del servicio.
-• El tipo de servicio o paquete contratado.
-• Las condiciones informadas expresamente en la cotización o confirmación.
-• Los gastos administrativos o de gestión ya realizados.
-• Los importes no reembolsables retenidos por proveedores externos.
-
-Cuando corresponda un reembolso parcial, se descontarán los importes, cargos por servicio, comisiones bancarias o penalizaciones que no sean recuperables.`,
+En experiencias personalizadas, privadas, de grupo o con componentes extraordinarios, el reembolso dentro de ese plazo también podrá depender de si ya existían apartados específicos no recuperables con hospedajes, transportistas, comunidades anfitrionas, cocineras, productores u otros proveedores locales.`,
     },
     {
       heading: isEn
-        ? "5. Non-Refundable Services"
-        : "5. Servicios no reembolsables",
+        ? "Section 5. Customer Cancellation Less Than 14 Days in Advance"
+        : "Sección 5. Cancelación por parte del cliente con menos de 14 días de anticipación",
       content: isEn
-        ? `Some services may be fully or partially non-refundable due to contractual commitments with third parties or the limited-capacity nature of the experience.
+        ? `If cancellation is requested within the 13 calendar days preceding the start of the experience, the refund may be partial or may not be applicable, depending on the level of operational commitments already assumed and the services already reserved.
 
-These may include:
+In such cases, we may consider, among other factors, accommodation reservations, transportation, supplies, local coordination, blocked capacity, payments to hosts, administrative costs, and other expenses reasonably related to the reservation.`
+        : `Si la cancelación se solicita dentro de los 13 días naturales previos al inicio de la experiencia, el reembolso podrá ser parcial o improcedente, según el nivel de compromiso operativo ya asumido y los servicios ya reservados.
 
-• Admission tickets to parks, venues, historical sites, or tourist attractions.
-• Activities with limited capacity or reservations for exclusive dates.
-• Gastronomic experiences or tastings requiring ingredients prepared in advance.
-• Private transportation services contracted on demand.
-• Accommodation reservations under non-refundable rates.
-• Water or adventure activities with dedicated instructors or guides.
-• Services purchased under promotions, discounts, or special rates.
-• Any item expressly identified as "non-refundable" in the quotation or confirmation.`
-        : `Algunos servicios pueden ser total o parcialmente no reembolsables debido a compromisos contractuales con terceros o a la naturaleza de cupo limitado de la experiencia.
-
-Entre ellos pueden encontrarse:
-
-• Entradas a parques, recintos, sitios históricos o atracciones turísticas.
-• Actividades con cupo limitado o reservación de fecha exclusiva.
-• Experiencias gastronómicas o catas con insumos preparados con anticipación.
-• Servicios de transporte privado contratados bajo demanda.
-• Reservaciones de hospedaje bajo tarifas no reembolsables.
-• Actividades acuáticas o de aventura con instructores o guías dedicados.
-• Servicios adquiridos bajo promociones, descuentos o tarifas especiales.
-• Cualquier concepto señalado expresamente como "no reembolsable" en la cotización o confirmación.`,
+En estos casos podremos considerar, entre otros elementos, apartados de hospedaje, transporte, insumos, coordinación local, cupo bloqueado, pagos a anfitriones, costos administrativos y otras erogaciones razonablemente vinculadas con la reservación.`,
     },
     {
       heading: isEn
-        ? "6. Date Changes and Rescheduling"
-        : "6. Cambios de fecha y reprogramación",
+        ? "Section 6. One-Day Experiences"
+        : "Sección 6. Experiencias de un día",
       content: isEn
-        ? `Customers may request a change of date for their experience. The feasibility of making such a change will depend on:
+        ? `For one-day experiences, the refund assessment will particularly consider whether there is limited capacity, community-based logistics, prepared supplies, locally contracted transportation, or specific coordination with local hosts.
 
-• Availability of spaces and dates on the schedule for the newly requested date.
-• Rescheduling conditions and policies of participating providers.
-• Type of service or rate contracted.
-• How far in advance the request is submitted.
-• Applicable price or rate differences depending on the season.
+When cancellation is requested within the 13 calendar days preceding the experience start date, cancellation with a refund will not be permitted, unless there is a cause attributable to Rutae or a circumstance expressly provided for in this policy or applicable legislation.`
+        : `En experiencias de un día, el análisis del reembolso considerará especialmente si existe cupo limitado, logística comunitaria, insumos preparados, transportación local ya contratada o coordinación específica con anfitriones locales.
 
-Changes requested by the customer may result in additional charges or rate adjustments when applicable. A date change will not be considered confirmed until Rutae expressly communicates its confirmation to the customer in writing.`
-        : `El cliente podrá solicitar un cambio de fecha para su experiencia. La viabilidad de realizar el cambio dependerá de:
-
-• Disponibilidad de cupo y fechas en la agenda para la nueva fecha solicitada.
-• Condiciones y políticas de reprogramación de los proveedores participantes.
-• Tipo de servicio o tarifa contratada.
-• La anticipación con la que se envíe la solicitud.
-• Diferencias de precio o tarifa aplicables según la temporada.
-
-Los cambios solicitados por el cliente podrán generar cargos adicionales o nivelación de tarifas cuando resulten aplicables. Un cambio de fecha no se considerará confirmado hasta que Rutae lo comunique expresamente por escrito al cliente.`,
+Cuando la cancelación se solicite dentro de los 13 días naturales previos al inicio de la experiencia, no procederá la cancelación con reembolso, salvo que exista una causa imputable a Rutae o un supuesto expresamente previsto en esta política o en la legislación aplicable.`,
     },
     {
       heading: isEn
-        ? "7. Itinerary Adjustments"
-        : "7. Ajustes en el itinerario",
+        ? "Section 7. Multi-Day Routes and Experiences with Accommodation or Transportation"
+        : "Sección 7. Rutas de varios días y experiencias con hospedaje o transporte",
       content: isEn
-        ? `Itineraries may be adjusted before or during the provision of the service due to weather, logistical, operational, or safety reasons, or circumstances of force majeure.
+        ? `For routes lasting two or more days, or experiences that include accommodation, transportation, or services provided by third parties, cancellation may result in higher charges or the full or partial denial of a refund if reservations, blocked capacity, deposits, or non-recoverable payments have already been made.
 
-When an itinerary modification is necessary, efforts will be made to preserve the main purpose of the experience and offer an equivalent alternative. Changes or additions requested directly by the customer during the experience will generate additional costs that must be covered by the customer.`
-        : `Los itinerarios pueden ajustarse antes o durante la prestación del servicio debido a razones climáticas, logísticas, operativas, de seguridad o causas de fuerza mayor.
+Cancellation by the customer alone does not require Rutae to absorb penalties imposed by hotels, transportation companies, operators, communities, or third parties when such penalties apply to the specific reservation.`
+        : `En rutas de dos o más días, o en experiencias que incluyan hospedaje, transporte o servicios prestados por terceros, la cancelación puede generar cargos mayores o la improcedencia total o parcial del reembolso si ya existen reservaciones, bloqueos, anticipos o pagos no recuperables.
 
-Cuando sea necesario realizar una modificación en el itinerario, se procurará mantener el objetivo principal de la experiencia y ofrecer una alternativa equivalente. Los cambios o adiciones solicitados directamente por el cliente durante el desarrollo de la experiencia generarán costos adicionales que deberán ser cubiertos por el cliente.`,
+La sola cancelación por parte del cliente no obliga a Rutae a absorber penalizaciones impuestas por hoteles, transportistas, operadores, comunidades o terceros cuando dichas penalizaciones resulten aplicables a la reservación concreta.`,
     },
     {
       heading: isEn
-        ? "8. Cancellation Due to Weather Conditions"
-        : "8. Cancelación por condiciones climáticas",
+        ? "Section 8. Personalized and Private Experiences"
+        : "Sección 8. Experiencias personalizadas y privadas",
       content: isEn
-        ? `Certain outdoor, nature-based, water, or adventure experiences depend directly on weather conditions.
+        ? `Personalized, private, or tailor-made experiences may require special coordination, operational proposals, schedule blocks, specific reservations, and advance payments to third parties.
 
-When weather conditions pose a risk to participants' safety or prevent the safe execution of an activity, Rutae or the responsible operator may modify, reschedule, or cancel the experience.
+Therefore, their cancellation conditions may be more restrictive than those of a standard experience in the catalog, provided that this was communicated before payment or at the time of confirmation.
 
-In such cases, rescheduling the activity for a later date will be prioritized. If rescheduling is not possible and a refund is applicable under the conditions of the providers involved, the customer will be informed about the available credit balance or the applicable refund procedure.`
-        : `Ciertas experiencias al aire libre, en entornos naturales, acuáticos o de aventura dependen directamente de las condiciones del clima.
+When a personalized experience involves exclusive design, individualized management, or blocking dates with limited capacity, we may retain all or part of the amounts related to work or reservations already completed.`
+        : `Las experiencias personalizadas, privadas o diseñadas a la medida pueden requerir coordinación especial, propuestas operativas, bloqueos de agenda, apartados específicos y pagos anticipados a terceros.
 
-Cuando las condiciones meteorológicas representen un riesgo para la integridad de los participantes o impidan la realización segura de la actividad, Rutae o el operador a cargo podrán modificar, reprogramar o cancelar la experiencia.
+Por ello, sus condiciones de cancelación podrán ser más restrictivas que las de una experiencia estándar del catálogo, siempre que ello se haya informado antes del pago o al momento de la confirmación.
 
-En estos casos, se priorizará la reprogramación de la actividad en una fecha posterior. Si no fuera posible la reprogramación y correspondiera un reembolso conforme a las condiciones de los proveedores involucrados, se informará al cliente sobre el saldo a favor o el procedimiento de devolución aplicable.`,
+Cuando una experiencia personalizada implique diseño exclusivo, gestión individualizada o bloqueo de fechas con capacidad limitada, podremos retener total o parcialmente montos vinculados con trabajos o apartados ya realizados.`,
     },
     {
       heading: isEn
-        ? "9. Cancellation Due to Force Majeure or Unforeseen Events"
-        : "9. Cancelación por fuerza mayor o caso fortuito",
+        ? "Section 9. Rescheduling at the Customer's Request"
+        : "Sección 9. Reprogramación por solicitud del cliente",
       content: isEn
-        ? `An experience may be modified, rescheduled, or canceled due to circumstances beyond Rutae's reasonable control, such as natural disasters, health emergencies, government restrictions, road or venue closures, demonstrations, or serious failures in local infrastructure.
+        ? `If the customer does not wish to cancel but requests a date change, we may review the possibility of rescheduling the experience, subject to availability, season, acceptance by participating third parties, and operational feasibility.
 
-In these situations, Rutae will provide assistance where possible to offer rescheduling alternatives, credits, or solutions coordinated with the direct service providers.`
-        : `Una experiencia podrá ser modificada, reprogramada o cancelada debido a circunstancias fuera del control razonable de Rutae, tales como desastres naturales, emergencias sanitarias, restricciones gubernamentales, cierres viales o de recintos, manifestaciones, o fallas graves en la infraestructura local.
+Rescheduling is not an automatic right and may involve price differences, adjustments to conditions, or practical impossibility depending on the selected experience.`
+        : `Si el cliente no desea cancelar, pero solicita mover la fecha, podremos revisar la posibilidad de reprogramar la experiencia, sujeto a disponibilidad, temporada, aceptación de terceros participantes y viabilidad operativa.
 
-En tales situaciones, Rutae brindará la asistencia posible para ofrecer alternativas de reprogramación, créditos a favor o soluciones coordinadas con los proveedores directos.`,
+La reprogramación no constituye un derecho automático y puede implicar diferencias de precio, ajustes de condiciones o imposibilidad práctica según la experiencia elegida.`,
     },
     {
       heading: isEn
-        ? "10. Cancellations by Rutae"
-        : "10. Cancelaciones por parte de Rutae",
+        ? "Section 10. Cancellation or Changes Due to Operational, Weather, or Safety Reasons"
+        : "Sección 10. Cancelación o cambio por causas operativas, climatológicas o de seguridad",
       content: isEn
-        ? `In exceptional circumstances, Rutae may cancel an experience when it is not possible to guarantee safe service delivery or the corresponding quality standards.
+        ? `If an experience cannot take place due to weather, safety concerns, acts of authorities, blockades, local contingencies, unavailability of host communities, or any reasonable cause beyond Rutae's control, a full refund of the amount actually paid for the experience not provided will apply.
 
-If this situation occurs, the customer will be notified immediately and offered:
+The applicable option will depend on when the contingency occurs, the progress of logistical arrangements, and the components already delivered or that are non-recoverable.`
+        : `Si una experiencia no puede llevarse a cabo por clima, seguridad, actos de autoridad, bloqueos, contingencias locales, indisponibilidad comunitaria o cualquier causa razonable ajena al control de Rutae, procederá el reembolso total del monto efectivamente pagado por la experiencia no prestada.
 
-• Rescheduling of the experience for another date at no additional cost.
-• Replacement with an alternative experience or package of equivalent value.
-• Credit to be used toward future services.
-• Refund of the amount paid, subject to the recovery of funds committed to third parties.`
-        : `En circunstancias excepcionales, Rutae podrá cancelar una experiencia cuando no sea posible garantizar la prestación segura o con los estándares de calidad correspondientes.
-
-De presentarse esta situación, se notificará de inmediato al cliente y se le ofrecerá:
-
-• Reprogramación de la experiencia para otra fecha sin costo adicional.
-• Sustitución por una experiencia o paquete alternativo de valor equivalente.
-• Crédito a favor para ser utilizado en futuros servicios.
-• Reembolso del importe pagado sujeto a la recuperación de los fondos comprometidos con terceros.`,
+La opción aplicable dependerá del momento de la contingencia, del grado de avance de la logística y de los componentes ya ejecutados o no recuperables.`,
     },
     {
       heading: isEn
-        ? "11. Customer No-Show"
-        : "11. Inasistencia del cliente (No Show)",
+        ? "Section 11. Services Already Started or Partially Provided"
+        : "Sección 11. Servicios ya iniciados o parcialmente prestados",
       content: isEn
-        ? `If the customer or participants fail to appear at the meeting point, location, and time established in the service confirmation, the reservation will be considered used (No Show).
+        ? `A full refund will not apply when the experience has already begun or when a substantial part of the service has already been provided.
 
-Failure to attend will not entitle the customer to a refund, reimbursement, or rescheduling of the service, since resources, personnel, and logistics are reserved exclusively for the group or participant. Customers are advised to arrive at least 15 minutes before the agreed time.`
-        : `Si el cliente o los participantes no se presentan en el punto de encuentro, lugar y horario establecidos en la confirmación del servicio, la reservación se considerará como utilizada (No Show).
+If the service was partially provided and interrupted for reasons attributable to Rutae, we may assess a proportional refund or an equivalent solution, considering the components actually enjoyed, delivered, or consumed.`
+        : `No procederá el reembolso total cuando la experiencia ya haya iniciado o cuando una parte sustancial del servicio ya haya sido prestada.
 
-La inasistencia no dará derecho a reembolso, devolución ni reprogramación del servicio, dado que los recursos, personal y logística quedan reservados de forma exclusiva para el grupo o participante. Se recomienda presentarse con al menos 15 minutos de anticipación al horario pactado.`,
+Si la prestación fue parcial y se interrumpe por causas atribuibles a Rutae, podremos analizar un reembolso proporcional o una solución equivalente, considerando los componentes efectivamente disfrutados, ejecutados o consumidos.`,
     },
     {
       heading: isEn
-        ? "12. Customer Delays"
-        : "12. Retrasos por parte del cliente",
+        ? "Section 12. No-Show, Abandonment, and Customer-Related Delays"
+        : "Sección 12. No show, abandono y retrasos imputables al cliente",
       content: isEn
-        ? `Delays caused by the customer may affect the execution of the scheduled itinerary.
+        ? `If a participant does not arrive at the meeting point at the indicated time, voluntarily abandons an experience that has already begun, or misses transfers, admissions, or activities for reasons attributable to them, this will be considered a no-show or abandonment.
 
-If a delay results in the loss of an activity, reservation, venue admission, or transportation service, any additional costs incurred to restructure the service will be the sole responsibility of the customer. Operational personnel will not be required to extend the duration of the service to compensate for time lost due to the customer's delay.`
-        : `Los retrasos ocasionados por el cliente pueden afectar el desarrollo del itinerario programado.
+In such cases, a refund may be fully or partially denied.
 
-Si un retraso provoca la pérdida de una actividad, reservación, entrada a un recinto o servicio de transporte, los costos adicionales que se generen para la reestructuración del servicio serán responsabilidad exclusiva del cliente. El personal operativo no estará obligado a extender la duración del servicio para compensar el tiempo perdido por retraso del usuario.`,
+Personal delays, errors in independently arranged itineraries, missing documentation, failure to follow prior instructions, or unilateral decisions by the customer do not, by themselves, create a right to a refund.`
+        : `Si la persona participante no se presenta al punto de encuentro a la hora indicada, abandona voluntariamente la experiencia iniciada o pierde traslados, accesos o actividades por causas imputables a ella, ello se considerará no show o abandono.
+
+En esos casos, el reembolso podrá ser improcedente total o parcialmente.
+
+Los retrasos personales, errores en itinerarios propios, omisiones de documentación, falta de atención a las instrucciones previas o decisiones unilaterales del cliente no generan, por sí mismos, derecho a reembolso.`,
     },
     {
       heading: isEn
-        ? "13. Non-Refundable Expenses"
-        : "13. Gastos no reembolsables",
+        ? "Section 13. Cases That May Qualify for a Refund"
+        : "Sección 13. Qué casos sí pueden dar lugar a reembolso",
       content: isEn
-        ? `Under no circumstances will the following expenses be eligible for a refund or reimbursement:
+        ? `A full or partial refund may apply, depending on the circumstances, when any of the following occurs:
 
-• Personal expenses of any kind incurred during the trip or activity.
-• Tips for guides, drivers, or service personnel.
-• Food, beverages, or purchases not originally included in the contracted package.
-• Additional admission tickets or activities purchased independently by the customer outside the program.
-• Transportation expenses to the initial meeting point when transportation is not included in the contracted service.
-• Payment fees, transfer charges, or currency exchange differences charged by financial institutions.`
-        : `En ningún caso serán objeto de reembolso o devolución los siguientes conceptos:
+• Duplicate charge.
+• Incorrect charge.
+• Definitive inability to provide the experience for a reason directly attributable to Rutae.
+• Total cancellation or suspension without a reasonable alternative when there are no delivered or non-recoverable components justifying a deduction.
+• Substantial difference between the contracted service and what was actually offered, which was not reasonably corrected.`
+        : `Podrá proceder reembolso total o parcial, según el caso, cuando ocurra alguno de estos supuestos:
 
-• Gastos personales de cualquier índole realizados durante el viaje o actividad.
-• Propinas para guías, chóferes o personal de servicio.
-• Alimentos, bebidas o compras no incluidos de origen en el paquete contratado.
-• Entradas o actividades adicionales contratadas por cuenta del cliente fuera del programa.
-• Gastos de transportación hacia el punto de encuentro inicial cuando este no forme parte del servicio contratado.
-• Comisiones de pago, transferencias o diferencias cambiarias cobradas por instituciones bancarias.`,
+• Cobro duplicado.
+• Cargo incorrecto.
+• Imposibilidad definitiva de prestar la experiencia por causa directamente imputable a Rutae.
+• Cancelación o suspensión total sin alternativa razonable cuando no existan componentes ejecutados o no recuperables que justifiquen retención.
+• Diferencia sustancial entre lo contratado y lo efectivamente ofrecido, no subsanada de manera razonable.`,
     },
     {
       heading: isEn
-        ? "14. Refunds for Third-Party Services"
-        : "14. Reembolsos por servicios de terceros",
+        ? "Section 14. Cases That Do Not Automatically Qualify for a Refund"
+        : "Sección 14. Qué casos no generan reembolso por sí solos",
       content: isEn
-        ? `When a service is provided in whole or in part by an external provider, any refund will be subject to that third party's conditions and response times.
+        ? `There will be no automatic refund for a change of mind, personal reasons not communicated in a timely manner, minor inconveniences inherent to travel, reasonable itinerary variations, adverse weather without total cancellation, or the inability to fully enjoy part of an experience for reasons beyond Rutae's control.
 
-Rutae will act as an intermediary to manage the refund request, but the final resolution time will depend on the internal procedures of each service provider.`
-        : `Cuando un servicio sea prestado total o parcialmente por un proveedor externo, el reembolso estará sujeto a las condiciones y tiempos de respuesta de dicho tercero. Rutae actuará como intermediario para gestionar la solicitud de devolución, pero el tiempo de resolución final dependerá de los procesos internos de cada empresa proveedora.`,
+Refunds also do not apply to services not included in the confirmed listing or proposal, nor to personal expenses, purchases made directly from third parties, tips, flights, buses, or other items contracted outside Rutae.`
+        : `No habrá reembolso automático por cambio de opinión, razones personales no informadas oportunamente, molestias menores inherentes al viaje, variaciones razonables del itinerario, clima adverso sin cancelación total, o por la imposibilidad de disfrutar plenamente una parte de la experiencia por causas ajenas al control de Rutae.
+
+Tampoco procede reembolso por servicios no incluidos en la ficha o propuesta confirmada, ni por gastos personales, compras directas con terceros, propinas, vuelos, autobuses u otros conceptos contratados fuera de Rutae.`,
     },
     {
       heading: isEn
-        ? "15. Refund Method and Processing Times"
-        : "15. Método y tiempos de reembolso",
+        ? "Section 15. How to Request a Cancellation or Refund"
+        : "Sección 15. Cómo solicitar una cancelación o reembolso",
       content: isEn
-        ? `When a refund is applicable, it will preferably be processed using the same payment method used for the original purchase (bank transfer or credit/debit card).
+        ? `The request must be sent to hola@rutae.com.mx with the subject line "Cancellation and/or Refund", including at least:
 
-The time required for the refund to appear in the customer's bank account or statement will depend on the corresponding financial institution or payment gateway. Rutae will not assume responsibility for crediting periods determined by issuing banks.`
-        : `Cuando proceda un reembolso, este se procesará preferentemente a través del mismo método de pago utilizado para la compra original (transferencia bancaria o tarjeta de crédito/débito).
+• Name of the reservation holder.
+• Contracted experience.
+• Start date.
+• Amount paid.
+• Reason for the request.
+• Documentation or explanation necessary to review the case.
 
-El tiempo reflejado en la cuenta o estado de cuenta del cliente dependerá de la institución financiera o pasarela de pago correspondiente. Rutae no asumirá responsabilidad por los plazos de acreditación que dependan de los bancos emisores.`,
+We may request additional information to verify identity, payment ownership, reservation reference number, experience conditions, or the circumstances surrounding the request.`
+        : `La solicitud deberá enviarse a hola@rutae.com.mx con el asunto “Cancelación y/o Reembolso”, indicando al menos:
+
+• Nombre de la persona titular de la reservación.
+• Experiencia contratada.
+• Fecha de inicio.
+• Monto pagado.
+• Motivo de la solicitud.
+• Documentación o explicación necesaria para revisar el caso.
+
+Podremos solicitar información adicional para verificar identidad, titularidad del pago, folio de reservación, condiciones de la experiencia o circunstancias de la solicitud.`,
     },
     {
       heading: isEn
-        ? "16. Refund Request Procedure"
-        : "16. Procedimiento para solicitudes de reembolso",
+        ? "Section 16. Response Times"
+        : "Sección 16. Tiempos de respuesta",
       content: isEn
-        ? `All formal refund requests must be sent to: hola@rutae.com.mx.
+        ? `We will acknowledge receipt and provide an initial response by email within 5 business days, counted from the date we receive the request with the information necessary to review it.
 
-Once the complete information has been received, our team will evaluate the case within a reasonable period and notify the customer in writing whether the request is approved, including, when applicable, a breakdown of the amounts to be refunded and any charges or deductions applied.`
-        : `Toda solicitud formal de reembolso debe enviarse a: hola@rutae.com.mx.
+If the refund is approved, we will notify you by email that the request has been resolved and that the refund is being processed.
 
-Una vez recibida la información completa, nuestro equipo evaluará el caso en un plazo razonable y notificará al cliente por escrito la procedencia de la solicitud, desglosando, en su caso, los montos a devolver y los conceptos aplicados.`,
+The time required for the refunded amount to appear will depend on the corresponding banking institution or payment processor.`
+        : `Acusaremos recibo y daremos respuesta inicial por correo electrónico dentro de 5 días hábiles, contados a partir de que recibamos la solicitud con la información necesaria para revisarla.
+
+Si el reembolso resulta procedente, notificaremos por correo electrónico que la solicitud fue resuelta y que el reembolso se encuentra en proceso.
+
+El tiempo en que el monto se refleje dependerá de la institución bancaria o del procesador de pago correspondiente.`,
     },
     {
       heading: isEn
-        ? "17. Changes to This Policy"
-        : "17. Modificaciones a esta política",
+        ? "Section 17. Refund Method"
+        : "Sección 17. Forma del reembolso",
       content: isEn
-        ? `Rutae reserves the right to modify or update this Refunds and Returns Policy at any time to reflect changes in our operations, partnerships with providers, or legislative updates.
+        ? `When a refund is applicable, it will preferably be issued through the same payment method used by the person who made the reservation.
 
-The current version will remain available for consultation at: https://rutae.com.mx/.`
-        : `Rutae se reserva el derecho de modificar o actualizar la presente Política de Reembolsos y Devoluciones en cualquier momento para reflejar cambios en nuestras operaciones, alianzas con proveedores o actualizaciones legislativas.
+We do not issue refunds to unidentified third parties or through methods that prevent payment traceability from being verified.
 
-La versión vigente estará disponible en todo momento para su consulta en: https://rutae.com.mx/.`,
+The time required for the amount to appear will also depend on the bank, card issuer, payment gateway, or processor involved.`
+        : `Cuando un reembolso proceda, se realizará preferentemente al mismo medio de pago utilizado por la persona que hizo la reservación.
+
+No realizamos devoluciones a terceros no identificados ni por medios que impidan validar la trazabilidad del pago.
+
+El tiempo en que el monto se refleje dependerá además del banco, emisor, pasarela o procesador de pago involucrado.`,
     },
     {
       heading: isEn
-        ? "18. Acceptance"
-        : "18. Aceptación",
+        ? "Section 18. Chargebacks"
+        : "Sección 18. Contracargos",
       content: isEn
-        ? `By making a reservation, advance payment, or contracting a service with Rutae, the customer acknowledges having read, understood, and fully accepted the cancellation, modification, and refund conditions established herein.`
-        : `Al realizar una reservación, anticipo o contratación con Rutae, el cliente reconoce haber leído, entendido y aceptado en su totalidad las condiciones de cancelación, modificación y reembolso aquí establecidas.`,
+        ? `Before initiating a chargeback with a financial institution, we ask customers to first use Rutae's direct clarification channel.
+
+If a chargeback is initiated for an experience that was properly described, confirmed, or partially provided, we may defend the transaction using records, emails, forms, receipts, and other applicable evidence.`
+        : `Antes de promover un contracargo ante la institución financiera, pedimos que la persona cliente agote primero el canal directo de aclaración con Rutae.
+
+Si se inicia un contracargo sobre una experiencia correctamente informada, confirmada o parcialmente prestada, podremos defender la operación con los registros, correos, formularios, comprobantes y demás evidencia aplicable.`,
     },
     {
       heading: isEn
-        ? "19. Contact Channels"
-        : "19. Canales de contacto",
+        ? "Section 19. Changes to This Policy"
+        : "Sección 19. Cambios a esta política",
       content: isEn
-        ? `For any questions, clarifications, cancellation requests, or refund procedures, you may contact our customer service team:
+        ? `We may update this Cancellation and Refund Policy due to legal, operational, commercial, or technical changes.
 
-Rutae
+The current version will be available at https://rutae.com.mx with its corresponding effective date.
 
-• Address: Concha de Villareal 8, San Simón, Benito Juárez, 03660 Mexico City, CDMX
-• Email: hola@rutae.com.mx
-• Phone: +52 1 55 5440 9456
-• Website: rutae.com.mx`
-        : `Para cualquier duda, aclaración, solicitud de cancelación o gestión de reembolso, puedes ponerte en contacto con nuestro equipo de atención:
+This policy will be interpreted in accordance with the laws of the United Mexican States, without waiving the rights granted to consumers under consumer protection legislation.`
+        : `Podremos actualizar esta Política de Cancelaciones y Reembolsos por cambios legales, operativos, comerciales o técnicos.
 
-Rutae
+La versión vigente estará disponible en https://rutae.com.mx con su fecha de vigencia correspondiente.
 
-• Dirección: Concha de Villareal 8, San Simón, Benito Juárez, 03660 Ciudad de México, CDMX
-• Correo electrónico: hola@rutae.com.mx
-• Teléfono: +52 1 55 5440 9456
-• Sitio web: rutae.com.mx`,
+La presente política se interpretará conforme a las leyes de los Estados Unidos Mexicanos, sin renuncia a los derechos que la legislación de protección al consumidor reconoce a las personas consumidoras.`,
     },
   ];
 
@@ -351,8 +293,8 @@ Rutae
     <LegalPage
       title={
         isEn
-          ? "Refunds and Returns Policy"
-          : "Política de devoluciones y reembolsos"
+          ? "Cancellation and Refund Policy"
+          : "Política de Cancelaciones y Reembolsos"
       }
       sections={sections}
     />
