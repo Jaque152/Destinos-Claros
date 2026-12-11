@@ -1,6 +1,6 @@
 "use client";
 import { useLocale } from 'next-intl';
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, SlidersHorizontal, MapPin, Headphones, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { T } from "@/components/T";
 
@@ -9,64 +9,80 @@ export function Pricing() {
 
   const benefits = [
     {
-      title: "Cero Moldes",
-      description: "Diseño milimétrico que se adapta a tu paladar y nivel de exigencia. Nada prefabricado."
+      icon: SlidersHorizontal,
+      title: "Hecho a tu ritmo",
+      description: "Ajustamos cada recorrido a tus preferencias gastronómicas, tiempos y presupuesto."
     },
     {
-      title: "Sabor Puro",
-      description: "Del taco de banqueta a la mesa Michelin. Curaduría que huye de las trampas turísticas."
+      icon: MapPin,
+      title: "Lugares auténticos",
+      description: "Desde puestos tradicionales con historia hasta mesas de autor lejos de las rutas saturadas."
     },
     {
-      title: "Concierge ",
-      description: "Un curador privado orquestando tu logística en tiempo real, desde tu llegada."
+      icon: Headphones,
+      title: "Acompañamiento real",
+      description: "Atención directa antes y durante tu viaje para resolver cualquier cambio al momento."
     },
     {
-      title: "Claridad",
-      description: "Sin tarifas ocultas. Estructura transparente desde el primer trazo de tu viaje."
+      icon: ShieldCheck,
+      title: "Cuentas claras",
+      description: "Cotizaciones desglosadas y precios finales visibles desde el primer momento."
     }
   ];
 
   return (
-    <section id="precios" className="py-32 bg-background relative overflow-hidden border-t border-white/5">
-      <div className="absolute inset-0 bg-texture mix-blend-overlay opacity-30 pointer-events-none" />
-      
-      <div className="container mx-auto px-6 lg:px-12 max-w-screen-2xl relative z-10">
-        
-        {/* Cabecera Centrada de Alto Impacto */}
-        <div className="text-center max-w-4xl mx-auto mb-24">
-          <span className="block text-[10px] font-bold text-primary tracking-[0.4em] uppercase mb-8">
-            <T>Hospitalidad de Alto Nivel</T>
-          </span>
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold uppercase tracking-tight text-white mb-10 leading-[0.9]">
-            <T>El Sello</T> <span className="text-primary"><T>Rutae</T></span>
-          </h2>
-          <p className="text-lg text-white/60 font-sans leading-relaxed font-light">
-            <T>No vendemos itinerarios ni empaquetamos destinos; curamos expediciones sensoriales para que tu única ocupación sea el deleite.</T>
-          </p>
-        </div>
+    <section id="precios" className="py-16 md:py-24 bg-background relative">
+      <div className="max-w-screen-xl mx-auto px-6 lg:px-8">
 
-        {/* Columnas Arquitectónicas (4 Bloques) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16 mb-24">
-          {benefits.map((item, i) => (
-            <div key={i} className="flex flex-col border-t border-white/20 pt-8 hover:border-primary transition-colors group">
-              <span className="text-white/20 font-serif italic text-4xl mb-6 block leading-none group-hover:text-primary transition-colors">
-                0{i + 1}
+        <div className="bg-secondary/45 border border-border rounded-[2rem] p-8 md:p-14 lg:p-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+            {/* Cabecera Izquierda */}
+            <div className="lg:col-span-5">
+              <span className="inline-block text-xs font-semibold text-primary uppercase tracking-wider mb-3">
+                <T>Nuestra promesa</T>
               </span>
-              <h3 className="text-xl font-display font-bold uppercase tracking-tight text-white mb-4">
-                <T>{item.title}</T>
-              </h3>
-              <p className="text-white/50 font-sans text-sm leading-relaxed">
-                <T>{item.description}</T>
+              <h2 className="text-3xl md:text-5xl font-serif font-semibold text-foreground leading-tight mb-5">
+                <T>¿Por qué elegir</T> <span className="text-primary italic font-normal">Destinos Claros</span>?
+              </h2>
+              <p className="text-muted-foreground text-base leading-relaxed mb-8">
+                <T>
+                  Creemos que planear un viaje gastronómico debe ser tan disfrutable como sentarse a la mesa: información honesta, anfitriones locales y cero cargos sorpresa.
+                </T>
               </p>
+              <Link
+                href={`/${locale}/cotizar`}
+                className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-sm shadow-md transition-all"
+              >
+                <T>Solicitar cotización</T>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-          ))}
-        </div>
 
-        <div className="flex justify-center">
-          <Link href={`/${locale}/cotizar`} className="inline-flex items-center justify-center gap-6 text-[10px] font-bold text-background bg-white hover:bg-primary transition-colors uppercase tracking-[0.4em] h-16 px-16 border border-transparent hover:border-primary">
-            <T>Diseñar Menú de Viaje</T>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+            {/* Grid 2x2 de Beneficios */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {benefits.map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={i}
+                    className="bg-card border border-border rounded-2xl p-6 shadow-sm hover:border-primary/40 transition-colors"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-lg font-serif font-semibold text-foreground mb-2">
+                      <T>{item.title}</T>
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      <T>{item.description}</T>
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+          </div>
         </div>
 
       </div>

@@ -1,7 +1,7 @@
 "use client";
 import { T } from "@/components/T";
 import { useState } from "react";
-import { ArrowRight, Loader2, Check, AlertCircle } from "lucide-react";
+import { ArrowRight, Loader2, Check, AlertCircle, Mail, Clock } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useLocale } from 'next-intl';
 
@@ -17,18 +17,34 @@ export function Contact() {
     setIsSubmitting(true);
     setSubmitStatus('idle');
     setErrorMessage('');
-    
+
     try {
       try {
+        // Optimizado para Supabase multi-marca: reutiliza `contact_messages_rutae` con columna `brand`
         const { error: dbError } = await supabase.from("contact_messages_rutae").insert([
-          { full_name: formData.name, email: formData.email, phone: formData.phone, message: formData.message }
+          {
+            brand: "destinos_claros",
+            full_name: formData.name,
+            email: formData.email,
+            phone: formData.phone,
+            message: formData.message,
+          }
         ]);
         if (dbError) console.error("BD Error:", dbError.message);
       } catch (e) { console.error("Fallo BD."); }
-      
-      const res = await fetch("/api/send", { 
-        method: "POST", headers: { "Content-Type": "application/json" }, 
-        body: JSON.stringify({ type: "CONTACT", locale, customerName: formData.name, email: formData.email, phone: formData.phone, message: formData.message }) 
+
+      const res = await fetch("/api/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "CONTACT",
+          locale,
+          brand: "destinos_claros",
+          customerName: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+        })
       });
 
       if (!res.ok) throw new Error("Fallo en la API de correos");
@@ -43,71 +59,152 @@ export function Contact() {
     }
   };
 
-  // CLASES CORREGIDAS: font-sans, tamaño moderado, px-4 para la "J", pb-5 para la "g", y leading-relaxed.
-  const inputStyles = "w-full bg-transparent border-b border-white/20 px-4 pt-4 pb-5 text-base md:text-lg font-sans font-light text-white placeholder:text-white/10 focus:border-primary outline-none transition-colors rounded-none leading-relaxed";
+  const inputStyles = "w-full bg-background border border-border rounded-xl px-4 py-3.5 text-sm md:text-base text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15 outline-none transition-all";
 
   return (
-    <section id="contacto" className="relative bg-background pt-32 pb-40 border-t border-white/5">
-      <div className="absolute inset-0 bg-texture mix-blend-overlay opacity-30 pointer-events-none" />
-      <div className="container mx-auto px-6 lg:px-12 max-w-screen-xl relative z-10">
-        
-        <div className="mb-20 md:mb-32">
-          <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-6 block border-l-2 border-primary pl-4">
-            <T>Concierge</T>
-          </span>
-          <h2 className="text-6xl md:text-8xl lg:text-[8rem] font-display font-bold uppercase text-white tracking-tighter leading-[0.85] mb-8">
-            <T>INICIA TU</T><br/><span className="text-primary"><T>TRAVESÍA.</T></span>
-          </h2>
-          <p className="text-white/50 font-sans text-xl md:text-2xl max-w-2xl font-light">
-            <T>Comparte las notas de tu paladar. Nuestro equipo de curaduría trazará una propuesta en menos de 24 horas.</T>
-          </p>
-        </div>
+    <section id="contacto" className="relative bg-background py-20 md:py-28 border-t border-border">
+      <div className="max-w-screen-xl mx-auto px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-        {submitStatus === 'success' ? (
-          <div className="border border-white/10 p-16 md:p-24 text-center bg-black shadow-2xl">
-            <Check className="w-16 h-16 text-primary mx-auto mb-10" />
-            <h3 className="text-5xl font-display font-bold uppercase text-white mb-6 tracking-tight"><T>Mesa Reservada.</T></h3>
-            <p className="text-white/50 mb-12 text-lg font-light"><T>Tu solicitud está en manos de nuestro curador gastronómico.</T></p>
-            <button onClick={() => setSubmitStatus('idle')} className="text-[10px] uppercase tracking-[0.3em] text-white hover:text-primary font-bold border-b border-white hover:border-primary pb-1 transition-colors">
-              <T>Nueva Solicitud</T>
-            </button>
+          <div className="lg:col-span-5">
+            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary mb-3">
+              <T>Contacto directo</T>
+            </span>
+            <h2 className="text-3xl md:text-5xl font-serif font-semibold text-foreground leading-tight mb-5">
+              <T>Planeemos tu próxima</T> <span className="text-primary italic font-normal"><T>ruta</T></span>
+            </h2>
+            <p className="text-muted-foreground text-base leading-relaxed mb-8">
+              <T>
+                Cuéntanos qué destinos te interesan, cuántas personas viajan y qué te gustaría probar. Te enviaremos una propuesta clara en menos de 24 horas.
+              </T>
+            </p>
+
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-card border border-border">
+                <div className="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground font-medium"><T>Correo electrónico</T></p>
+                  <a href="mailto:hello@destinosclaros.com.mx" className="text-sm font-semibold text-foreground hover:text-primary transition-colors">
+                    hello@destinosclaros.com.mx
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-card border border-border">
+                <div className="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center shrink-0">
+                  <Clock className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground font-medium"><T>Tiempo de respuesta</T></p>
+                  <p className="text-sm font-semibold text-foreground">
+                    <T>Menos de 24 horas hábiles</T>
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-20 md:gap-28">
-            
-            {submitStatus === 'error' && (
-               <div className="text-red-400 flex gap-4 items-center bg-red-500/10 p-6 border border-red-500/20 text-xs font-bold uppercase tracking-widest"><AlertCircle className="w-4 h-4"/>{errorMessage}</div>
+
+          <div className="lg:col-span-7">
+            {submitStatus === 'success' ? (
+              <div className="bg-card border border-border rounded-3xl p-10 md:p-14 text-center shadow-sm">
+                <div className="w-14 h-14 rounded-full bg-secondary text-primary flex items-center justify-center mx-auto mb-6">
+                  <Check className="w-7 h-7" />
+                </div>
+                <h3 className="text-3xl font-serif font-semibold text-foreground mb-3">
+                  <T>¡Mensaje recibido!</T>
+                </h3>
+                <p className="text-muted-foreground mb-8 text-base">
+                  <T>Nuestro equipo de Destinos Claros ya está revisando tu solicitud para responderte pronto.</T>
+                </p>
+                <button
+                  onClick={() => setSubmitStatus('idle')}
+                  className="px-6 py-3 rounded-full bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground text-xs font-semibold transition-colors"
+                >
+                  <T>Enviar otro mensaje</T>
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="bg-card border border-border rounded-3xl p-6 sm:p-10 shadow-sm flex flex-col gap-6">
+                {submitStatus === 'error' && (
+                  <div className="text-red-700 flex gap-3 items-center bg-red-50 p-4 rounded-xl border border-red-200 text-sm font-medium">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    {errorMessage}
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-xs font-semibold text-foreground/80 mb-2">
+                    <T>Nombre completo</T>
+                  </label>
+                  <input
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className={inputStyles}
+                    placeholder={locale === 'en' ? 'Your name' : 'Tu nombre'}
+                  />
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-xs font-semibold text-foreground/80 mb-2">
+                      <T>Correo electrónico</T>
+                    </label>
+                    <input
+                      required
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className={inputStyles}
+                      placeholder="correo@ejemplo.com"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-foreground/80 mb-2">
+                      <T>Teléfono o WhatsApp</T>
+                    </label>
+                    <input
+                      required
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      className={inputStyles}
+                      placeholder="+52 55 0000 0000"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-foreground/80 mb-2">
+                    <T>¿Qué experiencia tienes en mente?</T>
+                  </label>
+                  <textarea
+                    required
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    rows={4}
+                    className={`${inputStyles} resize-none`}
+                    placeholder={locale === 'en' ? 'Tell us your dates, group size, and destinations...' : 'Cuéntanos fechas tentativas, número de personas y destinos...'}
+                  />
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full sm:w-auto px-8 py-4 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition-all flex items-center justify-center gap-3 disabled:opacity-50 shadow-md"
+                  >
+                    {isSubmitting ? <Loader2 className="animate-spin w-4 h-4" /> : <T>Enviar mensaje</T>}
+                    {!isSubmitting && <ArrowRight className="w-4 h-4" />}
+                  </button>
+                </div>
+              </form>
             )}
+          </div>
 
-            <div className="group">
-              <label className="block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-2 pl-4"><T>Nombre Completo</T></label>
-              <input required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className={inputStyles} placeholder="JOHN DOE" />
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-20 md:gap-24">
-              <div className="group">
-                <label className="block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-2 pl-4"><T>Correo Electrónico</T></label>
-                <input required type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className={inputStyles} placeholder="HELLO@MAIL.COM" />
-              </div>
-              <div className="group">
-                <label className="block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-2 pl-4"><T>Teléfono</T></label>
-                <input required type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className={inputStyles} placeholder="+52" />
-              </div>
-            </div>
-
-            <div className="group">
-              <label className="block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-2 pl-4"><T>Visión Sensorial</T></label>
-              <textarea required value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} rows={3} className={`${inputStyles} resize-none min-h-[120px]`} placeholder={locale === 'en' ? 'YOUR EXPECTATIONS...' : 'TUS EXPECTATIVAS...'} />
-            </div>
-
-            <div className="flex justify-end pt-8 border-t border-white/10">
-              <button type="submit" disabled={isSubmitting} className="bg-primary hover:bg-white text-white hover:text-black font-bold text-[10px] uppercase tracking-[0.4em] px-16 h-20 transition-colors flex items-center justify-center gap-6 disabled:opacity-50 w-full md:w-auto">
-                {isSubmitting ? <Loader2 className="animate-spin w-5 h-5" /> : <T>Orquestar Viaje</T>}
-                {!isSubmitting && <ArrowRight className="w-5 h-5" />}
-              </button>
-            </div>
-          </form>
-        )}
+        </div>
       </div>
     </section>
   );

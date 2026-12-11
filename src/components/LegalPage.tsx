@@ -2,6 +2,7 @@
 import { T } from "@/components/T";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { FileText } from "lucide-react";
 
 interface LegalPageProps {
   title: string;
@@ -13,45 +14,42 @@ interface LegalPageProps {
 
 export function LegalPage({ title, sections }: LegalPageProps) {
   return (
-    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/30 relative">
-      <div className="absolute inset-0 bg-texture mix-blend-overlay opacity-30 pointer-events-none" />
+    <div className="min-h-screen flex flex-col bg-background relative">
       <Header />
-      
-      <main className="flex-1 pt-40 pb-40 relative z-10">
-        <div className="container mx-auto px-6 lg:px-12 max-w-screen-xl">
-          
-          {/* =========================================================
-              1. CABECERA PANORÁMICA (Ancho completo, evita cortes)
-              ========================================================= */}
-          <header className="mb-16 md:mb-24 border-b border-white/10 pb-16">
-            <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-6 block border-l-2 border-primary pl-4">
-              <T>Documento Legal</T>
+
+      <main className="flex-1 pt-32 pb-24 relative z-10">
+        <div className="max-w-screen-xl mx-auto px-6 lg:px-8">
+
+          {/* Cabecera limpia */}
+          <header className="mb-12 md:mb-16 pb-10 border-b border-border">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary text-secondary-foreground text-xs font-semibold mb-5">
+              <FileText className="w-3.5 h-3.5 text-primary" />
+              <T>Información Legal · Destinos Claros</T>
             </span>
-            {/* Al estar fuera de la columna lateral, el título tiene el 100% del ancho para respirar */}
-            <h1 className="text-5xl md:text-5xl lg:text-[6rem] font-display font-black tracking-tighter text-white uppercase leading-[0.85] w-full">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-semibold tracking-tight text-foreground leading-tight">
               <T>{title}</T>
             </h1>
           </header>
-          
-          {/* =========================================================
-              2. ESTRUCTURA DE LECTURA (Índice + Texto)
-              ========================================================= */}
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
-            
-            {/* Lado Izquierdo: Índice "Tipo Expediente" (Sticky) */}
-            <aside className="w-full lg:w-4/12 lg:sticky lg:top-40 h-fit z-20">
-              <div className="bg-white/5 border border-white/10 p-8 md:p-10 backdrop-blur-sm">
-                <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/30 mb-8 border-b border-white/10 pb-4">
-                  <T>Índice de Contenido</T>
+
+          {/* Índice + Contenido */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+            <aside className="lg:col-span-4 lg:sticky lg:top-28">
+              <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4 pb-3 border-b border-border">
+                  <T>Contenido</T>
                 </p>
-                <ul className="space-y-6">
+                <ul className="space-y-2.5">
                   {sections.map((section, idx) => (
                     <li key={idx}>
-                      <a 
+                      <a
                         href={`#section-${idx}`}
-                        className="text-xs font-bold uppercase tracking-[0.2em] text-white/50 hover:text-primary transition-colors leading-relaxed block"
+                        className="flex items-start gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors py-1"
                       >
-                        <T>{section.heading}</T>
+                        <span className="text-xs font-semibold text-primary/70 mt-0.5 tabular-nums">
+                          {(idx + 1).toString().padStart(2, '0')}
+                        </span>
+                        <span><T>{section.heading}</T></span>
                       </a>
                     </li>
                   ))}
@@ -59,34 +57,32 @@ export function LegalPage({ title, sections }: LegalPageProps) {
               </div>
             </aside>
 
-            {/* Lado Derecho: Contenido Legal (Lectura limpia y holgada) */}
-            <div className="w-full lg:w-8/12 pt-4">
-              <div className="space-y-24">
-                {sections.map((section, index) => (
-                  <section key={index} id={`section-${index}`} className="scroll-mt-40">
-                    
-                    {/* Título de sección con numeración elegante */}
-                    <h2 className="text-xl md:text-2xl font-display font-bold text-white mb-8 tracking-tight uppercase flex items-center gap-4">
-                      <span className="text-primary font-serif italic text-4xl font-light leading-none">
-                        {(index + 1).toString().padStart(2, '0')}.
-                      </span>
-                      <T>{section.heading}</T>
-                    </h2>
-                    
-                    {/* Texto con gran interlineado (leading-[2]) para no cansar la vista */}
-                    <div className="text-white/70 font-sans text-base md:text-lg leading-[2] font-light whitespace-pre-wrap">
-                      <T>{section.content}</T>
-                    </div>
+            <div className="lg:col-span-8 flex flex-col gap-8">
+              {sections.map((section, index) => (
+                <section
+                  key={index}
+                  id={`section-${index}`}
+                  className="scroll-mt-28 bg-card border border-border rounded-2xl p-6 md:p-8 shadow-sm"
+                >
+                  <h2 className="text-xl md:text-2xl font-serif font-semibold text-foreground mb-4 flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-lg bg-secondary text-primary text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
+                      {(index + 1).toString().padStart(2, '0')}
+                    </span>
+                    <T>{section.heading}</T>
+                  </h2>
 
-                  </section>
-                ))}
-              </div>
+                  <div className="text-muted-foreground text-base leading-relaxed whitespace-pre-wrap">
+                    <T>{section.content}</T>
+                  </div>
+                </section>
+              ))}
             </div>
 
           </div>
 
         </div>
       </main>
+
       <Footer />
     </div>
   );

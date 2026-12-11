@@ -13,7 +13,7 @@ const BUDGET_OPTIONS = ["Menos de $10,000 MXN", "$10,000 - $25,000 MXN", "$25,00
 
 function TranslatedOption({ value }: { value: string }) {
   const translatedText = useT(value);
-  return <option value={value} className="bg-background text-white">{translatedText}</option>;
+  return <option value={value} className="bg-card text-foreground">{translatedText}</option>;
 }
 
 export default function CotizarPage() {
@@ -24,8 +24,8 @@ export default function CotizarPage() {
 
   const [formData, setFormData] = useState({ destination: "", startDate: "", travelers: 2, budget: "", requirements: "", firstName: "", lastName: "", email: "", phone: "" });
 
-  const phDestination = useT("Ej: Oaxaca, Riviera Maya...");
-  const phRequirements = useT("Escribe aquí tu visión...");
+  const phDestination = useT("Ej: Oaxaca, Valle de Guadalupe, Mérida...");
+  const phRequirements = useT("Cuéntanos qué te gustaría vivir o probar...");
   const phSelectRange = useT("Seleccionar rango...");
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -38,16 +38,34 @@ export default function CotizarPage() {
       const customer_name = `${formData.firstName} ${formData.lastName}`.trim();
       try {
         await supabase.from('custom_quotes_rutae').insert([{
-            customer_name, customer_email: formData.email, phone: formData.phone, destination: formData.destination,
-            start_date: formData.startDate, pax_qty: formData.travelers, budget: formData.budget, special_requests: formData.requirements, status: 'pending'
+          brand: 'destinos_claros',
+          customer_name,
+          customer_email: formData.email,
+          phone: formData.phone,
+          destination: formData.destination,
+          start_date: formData.startDate,
+          pax_qty: formData.travelers,
+          budget: formData.budget,
+          special_requests: formData.requirements,
+          status: 'pending'
         }]);
       } catch(e) {}
 
       const res = await fetch('/api/send', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          type: 'QUOTE', locale, email: formData.email, phone: formData.phone, customerName: customer_name, destination: formData.destination,
-          budget: formData.budget, startDate: formData.startDate, travelers: formData.travelers, message: formData.requirements || "Curaduría Privada."
+          type: 'QUOTE',
+          locale,
+          brand: 'destinos_claros',
+          email: formData.email,
+          phone: formData.phone,
+          customerName: customer_name,
+          destination: formData.destination,
+          budget: formData.budget,
+          startDate: formData.startDate,
+          travelers: formData.travelers,
+          message: formData.requirements || "Cotización a la medida Destinos Claros."
         }),
       });
 
@@ -61,25 +79,28 @@ export default function CotizarPage() {
   };
 
   const minDateStr = new Date(Date.now() + 86400000).toISOString().split("T")[0];
-  
-  // CLASES CORREGIDAS
-  const inputClass = "w-full bg-transparent border-b border-white/20 px-4 pt-4 pb-5 text-base md:text-lg font-sans font-light text-white placeholder:text-white/20 focus:border-primary outline-none rounded-none transition-colors leading-relaxed";
-  const labelClass = "block text-[10px] font-bold text-white/40 uppercase tracking-[0.4em] mb-2 pl-4";
+
+  const inputClass = "w-full bg-background border border-border rounded-xl px-4 py-3 text-sm md:text-base text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:ring-2 focus:ring-primary/15 outline-none transition-all";
+  const labelClass = "block text-xs font-semibold text-foreground/80 mb-2";
 
   if (showSuccess) {
     return (
-      <div className="min-h-screen flex flex-col bg-background selection:bg-primary/30 relative">
-        <div className="absolute inset-0 bg-texture mix-blend-overlay opacity-30 pointer-events-none" />
+      <div className="min-h-screen flex flex-col bg-background relative">
         <Header />
-        <main className="flex-1 pt-40 pb-32 flex items-center justify-center px-6 relative z-10">
-          <div className="max-w-3xl w-full border border-white/10 bg-white/5 p-16 md:p-24 text-center shadow-2xl backdrop-blur-sm">
-            <Sparkles className="w-12 h-12 text-primary mx-auto mb-10" strokeWidth={1} />
-            <h1 className="text-5xl lg:text-7xl font-display font-bold uppercase tracking-tight mb-8 text-white"><T>Visión Recibida.</T></h1>
-            <p className="text-white/60 font-sans mb-16 text-lg md:text-xl leading-relaxed font-light">
-              <T>Tu solicitud está en manos de nuestros curadores.</T> <T>Hemos enviado una confirmación a</T> <strong className="text-white font-bold">{formData.email}</strong>.
+        <main className="flex-1 pt-36 pb-24 flex items-center justify-center px-6 relative z-10">
+          <div className="max-w-xl w-full border border-border bg-card rounded-3xl p-10 md:p-14 text-center shadow-lg">
+            <div className="w-14 h-14 rounded-full bg-secondary text-primary flex items-center justify-center mx-auto mb-6">
+              <Sparkles className="w-7 h-7" />
+            </div>
+            <h1 className="text-4xl font-serif font-semibold mb-4 text-foreground"><T>¡Solicitud recibida!</T></h1>
+            <p className="text-muted-foreground mb-10 text-base leading-relaxed">
+              <T>Nuestro equipo ya está armando tu propuesta personalizada.</T> <T>Enviamos una copia a</T> <strong className="text-foreground font-semibold">{formData.email}</strong>.
             </p>
-            <Link href={`/${locale}/`} className="inline-flex items-center justify-center h-16 px-12 bg-white text-black font-bold tracking-[0.3em] uppercase hover:bg-primary hover:text-white transition-colors text-[10px] group">
-              <T>Volver a Portada</T> <ArrowRight className="w-4 h-4 ml-4 group-hover:translate-x-1 transition-transform" />
+            <Link
+              href={`/${locale}/`}
+              className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-sm transition-colors shadow-md"
+            >
+              <T>Volver al inicio</T> <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </div>
         </main>
@@ -89,46 +110,71 @@ export default function CotizarPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/30 relative">
-      <div className="absolute inset-0 bg-texture mix-blend-overlay opacity-30 pointer-events-none" />
+    <div className="min-h-screen flex flex-col bg-background relative">
       <Header />
-      <main className="flex-1 pt-40 pb-40 relative z-10">
-        <section className="container mx-auto px-6 lg:px-12 max-w-screen-xl mb-24 md:mb-32">
-          <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary mb-8 block border-l-2 border-primary pl-4"><T>Curaduría Privada</T></span>
-          <h1 className="text-6xl md:text-8xl lg:text-[9rem] font-display font-bold tracking-tighter text-white uppercase leading-[0.85] mb-12">DISEÑO DE<br/><span className="text-primary"><T>ORIGEN.</T></span></h1>
-          <p className="text-xl md:text-2xl text-white/50 font-sans max-w-2xl leading-relaxed font-light"><T>Comparte tu visión. Nuestros curadores orquestarán un itinerario exclusivo donde cada detalle lleve tu firma.</T></p>
+      <main className="flex-1 pt-32 pb-24 relative z-10">
+        <section className="max-w-screen-xl mx-auto px-6 lg:px-8 mb-12">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary text-secondary-foreground text-xs font-semibold mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-primary" />
+            <T>Viajes a la medida</T>
+          </span>
+          <h1 className="text-4xl md:text-6xl font-serif font-semibold text-foreground leading-tight mb-4">
+            <T>Diseña tu propia ruta</T>
+          </h1>
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+            <T>Comparte tu idea de viaje y recibe un itinerario claro, desglosado y adaptado a tu grupo en menos de 24 horas.</T>
+          </p>
         </section>
 
-        <section className="container mx-auto px-6 lg:px-12 max-w-screen-xl">
-          <form onSubmit={handleSubmit} className="flex flex-col gap-24 md:gap-32">
-            <div>
-              <h2 className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/30 border-b border-white/10 pb-4 mb-16"><T>1. Proyección de Ruta</T></h2>
-              <div className="grid lg:grid-cols-2 gap-16 md:gap-24">
-                <div className="lg:col-span-2 group"><label className={labelClass}><T>¿A dónde deseas viajar? *</T></label><input value={formData.destination} onChange={(e) => setFormData({ ...formData, destination: e.target.value })} placeholder={phDestination} required className={inputClass} /></div>
-                <div className="group"><label className={labelClass}><T>Fecha de Inicio *</T></label><input type="date" style={{ colorScheme: 'dark' }} value={formData.startDate} onChange={(e) => setFormData({ ...formData, startDate: e.target.value })} min={minDateStr} required className={`${inputClass} [&::-webkit-calendar-picker-indicator]:invert opacity-50 focus:opacity-100 cursor-pointer`} /></div>
-                <div className="group"><label className={labelClass}><T>Viajeros</T></label><input type="number" value={formData.travelers || ''} onChange={(e) => setFormData({ ...formData, travelers: parseInt(e.target.value) || 1 })} min={1} className={inputClass} placeholder="2" /></div>
-                <div className="lg:col-span-2 group"><label className={labelClass}><T>Presupuesto Estimado</T></label><select value={formData.budget} onChange={(e) => setFormData({ ...formData, budget: e.target.value })} className={`${inputClass} cursor-pointer appearance-none`}><option value="" disabled className="text-white/20">{phSelectRange}</option>{BUDGET_OPTIONS.map((o) => <TranslatedOption key={o} value={o} />)}</select></div>
-                <div className="lg:col-span-2 group"><label className={labelClass}><T>Visión Sensorial</T></label><textarea value={formData.requirements} onChange={(e) => setFormData({ ...formData, requirements: e.target.value })} placeholder={phRequirements} rows={3} className={`${inputClass} resize-none min-h-[120px]`} /></div>
+        <section className="max-w-screen-xl mx-auto px-6 lg:px-8">
+          <form onSubmit={handleSubmit} className="space-y-8">
+            <div className="bg-card border border-border rounded-3xl p-6 md:p-10 shadow-sm">
+              <h2 className="text-lg font-serif font-semibold text-foreground border-b border-border pb-4 mb-6">
+                <T>1. Detalles del viaje</T>
+              </h2>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="md:col-span-2"><label className={labelClass}><T>¿A dónde deseas viajar? *</T></label><input value={formData.destination} onChange={(e) => setFormData({ ...formData, destination: e.target.value })} placeholder={phDestination} required className={inputClass} /></div>
+                <div><label className={labelClass}><T>Fecha tentativa de inicio *</T></label><input type="date" style={{ colorScheme: 'light' }} value={formData.startDate} onChange={(e) => setFormData({ ...formData, startDate: e.target.value })} min={minDateStr} required className={`${inputClass} cursor-pointer`} /></div>
+                <div><label className={labelClass}><T>Número de viajeros</T></label><input type="number" value={formData.travelers || ''} onChange={(e) => setFormData({ ...formData, travelers: parseInt(e.target.value) || 1 })} min={1} className={inputClass} placeholder="2" /></div>
+                <div className="md:col-span-2"><label className={labelClass}><T>Presupuesto estimado</T></label><select value={formData.budget} onChange={(e) => setFormData({ ...formData, budget: e.target.value })} className={`${inputClass} cursor-pointer`}><option value="" disabled>{phSelectRange}</option>{BUDGET_OPTIONS.map((o) => <TranslatedOption key={o} value={o} />)}</select></div>
+                <div className="md:col-span-2"><label className={labelClass}><T>Intereses, alergias o peticiones especiales</T></label><textarea value={formData.requirements} onChange={(e) => setFormData({ ...formData, requirements: e.target.value })} placeholder={phRequirements} rows={4} className={`${inputClass} resize-none`} /></div>
               </div>
             </div>
 
-            <div>
-              <h2 className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/30 border-b border-white/10 pb-4 mb-16"><T>2. Firma y Contacto</T></h2>
-              <div className="grid md:grid-cols-2 gap-16 md:gap-24">
-                <div className="group"><label className={labelClass}><T>Nombre</T></label><input value={formData.firstName} onChange={(e) => setFormData({ ...formData, firstName: e.target.value })} required className={inputClass} /></div>
-                <div className="group"><label className={labelClass}><T>Apellidos</T></label><input value={formData.lastName} onChange={(e) => setFormData({ ...formData, lastName: e.target.value })} className={inputClass} /></div>
-                <div className="group"><label className={labelClass}><T>Correo Electrónico</T></label><input type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} required className={inputClass} /></div>
-                <div className="group"><label className={labelClass}><T>Teléfono</T></label><input type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} required className={inputClass} /></div>
+            <div className="bg-card border border-border rounded-3xl p-6 md:p-10 shadow-sm">
+              <h2 className="text-lg font-serif font-semibold text-foreground border-b border-border pb-4 mb-6">
+                <T>2. Tus datos de contacto</T>
+              </h2>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div><label className={labelClass}><T>Nombre *</T></label><input value={formData.firstName} onChange={(e) => setFormData({ ...formData, firstName: e.target.value })} required className={inputClass} /></div>
+                <div><label className={labelClass}><T>Apellidos</T></label><input value={formData.lastName} onChange={(e) => setFormData({ ...formData, lastName: e.target.value })} className={inputClass} /></div>
+                <div><label className={labelClass}><T>Correo electrónico *</T></label><input type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} required className={inputClass} /></div>
+                <div><label className={labelClass}><T>Teléfono o WhatsApp *</T></label><input type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} required className={inputClass} /></div>
               </div>
             </div>
 
-            <div className="bg-white/5 border border-white/10 p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-10 mt-10">
-              <div className="max-w-md">
-                {errorMessage && <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-4 mb-6 text-xs font-bold uppercase tracking-widest flex items-start gap-3"><AlertCircle className="w-4 h-4 shrink-0" /><span>{errorMessage}</span></div>}
-                <p className="text-white/40 font-sans text-sm leading-relaxed"><T>Nuestro equipo te contactará en menos de 24 horas.</T> ¿Ya tienes un folio? <Link href={`/${locale}/pago-folio`} className="text-white hover:text-primary transition-colors border-b border-white hover:border-primary"><T>Liquídalo aquí.</T></Link></p>
+            <div className="bg-secondary/45 border border-border rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="max-w-lg">
+                {errorMessage && (
+                  <div className="bg-red-50 border border-red-200 text-red-700 p-3.5 rounded-xl mb-4 text-sm font-medium flex items-center gap-2.5">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{errorMessage}</span>
+                  </div>
+                )}
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  <T>Recibirás respuesta en menos de 24 horas.</T>{" "}
+                  <T>¿Ya tienes un folio asignado?</T>{" "}
+                  <Link href={`/${locale}/pago-folio`} className="text-primary font-semibold hover:underline">
+                    <T>Liquídalo aquí</T>
+                  </Link>
+                </p>
               </div>
-              <button type="submit" disabled={isSubmitting} className="w-full md:w-auto h-16 px-12 bg-primary hover:bg-white text-white hover:text-black font-bold tracking-[0.3em] uppercase text-[10px] transition-all disabled:opacity-50 flex items-center justify-center gap-4">
-                {isSubmitting ? <Loader2 className="animate-spin w-4 h-4" /> : <T>Orquestar Viaje</T>}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full md:w-auto px-8 py-4 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition-all disabled:opacity-50 flex items-center justify-center gap-2.5 shadow-md shrink-0"
+              >
+                {isSubmitting ? <Loader2 className="animate-spin w-4 h-4" /> : <T>Enviar solicitud</T>}
                 {!isSubmitting && <ArrowRight className="w-4 h-4" />}
               </button>
             </div>

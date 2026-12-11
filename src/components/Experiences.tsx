@@ -1,119 +1,171 @@
 "use client";
 import { useLocale } from 'next-intl';
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Compass, CalendarCheck, UtensilsCrossed } from "lucide-react";
 import Link from "next/link";
 import { T } from "@/components/T";
 
 const categoryCards = [
   {
-    id: 1, number: "01", title: "Mercados y Fogones",
-    description: "Inmersiones en la raíz. Sumérgete en los pasillos de los mercados, selecciona ingredientes de origen y cocina en fogones tradicionales.",
-    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2000&auto=format&fit=crop", 
-    tag: "Descubrimiento", slug: "talleres-mercados"
+    id: 1,
+    number: "01",
+    title: "Mercados y Fogones",
+    description: "Recorre pasillos llenos de aroma, elige ingredientes frescos de temporada y cocina paso a paso junto a cocineras locales.",
+    image: "https://images.unsplash.com/photo-1635363983223-fcf3a1663afc?q=80&w=2000&auto=format&fit=crop",
+    tag: "Talleres",
+    slug: "talleres-mercados"
   },
   {
-    id: 2, number: "02", title: "Rutas de Herencia",
-    description: "Expediciones para comprender un estado a través de su paladar. De la complejidad de los moles oaxaqueños a la pureza del Mayab.",
-    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2000&auto=format&fit=crop", 
-    tag: "Inmersión", slug: "rutas-regionales"
+    id: 2,
+    number: "02",
+    title: "Rutas de Herencia",
+    description: "Viajes de varios días para descubrir un destino desde su cocina: desde los moles de Oaxaca hasta la tradición maya.",
+    image: "https://images.unsplash.com/photo-1700625914525-54dba25d2125?q=80&w=2000&auto=format&fit=crop",
+    tag: "Regionales",
+    slug: "rutas-regionales"
   },
   {
-    id: 3, number: "03", title: "Vino, Queso y Café",
-    description: "El arte líquido. Recorre cafetales de altura en Veracruz, o degusta perfiles exclusivos en las casas boutique del Valle de Guadalupe.",
-    image: "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?q=80&w=2000&auto=format&fit=crop", 
-    tag: "Origen", slug: "rutas-vino-queso" 
+    id: 3,
+    number: "03",
+    title: "Vino, Queso y Café",
+    description: "Visita fincas cafetaleras entre neblina o brinda en bodegas independientes del Valle de Guadalupe con catas guiadas.",
+    image: "https://images.unsplash.com/photo-1770453572726-f51592710ca6?q=80&w=2000&auto=format&fit=crop",
+    tag: "Catas",
+    slug: "rutas-vino-queso"
+  }
+];
+
+const steps = [
+  {
+    step: "01",
+    icon: Compass,
+    title: "Elige tu experiencia",
+    description: "Explora rutas de medio día o circuitos completos según tus gustos, fechas y ritmo de viaje."
+  },
+  {
+    step: "02",
+    icon: CalendarCheck,
+    title: "Ajustamos cada detalle",
+    description: "Adaptamos horarios, alergias o preferencias alimentarias directamente con nuestros anfitriones."
+  },
+  {
+    step: "03",
+    icon: UtensilsCrossed,
+    title: "Disfruta sin sorpresas",
+    description: "Llega y vive la experiencia con traslados, degustaciones y acompañamiento local incluidos."
   }
 ];
 
 export function Experiences() {
   const locale = useLocale();
+
   return (
-    <section id="experiencias" className="py-32 bg-background relative overflow-hidden">
-      <div className="absolute inset-0 bg-texture opacity-30 mix-blend-overlay pointer-events-none" />
-      
-      <div className="container mx-auto px-6 lg:px-12 max-w-screen-2xl relative z-10">
-        
+    <section id="experiencias" className="py-20 md:py-28 bg-background relative overflow-hidden">
+      <div className="max-w-screen-xl mx-auto px-6 lg:px-8 relative z-10">
+
         {/* ==========================================
-            BLOQUE 1: METODOLOGÍA (Sticky Asimétrico)
+            BLOQUE 1: CÓMO FUNCIONA (Grid Horizontal)
             ========================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-40">
-          
-          <div className="lg:col-span-5 lg:sticky lg:top-40 h-fit">
-            <span className="block text-[10px] font-bold text-white/40 tracking-[0.4em] uppercase mb-6">
-              <T>Metodología</T>
-            </span>
-            <h2 className="text-5xl md:text-7xl font-display font-bold uppercase tracking-tight text-white leading-[0.9] mb-8">
-              <T>El Método</T><br/><span className="text-primary"><T>Rutae</T></span>
-            </h2>
-            <p className="font-serif italic text-white/50 text-xl leading-relaxed max-w-sm">
-              <T>No empaquetamos viajes; orquestamos expediciones.</T>
+        <div className="mb-24 md:mb-32">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <span className="inline-block text-xs font-semibold text-primary uppercase tracking-wider mb-3">
+                <T>Cómo funciona</T>
+              </span>
+              <h2 className="text-3xl md:text-5xl font-serif font-semibold text-foreground leading-tight">
+                <T>Viajar claro, paso a paso</T>
+              </h2>
+            </div>
+            <p className="text-muted-foreground max-w-md text-sm md:text-base leading-relaxed">
+              <T>Sin complicaciones ni intermediarios opacos: sabes exactamente qué incluye tu recorrido desde el primer clic.</T>
             </p>
           </div>
 
-          <div className="lg:col-span-6 lg:col-start-7 flex flex-col gap-24 pt-10">
-            <div className="relative pl-10 border-l border-white/10">
-              <span className="absolute -left-[30px] top-0 text-6xl font-serif italic text-white/10 leading-none">01</span>
-              <h3 className="text-2xl font-display font-bold text-white uppercase tracking-tight mb-4"><T>La Cava</T></h3>
-              <p className="text-white/60 font-sans text-base leading-relaxed">
-                <T>Navega por nuestra colección. Desde una mañana en mercados históricos hasta expediciones de 7 días descubriendo los secretos del cacao.</T>
-              </p>
-            </div>
-            <div className="relative pl-10 border-l border-white/10">
-              <span className="absolute -left-[30px] top-0 text-6xl font-serif italic text-white/10 leading-none">02</span>
-              <h3 className="text-2xl font-display font-bold text-white uppercase tracking-tight mb-4"><T>El Maridaje</T></h3>
-              <p className="text-white/60 font-sans text-base leading-relaxed">
-                <T>Un curador local ajustará los tiempos y preferencias a tu ritmo. Abrimos las puertas cerradas al turismo masivo.</T>
-              </p>
-            </div>
-            <div className="relative pl-10 border-l border-white/10">
-              <span className="absolute -left-[30px] top-0 text-6xl font-serif italic text-white/10 leading-none">03</span>
-              <h3 className="text-2xl font-display font-bold text-white uppercase tracking-tight mb-4"><T>La Degustación</T></h3>
-              <p className="text-white/60 font-sans text-base leading-relaxed">
-                <T>Siéntate a la mesa. Comparte jornadas con productores y mayoras, llevándote a casa una comprensión absoluta de nuestra herencia.</T>
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {steps.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.step}
+                  className="bg-card border border-border rounded-2xl p-7 shadow-sm hover:shadow-md hover:border-primary/40 transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="w-11 h-11 rounded-xl bg-secondary text-secondary-foreground flex items-center justify-center">
+                        <Icon className="w-5 h-5 text-primary" />
+                      </span>
+                      <span className="text-xs font-bold text-muted-foreground/60 tabular-nums">
+                        {item.step}
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-serif font-semibold text-foreground mb-2.5">
+                      <T>{item.title}</T>
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      <T>{item.description}</T>
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
         {/* ==========================================
-            BLOQUE 2: CATÁLOGO (Grids Superpuestos)
+            BLOQUE 2: CATÁLOGO DE CATEGORÍAS (Grid 3 Columnas)
             ========================================== */}
-        <div className="pt-20">
-          <div className="flex justify-between items-end mb-24 border-b border-white/10 pb-12">
-            <h2 className="text-5xl md:text-6xl font-display font-bold uppercase tracking-tight text-white">
-              <T>Colección de</T> <span className="text-primary"><T>Origen.</T></span>
-            </h2>
-            <Link href={`/${locale}/experiencias`} className="hidden md:flex items-center gap-3 text-white/50 hover:text-white transition-colors uppercase tracking-[0.3em] text-[10px] font-bold">
-              <T>Ver Carta Completa</T> <ArrowRight className="w-4 h-4 text-primary" />
+        <div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-border">
+            <div>
+              <span className="inline-block text-xs font-semibold text-primary uppercase tracking-wider mb-3">
+                <T>Nuestras colecciones</T>
+              </span>
+              <h2 className="text-3xl md:text-5xl font-serif font-semibold text-foreground">
+                <T>Explora por tipo de ruta</T>
+              </h2>
+            </div>
+            <Link
+              href={`/${locale}/experiencias`}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary/80 transition-colors group"
+            >
+              <T>Ver catálogo completo</T>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
 
-          <div className="flex flex-col gap-32">
-            {categoryCards.map((cat, index) => (
-              <div key={cat.id} className="grid grid-cols-1 lg:grid-cols-12 relative items-center">
-                
-                {/* Fotografía - Ocupa 8 columnas */}
-                <div className={`w-full h-[50vh] lg:h-[70vh] relative z-0 ${index % 2 === 1 ? 'lg:col-span-8 lg:col-start-5' : 'lg:col-span-8 lg:col-start-1'}`}>
-                  <img src={cat.image} alt={cat.title} className="w-full h-full object-cover grayscale-[30%] hover:grayscale-0 transition-all duration-1000" />
-                </div>
-
-                {/* Caja de Texto - Se superpone (mordiendo a la imagen) */}
-                <div className={`relative z-10 bg-background border border-white/10 p-10 md:p-16 shadow-2xl -mt-20 lg:mt-0 ${index % 2 === 1 ? 'lg:col-span-6 lg:col-start-1 lg:-mr-24' : 'lg:col-span-6 lg:col-start-7 lg:-ml-24'}`}>
-                  <span className="text-[10px] font-bold text-primary tracking-[0.4em] uppercase mb-4 block">
-                    {cat.number} — <T>{cat.tag}</T>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {categoryCards.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/${locale}/experiencias?categoria=${cat.slug}`}
+                className="group bg-card border border-border rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-card/90 backdrop-blur-md text-xs font-semibold text-foreground border border-border/50">
+                    <T>{cat.tag}</T>
                   </span>
-                  <h3 className="text-4xl md:text-5xl font-display font-bold text-white mb-6 uppercase tracking-tight leading-[0.9]">
-                    <T>{cat.title}</T>
-                  </h3>
-                  <p className="text-base text-white/60 font-sans leading-relaxed mb-10">
-                    <T>{cat.description}</T>
-                  </p>
-                  <Link href={`/${locale}/experiencias?categoria=${cat.slug}`} className="inline-flex items-center gap-4 text-[10px] font-bold text-white uppercase tracking-[0.3em] hover:text-primary transition-all group">
-                    <T>Degustar Ruta</T> <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
-                  </Link>
                 </div>
 
-              </div>
+                <div className="p-6 md:p-7 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-2xl font-serif font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">
+                      <T>{cat.title}</T>
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                      <T>{cat.description}</T>
+                    </p>
+                  </div>
+
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                    <T>Descubrir rutas</T>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
         </div>

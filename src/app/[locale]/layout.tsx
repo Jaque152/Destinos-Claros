@@ -8,10 +8,10 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
-// Metadata actualizada a la nueva marca RUTAE
 export const metadata: Metadata = {
-  title: "RUTAE | Alta Gastronomía de Origen",
-  description: "Diseño de rutas culinarias exclusivas. El origen del sabor trazado en expediciones auténticas por México.",
+  title: "Destinos Claros | Rutas Gastronómicas y Cultura en México",
+  description: "Descubre y reserva recorridos culinarios auténticos en México, con precios transparentes y anfitriones locales.",
+  metadataBase: new URL("https://destinosclaros.com.mx"),
 };
 
 export default async function RootLayout({ children, params }: Props) {
@@ -21,8 +21,7 @@ export default async function RootLayout({ children, params }: Props) {
   return (
     <html lang={locale}>
       <ClientBody locale={locale}>
-        {/* El fondo de Piedra Volcánica y texto Blanco Sal dominan toda la app */}
-        <div className="bg-background text-foreground min-h-screen">
+        <div className="bg-background text-foreground min-h-screen selection:bg-primary/15 selection:text-primary">
           {children}
         </div>
       </ClientBody>

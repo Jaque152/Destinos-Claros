@@ -6,13 +6,12 @@ import { NextIntlClientProvider } from 'next-intl';
 
 interface ClientBodyProps {
   children: ReactNode;
-  locale: string; // Recibe el idioma actual
+  locale: string;
 }
 
 export function ClientBody({ children, locale }: ClientBodyProps) {
   return (
-    <body className="antialiased" suppressHydrationWarning>
-      {/* Proveedor de Internacionalización */}
+    <body className="antialiased bg-background text-foreground" suppressHydrationWarning>
       <NextIntlClientProvider locale={locale} timeZone="America/Mexico_City">
         <CartProvider>
           {children}

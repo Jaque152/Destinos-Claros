@@ -6,15 +6,14 @@ import { supabase } from '@/lib/supabase';
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { useCart } from "@/context/CartContext";
-import { Experience } from "@/lib/types"; 
+import { Experience } from "@/lib/types";
 import { T } from "@/components/T";
 import { useT } from "@/hooks/useT";
 import { useLocale } from 'next-intl';
 import { Check, Minus, Plus, Loader2, MapPin, Clock, ArrowRight } from "lucide-react";
 
-// ============================================================================
-// WIDGET DE RESERVA (Sidebar Destacado)
-// ============================================================================
+const BRAND_KEY = "destinos_claros";
+
 interface WidgetProps {
   experience: Experience;
   selectedDate: string;
@@ -31,83 +30,91 @@ interface WidgetProps {
 }
 
 const BookingWidget = ({
-  experience, selectedDate, setSelectedDate, people, setPeople, 
+  experience, selectedDate, setSelectedDate, people, setPeople,
   customDestination, setCustomDestination, isAdding, handleAddToCart, formatPrice, isPersonalized, phDestino
 }: WidgetProps) => {
   const minDateStr = new Date(Date.now() + 86400000).toISOString().split("T")[0];
 
   return (
-    <div className="bg-[#0f0f0f] border border-white/10 shadow-2xl relative sticky top-32">
-      {/* Línea de acento superior */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-primary" />
-      
-      <div className="p-8 md:p-10 relative z-10 flex flex-col h-full">
-        
-        {/* Precio Destacado */}
-        <div className="mb-10 border-b border-white/10 pb-8">
-          <span className="text-[10px] font-bold text-white/50 uppercase tracking-[0.3em] block mb-3">
-            <T>Inversión por persona</T>
+    <div className="bg-card border border-border rounded-3xl shadow-lg sticky top-28 overflow-hidden">
+      <div className="h-1.5 w-full bg-primary" />
+
+      <div className="p-7 md:p-8 flex flex-col">
+        <div className="mb-6 pb-6 border-b border-border">
+          <span className="text-xs font-medium text-muted-foreground block mb-1">
+            <T>Precio por persona</T>
           </span>
-          <span className="text-4xl md:text-5xl font-display font-bold text-white tracking-tight block">
+          <span className="text-3xl md:text-4xl font-serif font-semibold text-foreground block">
             {formatPrice(experience.price)}
           </span>
-          <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] mt-3 block">
-            <T>Impuestos Incluidos</T>
+          <span className="inline-block mt-2 px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-[11px] font-semibold">
+            <T>IVA incluido · Tarifa transparente</T>
           </span>
         </div>
 
-        {/* Campos de Selección Claros */}
-        <div className="space-y-8 flex-1">
-          
+        <div className="space-y-5">
           {isPersonalized && (
-            <div className="flex flex-col border-b border-white/20 pb-3 focus-within:border-white transition-colors">
-              <label className="text-[10px] font-bold text-white/60 uppercase tracking-[0.2em] mb-2"><T>Destino Específico</T></label>
-              <input 
-                type="text" value={customDestination} onChange={(e) => setCustomDestination(e.target.value)} 
+            <div>
+              <label className="text-xs font-semibold text-foreground/80 mb-2 block"><T>Destino específico</T></label>
+              <input
+                type="text"
+                value={customDestination}
+                onChange={(e) => setCustomDestination(e.target.value)}
                 placeholder={phDestino}
-                className="w-full bg-transparent font-sans text-white text-base placeholder:text-white/20 border-none focus:outline-none" 
+                className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none"
               />
             </div>
           )}
 
-          <div className="flex flex-col border-b border-white/20 pb-3 focus-within:border-white transition-colors">
-            <label className="text-[10px] font-bold text-white/60 uppercase tracking-[0.2em] mb-2"><T>Fecha de la Travesía</T></label>
-            <input 
-              type="date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} min={minDateStr} style={{ colorScheme: 'dark' }} 
-              className="w-full bg-transparent font-sans text-white text-base border-none focus:outline-none [&::-webkit-calendar-picker-indicator]:invert hover:[&::-webkit-calendar-picker-indicator]:opacity-100 cursor-pointer" 
+          <div>
+            <label className="text-xs font-semibold text-foreground/80 mb-2 block"><T>Fecha de la experiencia</T></label>
+            <input
+              type="date"
+              value={selectedDate}
+              onChange={(e) => setSelectedDate(e.target.value)}
+              min={minDateStr}
+              style={{ colorScheme: 'light' }}
+              className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:border-primary focus:outline-none cursor-pointer"
             />
           </div>
 
-          <div className="flex flex-col">
-            <label className="text-[10px] font-bold text-white/60 uppercase tracking-[0.2em] mb-3"><T>Número de Plazas</T></label>
-            <div className="flex items-center justify-between border border-white/20 h-14 bg-black/50 px-2">
-              <button type="button" className="h-full w-12 flex items-center justify-center hover:bg-white/10 text-white transition-colors" onClick={() => setPeople(Math.max(1, people - 1))}><Minus className="w-4 h-4"/></button>
-              <span className="font-display font-bold text-xl text-white">{people}</span>
-              <button type="button" className="h-full w-12 flex items-center justify-center hover:bg-white/10 text-white transition-colors" onClick={() => setPeople(people + 1)}><Plus className="w-4 h-4"/></button>
+          <div>
+            <label className="text-xs font-semibold text-foreground/80 mb-2 block"><T>Número de personas</T></label>
+            <div className="flex items-center justify-between border border-border rounded-xl h-12 bg-background px-2">
+              <button
+                type="button"
+                className="h-9 w-9 rounded-lg flex items-center justify-center hover:bg-muted text-foreground transition-colors"
+                onClick={() => setPeople(Math.max(1, people - 1))}
+              >
+                <Minus className="w-4 h-4" />
+              </button>
+              <span className="font-semibold text-base text-foreground tabular-nums">{people}</span>
+              <button
+                type="button"
+                className="h-9 w-9 rounded-lg flex items-center justify-center hover:bg-muted text-foreground transition-colors"
+                onClick={() => setPeople(people + 1)}
+              >
+                <Plus className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Botón de Acción */}
-        <button 
+        <button
           type="button"
-          className="w-full bg-primary text-white hover:bg-white hover:text-black font-bold h-16 uppercase tracking-[0.3em] text-[10px] transition-colors flex items-center justify-center gap-4 disabled:opacity-50 mt-10"
+          className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold py-4 rounded-full text-sm transition-colors flex items-center justify-center gap-2.5 disabled:opacity-40 mt-7 shadow-md"
           onClick={handleAddToCart}
           disabled={!selectedDate || isAdding || (isPersonalized && !customDestination.trim())}
         >
           {isAdding ? <Loader2 className="animate-spin w-4 h-4" /> : null}
-          {isAdding ? <T>Procesando...</T> : <T>Asegurar Espacio</T>}
+          {isAdding ? <T>Agregando...</T> : <T>Reservar lugar</T>}
           {!isAdding && <ArrowRight className="w-4 h-4" />}
         </button>
-
       </div>
     </div>
   );
 };
 
-// ============================================================================
-// PÁGINA DE DETALLE PRINCIPAL
-// ============================================================================
 export default function ExperienceDetailPage() {
   const params = useParams();
   const router = useRouter();
@@ -117,10 +124,10 @@ export default function ExperienceDetailPage() {
 
   const [experience, setExperience] = useState<Experience | null>(null);
   const [loading, setLoading] = useState(true);
-  
+
   const [selectedDate, setSelectedDate] = useState("");
   const [people, setPeople] = useState(1);
-  const [customDestination, setCustomDestination] = useState(""); 
+  const [customDestination, setCustomDestination] = useState("");
   const [isAdding, setIsAdding] = useState(false);
 
   useEffect(() => {
@@ -133,7 +140,14 @@ export default function ExperienceDetailPage() {
           .select('*, categories:categories_rutae(name, slug)')
           .eq('id', params.id)
           .single();
-        if (activity) setExperience(activity as Experience);
+        if (activity) {
+          const row = activity as Experience & { brand_images?: Record<string, string[]> | null };
+          const customBrandImages = row.brand_images?.[BRAND_KEY];
+          const resolvedImages = customBrandImages && customBrandImages.length > 0
+            ? customBrandImages
+            : (row.images || []);
+          setExperience({ ...row, images: resolvedImages });
+        }
       } catch (error) {
         console.error(error);
       } finally {
@@ -172,7 +186,7 @@ export default function ExperienceDetailPage() {
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center bg-background">
-      <Loader2 className="w-12 h-12 animate-spin text-primary" />
+      <Loader2 className="w-10 h-10 animate-spin text-primary" />
     </div>
   );
 
@@ -181,76 +195,66 @@ export default function ExperienceDetailPage() {
   const mainImage = experience.images?.length > 0 ? experience.images[0] : '/placeholder.jpg';
 
   return (
-    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/30 relative">
+    <div className="min-h-screen flex flex-col bg-background relative">
       <Header />
-      
-      <main className="flex-1 w-full relative z-10 pb-32">
-        
-        {/* CABECERA */}
-        <header className="pt-40 lg:pt-48 pb-16 max-w-screen-xl mx-auto px-6 lg:px-12">
-          <div className="flex flex-wrap items-center gap-4 mb-8">
-            <span className="inline-block text-[10px] font-bold text-primary uppercase tracking-[0.4em] border border-primary/30 px-4 py-1.5">
-              <T>{experience.plan_type}</T>
-            </span>
-            <div className="flex items-center gap-2 text-[10px] font-bold text-white/60 uppercase tracking-widest border-l border-white/20 pl-4">
-              <MapPin className="w-3 h-3 text-white" /> 
-              {isPersonalized && customDestination ? customDestination : <T>{experience.destination}</T>}
+
+      <main className="flex-1 w-full relative z-10 pt-32 pb-24">
+        <div className="max-w-screen-xl mx-auto px-6 lg:px-8">
+
+          <header className="mb-8">
+            <div className="flex flex-wrap items-center gap-3 mb-5">
+              <span className="px-3.5 py-1 rounded-full bg-secondary text-secondary-foreground text-xs font-semibold">
+                <T>{experience.plan_type}</T>
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                <MapPin className="w-3.5 h-3.5 text-primary" />
+                {isPersonalized && customDestination ? customDestination : <T>{experience.destination}</T>}
+              </span>
+              {experience.logistics?.duracion_estimada && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                  <Clock className="w-3.5 h-3.5 text-primary" />
+                  <T>{experience.logistics.duracion_estimada}</T>
+                </span>
+              )}
             </div>
-            {experience.logistics?.duracion_estimada && (
-              <div className="flex items-center gap-2 text-[10px] font-bold text-white/60 uppercase tracking-widest border-l border-white/20 pl-4">
-                <Clock className="w-3 h-3 text-white" /> 
-                <T>{experience.logistics.duracion_estimada}</T>
-              </div>
-            )}
-          </div>
-          
-          <h1 className="text-5xl md:text-6xl lg:text-[5.5rem] font-display font-bold uppercase tracking-tight text-white leading-[0.9] max-w-5xl">
-            <T>{experience.title}</T>
-          </h1>
-        </header>
 
-        {/* IMAGEN PRINCIPAL */}
-        <figure className="w-full aspect-video md:aspect-[21/9] relative overflow-hidden bg-black mb-20 md:mb-32 border-y border-white/10">
-          <img 
-            src={mainImage} 
-            alt={experience.title} 
-            className="absolute inset-0 w-full h-full object-cover grayscale-[10%]" 
-          />
-        </figure>
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-semibold text-foreground leading-tight max-w-4xl">
+              <T>{experience.title}</T>
+            </h1>
+          </header>
 
-        {/* ESTRUCTURA PRINCIPAL (Lectura + Sidebar) */}
-        <div className="max-w-screen-xl mx-auto px-6 lg:px-12">
-          <div className="flex flex-col lg:grid lg:grid-cols-12 gap-16 xl:gap-24 items-start">
-            
-            {/* COLUMNA IZQUIERDA: CONTENIDO */}
-            <div className="lg:col-span-7 space-y-24 w-full">
-              
-              {/* Historia / Descripción (Alto Contraste) */}
-              <section>
-                <h2 className="text-2xl font-display font-bold text-white mb-6 uppercase tracking-tight">
-                  <T>El Relato</T>
+          <figure className="w-full aspect-[16/9] md:aspect-[21/9] relative overflow-hidden rounded-3xl bg-muted mb-12 border border-border shadow-sm">
+            <img
+              src={mainImage}
+              alt={experience.title}
+              className="w-full h-full object-cover"
+            />
+          </figure>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+            <div className="lg:col-span-7 space-y-10">
+              <section className="bg-card border border-border rounded-3xl p-7 md:p-8 shadow-sm">
+                <h2 className="text-2xl font-serif font-semibold text-foreground mb-4">
+                  <T>Sobre esta experiencia</T>
                 </h2>
-                <div className="w-12 h-1 bg-primary mb-8" />
-                <p className="text-white/90 font-sans text-lg leading-[1.8] font-light whitespace-pre-wrap">
+                <p className="text-muted-foreground text-base leading-relaxed whitespace-pre-wrap">
                   <T>{experience.description}</T>
                 </p>
               </section>
 
-              {/* Itinerario */}
               {experience.suggested_route && experience.suggested_route.length > 0 && (
-                <section>
-                  <h2 className="text-2xl font-display font-bold text-white mb-6 uppercase tracking-tight">
-                    <T>Secuencia de Expedición</T>
+                <section className="bg-card border border-border rounded-3xl p-7 md:p-8 shadow-sm">
+                  <h2 className="text-2xl font-serif font-semibold text-foreground mb-6">
+                    <T>Recorrido sugerido</T>
                   </h2>
-                  <div className="w-12 h-1 bg-white/20 mb-8" />
-                  
-                  <div className="flex flex-col gap-8">
+                  <div className="flex flex-col gap-4">
                     {experience.suggested_route.map((step, i) => (
-                      <div key={i} className="flex gap-6 items-start bg-white/5 p-6 border border-white/5">
-                        <span className="text-xl font-display font-bold text-primary shrink-0 mt-0.5">
+                      <div key={i} className="flex gap-4 items-start p-4 rounded-2xl bg-background border border-border">
+                        <span className="w-8 h-8 rounded-lg bg-secondary text-primary text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
                           {String(i + 1).padStart(2, '0')}
                         </span>
-                        <p className="text-white/90 font-sans text-base leading-relaxed">
+                        <p className="text-foreground/85 text-sm md:text-base leading-relaxed pt-0.5">
                           <T>{step}</T>
                         </p>
                       </div>
@@ -259,58 +263,60 @@ export default function ExperienceDetailPage() {
                 </section>
               )}
 
-              {/* Logística (Cajas Distintivas) */}
               <section className="grid sm:grid-cols-2 gap-6">
-                
-                {/* Caja de Incluye */}
                 {experience.included && experience.included.length > 0 && (
-                  <div className="bg-white/5 border border-white/10 p-8">
-                    <h3 className="text-xs font-bold uppercase text-white tracking-[0.3em] mb-8 flex items-center gap-3">
+                  <div className="bg-secondary/40 border border-border rounded-3xl p-6 md:p-7">
+                    <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground mb-5 flex items-center gap-2">
                       <Check className="w-4 h-4 text-primary" />
-                      <T>Incluye</T>
+                      <T>Qué incluye</T>
                     </h3>
-                    <ul className="space-y-4">
+                    <ul className="space-y-3">
                       {experience.included.map((inc, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <div className="w-1 h-1 bg-primary rounded-full mt-2.5 shrink-0" />
-                          <span className="text-sm font-sans text-white/80 leading-relaxed"><T>{inc}</T></span>
+                        <li key={i} className="flex items-start gap-2.5">
+                          <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                          <span className="text-sm text-foreground/85 leading-relaxed"><T>{inc}</T></span>
                         </li>
                       ))}
                     </ul>
                   </div>
                 )}
 
-                {/* Caja de A Considerar */}
                 {experience.logistics?.no_incluye && experience.logistics.no_incluye.length > 0 && (
-                  <div className="bg-black border border-white/10 p-8">
-                    <h3 className="text-xs font-bold uppercase text-white/50 tracking-[0.3em] mb-8 flex items-center gap-3">
-                      <Minus className="w-4 h-4 text-white/30" />
-                      <T>No Incluye</T>
+                  <div className="bg-card border border-border rounded-3xl p-6 md:p-7">
+                    <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-5 flex items-center gap-2">
+                      <Minus className="w-4 h-4 text-muted-foreground" />
+                      <T>No incluye</T>
                     </h3>
-                    <ul className="space-y-4">
+                    <ul className="space-y-3">
                       {experience.logistics.no_incluye.map((noInc, i) => (
-                        <li key={i} className="flex items-start gap-3 opacity-60">
-                          <div className="w-1 h-1 bg-white/30 rounded-full mt-2.5 shrink-0" />
-                          <span className="text-sm font-sans text-white/70 leading-relaxed"><T>{noInc}</T></span>
+                        <li key={i} className="flex items-start gap-2.5 text-muted-foreground">
+                          <Minus className="w-4 h-4 shrink-0 mt-0.5" />
+                          <span className="text-sm leading-relaxed"><T>{noInc}</T></span>
                         </li>
                       ))}
                     </ul>
                   </div>
                 )}
-
               </section>
-
             </div>
 
-            {/* COLUMNA DERECHA: WIDGET DE RESERVA */}
             <aside className="lg:col-span-5 w-full">
-              <BookingWidget 
-                experience={experience} selectedDate={selectedDate} setSelectedDate={setSelectedDate} people={people} setPeople={setPeople}
-                customDestination={customDestination} setCustomDestination={setCustomDestination}
-                isAdding={isAdding} handleAddToCart={handleAddToCart} formatPrice={formatPrice} isPersonalized={isPersonalized} phDestino={phDestino}
+              <BookingWidget
+                experience={experience}
+                selectedDate={selectedDate}
+                setSelectedDate={setSelectedDate}
+                people={people}
+                setPeople={setPeople}
+                customDestination={customDestination}
+                setCustomDestination={setCustomDestination}
+                isAdding={isAdding}
+                handleAddToCart={handleAddToCart}
+                formatPrice={formatPrice}
+                isPersonalized={isPersonalized}
+                phDestino={phDestino}
               />
             </aside>
-            
+
           </div>
         </div>
       </main>
